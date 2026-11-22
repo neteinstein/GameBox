@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inperson_eyebrow">Presencial</string>
+    <string name="inperson_title">Jogos para a sala onde estás</string>
+    <string name="inperson_subtitle">%1$d jogos de grupo de pedrovicente.pt</string>
+    <string name="search_hint">Pesquisa um jogo, um material, uma idade…</string>
+    <string name="search_clear">Limpar pesquisa</string>
+    <string name="back">Voltar</string>
+    <string name="surprise_me">Surpreende-me</string>
+    <string name="surprise_none">Nenhum jogo corresponde a estes filtros</string>
+    <string name="category_count">%1$d jogos</string>
+    <string name="results_count">%1$d jogos encontrados</string>
+    <string name="filters_clear">Limpar filtros</string>
+    <string name="filter_indoors">Interior</string>
+    <string name="filter_outdoors">Exterior</string>
+    <string name="filter_age">Mais novo %1$s</string>
+    <string name="filter_age_adults">Só adultos</string>
+    <string name="filter_pairs">Pares</string>
+    <string name="filter_small">Grupo pequeno</string>
+    <string name="filter_large">Muita gente</string>
+    <string name="filter_no_materials">Sem materiais</string>
+    <string name="empty_title">Nada por aqui… ainda</string>
+    <string name="empty_body">Experimenta menos filtros ou outra palavra.</string>
+    <string name="not_found_title">Jogo não encontrado</string>
+    <string name="not_found_body">Pode ter sido retirado do guia.</string>
+    <string name="fact_group">Grupo</string>
+    <string name="fact_age">Idade</string>
+    <string name="fact_duration">Duração</string>
+    <string name="fact_where">Local</string>
+    <string name="original_title">Nome original: %1$s</string>
+    <string name="section_goal">Objetivo</string>
+    <string name="section_materials">Materiais</string>
+    <string name="section_materials_hint">Marca-os à medida que os juntas</string>
+    <string name="section_setup">Preparação</string>
+    <string name="section_rules">Regras, passo a passo</string>
+    <string name="section_variations">Variações e dicas</string>
+    <string name="watch_video">Ver vídeo original · %1$s</string>
+    <string name="another_game">Outro jogo</string>
+    <string name="source_credit">Do guia de jogos de grupo de pedrovicente.pt</string>
+</resources>
