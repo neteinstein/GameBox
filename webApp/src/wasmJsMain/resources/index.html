@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>GatherBox · party games and screen games</title>
+    <meta name="description" content="365 in-person party games and educational web games, in one box. Content from pedrovicente.pt.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <!-- Installable web app: manifest + service worker (sw.js), plus what iOS reads instead. -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="GatherBox">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14121c" media="(prefers-color-scheme: dark)">
+    <style>
+        :root { color-scheme: light dark; --bg: #fff8f1; --ink: #4a4560; }
+        @media (prefers-color-scheme: dark) { :root { --bg: #14121c; --ink: #c9c2dc; } }
+        html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+        #app { position: fixed; inset: 0; }
+        /* Shown until the Wasm app draws its first frame. */
+        #splash {
+            position: fixed; inset: 0; z-index: 10; background: var(--bg); transition: opacity .3s ease;
+            display: flex; flex-direction: column; gap: 18px; align-items: center; justify-content: center;
+            font: 700 13px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: .16em;
+            text-transform: uppercase; color: var(--ink);
+        }
+        #splash img { width: 84px; height: 84px; border-radius: 26px; box-shadow: 0 18px 40px -16px rgba(217, 67, 47, .6); animation: bob 1.4s ease-in-out infinite; }
+        #splash.hide { opacity: 0; pointer-events: none; }
+        @keyframes bob { 50% { transform: translateY(-8px) rotate(-3deg); } }
+        @media (prefers-reduced-motion: reduce) { #splash img { animation: none; } }
+    </style>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+        }
+    </script>
+    <script type="application/javascript" src="gatherbox.js" defer></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="splash">
+    <img src="favicon.svg" alt="">
+    <div>GatherBox</div>
+</div>
+</body>
+</html>
