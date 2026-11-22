@@ -1,0 +1,78 @@
+# CI/CD
+
+GitHub Actions, modelled on the owner's standard KMP pipeline (neteinstein/Tempus-Remedium).
+PR checks run as parallel jobs. A signed Android release comes from `main`, and the web build goes to GitHub Pages.
+
+## Workflows
+
+| Workflow | File | Trigger |
+| --- | --- | --- |
+| PR Checks | `.github/workflows/pr.yml` | PRs into `main` or `develop` (opened, synchronised, reopened). Superseded runs are cancelled. |
+| PR title | `.github/workflows/pr-title.yml` | PRs (opened, edited, synchronised, reopened) |
+| Release | `.github/workflows/release.yml` | Push to `main`; manual run |
+| Deploy Web | `.github/workflows/deploy-web.yml` | Push to `main`; manual run. **Paused** until `DEPLOY_GITHUB_PAGES` is `true`. |
+| Dependabot | `.github/dependabot.yml` | Weekly `gradle` and `github-actions` update PRs |
+
+Every Gradle job uses Temurin JDK 21, `actions/setup-java` with the Gradle cache, and `gradle/actions/setup-gradle`. Gradle runs with `--no-daemon --stacktrace`.
+
+### PR Checks (parallel jobs)
+
+| Job | Runner | What it runs | Artifacts |
+| --- | --- | --- | --- |
+| `Lint` | ubuntu | `python3 scripts/extract_games.py --check`, then `ktlintCheck` (with Compose rules, retried ×3), then `:androidApp:lintDebug` | `lint-reports` |
+| `Compile Android` | ubuntu | `assembleDebug` | `debug-apk` |
+| `Minified Release` | ubuntu | `assembleRelease` + `scripts/verify-obfuscation.sh` | `r8-mapping` |
+| `Unit Tests` | ubuntu | `testAndroidHostTest`: every module's `commonTest` on the JVM | `unit-test-results`; summary comment "🧪 Unit Test Results" |
+| `Compile Web` | ubuntu | `:webApp:wasmJsBrowserDistribution` (retried ×3: Node/Binaryen downloads) | `web-dist` |
+| `Build iOS` | **macos** | `xcodebuild build` of `iosApp/iosApp.xcodeproj` (scheme `iosApp`) for the simulator, `CODE_SIGNING_ALLOWED=NO`. Its Run Script phase builds the Kotlin framework through Gradle. | — |
+| `Code Coverage` | ubuntu | `testAndroidHostTest koverXmlReport koverHtmlReport koverLog koverVerify` (≥ 80 % lines, Compose UI excluded) | `coverage-reports`; uploaded to Codecov |
+
+Notes:
+- **Minified Release** exists because `assembleDebug` never runs R8, so a broken keep rule would otherwise only surface after merge. It's debug-signed, since PRs get no secrets.
+- **Lint** fails if the bundled catalog JSON no longer matches `docs/source/*.html` (see AGENTS.md, "Source content").
+- **Build iOS** is the only job that compiles the `iosArm64`/`iosSimulatorArm64` code and the Swift entry point. Agent containers can't run it. The job caches `~/.konan`.
+
+### PR title
+
+The title must be a Conventional Commit: `type(scope)!: subject`, where the type is one of feat, fix, docs, style, refactor, perf, test, build, ci, chore or revert.
+
+### Release (Android)
+
+On every push to `main` (or a manual run):
+1. It checks for the four signing secrets. If any is missing, it **skips with a notice** and doesn't fail.
+2. It re-runs `ktlintCheck testAndroidHostTest`, because a squash merge lands a commit PR Checks never built.
+3. It decodes the keystore and builds the signed `assembleRelease bundleRelease`, with `versionCode` = run number and `versionName` = `1.0.<run>`.
+4. It runs `verify-obfuscation.sh`.
+5. It creates a GitHub Release `v1.0.<run>` with the APK, the AAB and the R8 `mapping.txt`.
+
+### Deploy Web
+
+This builds the wasm distribution and deploys it with `actions/upload-pages-artifact` + `actions/deploy-pages`. To enable it:
+1. Settings → Pages → Source = **GitHub Actions**.
+2. Settings → Secrets and variables → Actions → Variables: `DEPLOY_GITHUB_PAGES` = `true`.
+
+The site is a PWA: the service worker precaches the build (`precache.json` is written by `webApp/build.gradle.kts`), so it opens offline once installed. The digital games themselves need the network.
+
+## Secrets and variables
+
+| Name | Kind | Used by | Purpose |
+| --- | --- | --- | --- |
+| `KEYSTORE_BASE64` | secret | release.yml | Upload keystore, base64 (`base64 -w0 release.jks`) |
+| `KEYSTORE_PASSWORD` | secret | release.yml | Keystore password |
+| `KEY_ALIAS` | secret | release.yml | Key alias |
+| `KEY_PASSWORD` | secret | release.yml | Key password |
+| `CODECOV_TOKEN` | secret (optional) | pr.yml | Codecov upload; the job doesn't fail without it |
+| `DEPLOY_GITHUB_PAGES` | variable | deploy-web.yml | `true` turns on the Pages deploy |
+
+**Platform secret files.** The app uses no Firebase or other config files today. `.gitignore` already ignores `google-services.json` and `GoogleService-Info.plist`. If one is added:
+1. Commit a placeholder next to it as `*.ci` (e.g. `androidApp/google-services.json.ci`, with fake ids). `!**/*.ci` keeps it tracked.
+2. Have each CI job that builds copy it into place before Gradle runs, for build validation only. There's a commented hint in pr.yml's Compile job.
+3. Have release.yml write the real file from a secret instead.
+
+## Signing status per platform
+
+| Platform | Status |
+| --- | --- |
+| Android | Release signing is ready but **inactive until the four secrets are set**. Locally and on PRs, `assembleRelease` falls back to debug signing (androidApp/build.gradle.kts). Play Console upload isn't automated: upload the `.aab` from the GitHub Release by hand. |
+| iOS | **Unsigned.** CI builds for the simulator only. `iosApp/Configuration/Config.xcconfig` has an empty `TEAM_ID`. App Store signing and TestFlight upload aren't set up (they'd need an Apple Developer team, a certificate and a provisioning profile as secrets). |
+| Web | No signing. Deployed to GitHub Pages when enabled. |
