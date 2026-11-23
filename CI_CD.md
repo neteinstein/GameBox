@@ -26,13 +26,13 @@ In PR Checks, every Gradle step goes through `scripts/gradle-retry.sh`. It tries
 | `Minified Release` | ubuntu | `assembleRelease` + `scripts/verify-obfuscation.sh` | `r8-mapping` |
 | `Unit Tests` | ubuntu | `testAndroidHostTest`: every module's `commonTest` on the JVM | `unit-test-results`; summary comment "🧪 Unit Test Results" |
 | `Compile Web` | ubuntu | `:webApp:wasmJsBrowserDistribution` | `web-dist` |
-| `Build iOS` | **macos** | `xcodebuild build` of `iosApp/iosApp.xcodeproj` (scheme `iosApp`) for the simulator, `CODE_SIGNING_ALLOWED=NO`. Its Run Script phase builds the Kotlin framework through Gradle. | — |
+| `Build iOS` (**disabled for now**: `if: false` in `pr.yml`) | **macos** | `xcodebuild build` of `iosApp/iosApp.xcodeproj` (scheme `iosApp`) for the simulator, `CODE_SIGNING_ALLOWED=NO`. Its Run Script phase builds the Kotlin framework through Gradle. | — |
 | `Code Coverage` | ubuntu | `testAndroidHostTest koverXmlReport koverHtmlReport koverLog koverVerify` (≥ 80 % lines, Compose UI excluded) | `coverage-reports`; uploaded to Codecov |
 
 Notes:
 - **Minified Release** exists because `assembleDebug` never runs R8, so a broken keep rule would otherwise only surface after merge. It's debug-signed, since PRs get no secrets.
 - **Lint** fails if the bundled catalog JSON no longer matches `docs/source/*.html` (see AGENTS.md, "Source content").
-- **Build iOS** is the only job that compiles the `iosArm64`/`iosSimulatorArm64` code and the Swift entry point. Agent containers can't run it. The job caches `~/.konan`.
+- **Build iOS** is currently disabled (`if: false`), so nothing in CI compiles iOS. When enabled, it is the only job that compiles the `iosArm64`/`iosSimulatorArm64` code and the Swift entry point. Agent containers can't run it. The job caches `~/.konan`.
 
 ### PR title
 
