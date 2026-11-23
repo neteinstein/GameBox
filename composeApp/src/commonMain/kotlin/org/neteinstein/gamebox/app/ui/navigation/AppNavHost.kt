@@ -24,13 +24,13 @@ import androidx.navigation.toRoute
 import org.neteinstein.gamebox.core.designsystem.motion.LocalNavAnimatedVisibilityScope
 import org.neteinstein.gamebox.core.designsystem.motion.LocalSharedTransitionScope
 import org.neteinstein.gamebox.core.designsystem.motion.Motion
-import org.neteinstein.gamebox.core.model.ThemeMode
 import org.neteinstein.gamebox.feature.digital.ui.screens.list.DigitalGamesScreen
 import org.neteinstein.gamebox.feature.digital.ui.screens.player.GamePlayerScreen
 import org.neteinstein.gamebox.feature.home.ui.screens.HomeScreen
 import org.neteinstein.gamebox.feature.inperson.ui.screens.detail.GameDetailScreen
 import org.neteinstein.gamebox.feature.inperson.ui.screens.home.InPersonHomeScreen
 import org.neteinstein.gamebox.feature.inperson.ui.screens.list.GameListScreen
+import org.neteinstein.gamebox.feature.settings.ui.screens.SettingsScreen
 
 private typealias Enter = AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition
 private typealias Exit = AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition
@@ -48,8 +48,6 @@ private val zoomOut: Exit = { scaleOut(tween(240), targetScale = 0.94f) + fadeOu
 @Composable
 fun AppNavHost(
     navController: NavHostController,
-    themeMode: ThemeMode,
-    onToggleTheme: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     SharedTransitionLayout(modifier) {
@@ -65,12 +63,14 @@ fun AppNavHost(
                 composable<HomeRoute> {
                     Scoped {
                         HomeScreen(
-                            themeMode = themeMode,
-                            onToggleTheme = onToggleTheme,
+                            onOpenSettings = { navController.navigate(SettingsRoute) },
                             onOpenInPerson = { navController.navigate(InPersonRoute) },
                             onOpenDigital = { navController.navigate(DigitalRoute) },
                         )
                     }
+                }
+                composable<SettingsRoute> {
+                    Scoped { SettingsScreen(onBack = navController::popBackStack) }
                 }
                 composable<InPersonRoute> {
                     Scoped {

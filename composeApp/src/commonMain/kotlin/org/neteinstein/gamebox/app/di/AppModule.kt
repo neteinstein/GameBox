@@ -7,11 +7,8 @@ import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
 import org.neteinstein.gamebox.app.AppViewModel
-import org.neteinstein.gamebox.app.data.DeviceLanguageProvider
+import org.neteinstein.gamebox.app.data.AppLanguageProvider
 import org.neteinstein.gamebox.app.data.PlayCountsProviderImpl
-import org.neteinstein.gamebox.app.data.SettingsThemeRepository
-import org.neteinstein.gamebox.app.domain.CycleThemeUseCase
-import org.neteinstein.gamebox.app.domain.ThemeRepository
 import org.neteinstein.gamebox.core.model.LanguageProvider
 import org.neteinstein.gamebox.feature.digital.data.DigitalGameRepositoryImpl
 import org.neteinstein.gamebox.feature.digital.domain.DigitalGameRepository
@@ -34,6 +31,11 @@ import org.neteinstein.gamebox.feature.inperson.domain.usecase.PickRandomGameUse
 import org.neteinstein.gamebox.feature.inperson.ui.screens.detail.GameDetailViewModel
 import org.neteinstein.gamebox.feature.inperson.ui.screens.home.InPersonHomeViewModel
 import org.neteinstein.gamebox.feature.inperson.ui.screens.list.GameListViewModel
+import org.neteinstein.gamebox.feature.settings.data.SettingsLanguageRepository
+import org.neteinstein.gamebox.feature.settings.data.SettingsThemeRepository
+import org.neteinstein.gamebox.feature.settings.domain.LanguageRepository
+import org.neteinstein.gamebox.feature.settings.domain.ThemeRepository
+import org.neteinstein.gamebox.feature.settings.ui.screens.SettingsViewModel
 
 /**
  * The whole dependency graph, for every platform. Register new dependencies here — not in
@@ -43,12 +45,15 @@ val appModule =
     module {
         // Platform services
         single<Settings> { Settings() }
-        singleOf(::DeviceLanguageProvider) bind LanguageProvider::class
+        single<LanguageProvider> { AppLanguageProvider(get()) }
 
         // App shell
-        singleOf(::SettingsThemeRepository) bind ThemeRepository::class
-        factoryOf(::CycleThemeUseCase)
         viewModelOf(::AppViewModel)
+
+        // Settings
+        singleOf(::SettingsThemeRepository) bind ThemeRepository::class
+        singleOf(::SettingsLanguageRepository) bind LanguageRepository::class
+        viewModelOf(::SettingsViewModel)
 
         // Home
         singleOf(::PlayCountsProviderImpl) bind PlayCountsProvider::class

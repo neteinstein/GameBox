@@ -9,7 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -22,12 +28,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import org.neteinstein.gamebox.core.designsystem.components.ThemeToggle
 import org.neteinstein.gamebox.core.designsystem.components.staggeredEntrance
 import org.neteinstein.gamebox.core.designsystem.motion.sharedBoundsIfAvailable
 import org.neteinstein.gamebox.core.designsystem.theme.GameBoxTheme
 import org.neteinstein.gamebox.core.designsystem.theme.World
-import org.neteinstein.gamebox.core.model.ThemeMode
 import org.neteinstein.gamebox.feature.home.domain.PlayCounts
 import org.neteinstein.gamebox.feature.home.resources.Res
 import org.neteinstein.gamebox.feature.home.resources.app_name
@@ -38,10 +42,8 @@ import org.neteinstein.gamebox.feature.home.resources.greeting
 import org.neteinstein.gamebox.feature.home.resources.inperson_body
 import org.neteinstein.gamebox.feature.home.resources.inperson_eyebrow
 import org.neteinstein.gamebox.feature.home.resources.inperson_title
+import org.neteinstein.gamebox.feature.home.resources.settings
 import org.neteinstein.gamebox.feature.home.resources.tagline
-import org.neteinstein.gamebox.feature.home.resources.theme_dark
-import org.neteinstein.gamebox.feature.home.resources.theme_light
-import org.neteinstein.gamebox.feature.home.resources.theme_system
 import org.neteinstein.gamebox.feature.home.ui.components.WorldChoiceCard
 
 /** Same keys as the section headers (feature:inperson / feature:digital) — the card grows into them. */
@@ -50,22 +52,20 @@ const val DIGITAL_WORLD_KEY = "world-DIGITAL"
 
 @Composable
 fun HomeScreen(
-    themeMode: ThemeMode,
-    onToggleTheme: () -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenInPerson: () -> Unit,
     onOpenDigital: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    HomeContent(state, themeMode, onToggleTheme, onOpenInPerson, onOpenDigital, modifier)
+    HomeContent(state, onOpenSettings, onOpenInPerson, onOpenDigital, modifier)
 }
 
 @Composable
 fun HomeContent(
     state: HomeUiState,
-    themeMode: ThemeMode,
-    onToggleTheme: () -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenInPerson: () -> Unit,
     onOpenDigital: () -> Unit,
     modifier: Modifier = Modifier,
@@ -81,15 +81,13 @@ fun HomeContent(
                     Text("📦", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(end = 8.dp))
                     Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.headlineMedium)
                     Spacer(Modifier.weight(1f))
-                    val label =
-                        stringResource(
-                            when (themeMode) {
-                                ThemeMode.SYSTEM -> Res.string.theme_system
-                                ThemeMode.LIGHT -> Res.string.theme_light
-                                ThemeMode.DARK -> Res.string.theme_dark
-                            },
-                        )
-                    ThemeToggle(themeMode, label, onToggleTheme)
+                    IconButton(
+                        onClick = onOpenSettings,
+                        colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                        modifier = Modifier.size(44.dp),
+                    ) {
+                        Icon(Icons.Filled.Settings, contentDescription = stringResource(Res.string.settings))
+                    }
                 }
                 Column(Modifier.staggeredEntrance(0)) {
                     Text(stringResource(Res.string.greeting), style = MaterialTheme.typography.displaySmall)
@@ -141,6 +139,6 @@ fun HomeContent(
 @Composable
 private fun HomePreview() {
     GameBoxTheme {
-        HomeContent(HomeUiState(PlayCounts(365, 4)), ThemeMode.SYSTEM, {}, {}, {})
+        HomeContent(HomeUiState(PlayCounts(365, 4)), {}, {}, {})
     }
 }

@@ -9,7 +9,5 @@
     <string name="digital_eyebrow">Digital</string>
     <string name="digital_title">Screen games</string>
     <string name="digital_body">%1$d web games to learn and play together</string>
-    <string name="theme_system">Theme: follow system</string>
-    <string name="theme_light">Theme: light</string>
-    <string name="theme_dark">Theme: dark</string>
+    <string name="settings">Settings</string>
 </resources>
