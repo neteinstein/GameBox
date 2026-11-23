@@ -15,15 +15,17 @@ PR checks run as parallel jobs. A signed Android release comes from `main`, and 
 
 Every Gradle job uses Temurin JDK 21, `actions/setup-java` with the Gradle cache, and `gradle/actions/setup-gradle`. Gradle runs with `--no-daemon --stacktrace`.
 
+In PR Checks, every Gradle step goes through `scripts/gradle-retry.sh`, which tries up to 3 times, 30 s apart, adding `--refresh-dependencies` on retries. Downloads from Maven Central, the Plugin Portal and GitHub releases sometimes fail on a single runner (PR #1's first run lost Unit Tests to "Plugin org.jetbrains.kotlin.multiplatform … was not found" while six other jobs resolved it). A real compile or test failure fails all three attempts, so it still fails the job. Build iOS isn't wrapped: Gradle runs inside `xcodebuild` there.
+
 ### PR Checks (parallel jobs)
 
 | Job | Runner | What it runs | Artifacts |
 | --- | --- | --- | --- |
-| `Lint` | ubuntu | `python3 scripts/extract_games.py --check`, then `ktlintCheck` (with Compose rules, retried ×3), then `:androidApp:lintDebug` | `lint-reports` |
+| `Lint` | ubuntu | `python3 scripts/extract_games.py --check`, then `ktlintCheck` (with Compose rules), then `:androidApp:lintDebug` | `lint-reports` |
 | `Compile Android` | ubuntu | `assembleDebug` | `debug-apk` |
 | `Minified Release` | ubuntu | `assembleRelease` + `scripts/verify-obfuscation.sh` | `r8-mapping` |
 | `Unit Tests` | ubuntu | `testAndroidHostTest`: every module's `commonTest` on the JVM | `unit-test-results`; summary comment "🧪 Unit Test Results" |
-| `Compile Web` | ubuntu | `:webApp:wasmJsBrowserDistribution` (retried ×3: Node/Binaryen downloads) | `web-dist` |
+| `Compile Web` | ubuntu | `:webApp:wasmJsBrowserDistribution` | `web-dist` |
 | `Build iOS` | **macos** | `xcodebuild build` of `iosApp/iosApp.xcodeproj` (scheme `iosApp`) for the simulator, `CODE_SIGNING_ALLOWED=NO`. Its Run Script phase builds the Kotlin framework through Gradle. | — |
 | `Code Coverage` | ubuntu | `testAndroidHostTest koverXmlReport koverHtmlReport koverLog koverVerify` (≥ 80 % lines, Compose UI excluded) | `coverage-reports`; uploaded to Codecov |
 

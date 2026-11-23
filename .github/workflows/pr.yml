@@ -14,6 +14,8 @@ env:
   JAVA_DISTRIBUTION: 'temurin'
 
 # Every job runs in parallel. Each sets up the same JDK + Gradle cache; see CI_CD.md for the map.
+# Gradle steps go through scripts/gradle-retry.sh (3 attempts): Maven Central / Plugin Portal and
+# GitHub release downloads fail transiently on single runners. Real build/test failures still fail.
 jobs:
   # ─── Lint ───────────────────────────────────────────────────────────────────
   lint:
@@ -40,17 +42,10 @@ jobs:
         run: python3 scripts/extract_games.py --check
 
       - name: Run ktlint (+ Compose rules)
-        # Retried: ktlint's engine can come through a GitHub release redirect that sometimes 504s.
-        run: |
-          for attempt in 1 2 3; do
-            ./gradlew ktlintCheck --console=plain --no-daemon --stacktrace && exit 0
-            echo "::warning::ktlint failed (attempt $attempt), retrying in 30 s"
-            sleep 30
-          done
-          exit 1
+        run: ./scripts/gradle-retry.sh ktlintCheck --console=plain
 
       - name: Run Android Lint
-        run: ./gradlew :androidApp:lintDebug --no-daemon --stacktrace
+        run: ./scripts/gradle-retry.sh :androidApp:lintDebug
 
       - name: Upload lint reports
         if: always()
@@ -86,7 +81,7 @@ jobs:
       # committed placeholder here so the build validates without real credentials:
       #   cp androidApp/google-services.json.ci androidApp/google-services.json
       - name: Compile debug
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: ./scripts/gradle-retry.sh assembleDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
@@ -119,7 +114,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build minified release APK
-        run: ./gradlew assembleRelease --no-daemon --stacktrace
+        run: ./scripts/gradle-retry.sh assembleRelease
 
       - name: Verify obfuscation
         run: ./scripts/verify-obfuscation.sh
@@ -156,7 +151,7 @@ jobs:
 
       # Every module's commonTest on the JVM (the Android host-test compilation of each KMP module).
       - name: Run unit tests
-        run: ./gradlew testAndroidHostTest --no-daemon --stacktrace
+        run: ./scripts/gradle-retry.sh testAndroidHostTest
 
       - name: Upload test results
         if: always()
@@ -194,14 +189,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build wasmJs production distribution
-        # Retried: the build downloads Node.js and Binaryen (GitHub releases), which sometimes 504.
-        run: |
-          for attempt in 1 2 3; do
-            ./gradlew :webApp:wasmJsBrowserDistribution --no-daemon --stacktrace && exit 0
-            echo "::warning::Web build failed (attempt $attempt), retrying in 30 s"
-            sleep 30
-          done
-          exit 1
+        run: ./scripts/gradle-retry.sh :webApp:wasmJsBrowserDistribution
 
       - name: Upload web build
         uses: actions/upload-artifact@v7
@@ -274,7 +262,7 @@ jobs:
       # Kover merges every module's host tests at the root (kover(...) dependencies in the root
       # build.gradle.kts). Compose UI is filtered out; koverVerify enforces >= 80 % lines.
       - name: Run tests with coverage
-        run: ./gradlew testAndroidHostTest koverXmlReport koverHtmlReport koverLog koverVerify --no-daemon --stacktrace
+        run: ./scripts/gradle-retry.sh testAndroidHostTest koverXmlReport koverHtmlReport koverLog koverVerify
 
       - name: Upload coverage reports
         if: always()
