@@ -15,7 +15,7 @@ PR checks run as parallel jobs. A signed Android release comes from `main`, and 
 
 Every Gradle job uses Temurin JDK 21, `actions/setup-java` with the Gradle cache, and `gradle/actions/setup-gradle`. Gradle runs with `--no-daemon --stacktrace`.
 
-In PR Checks, every Gradle step goes through `scripts/gradle-retry.sh`, which tries up to 3 times, 30 s apart, adding `--refresh-dependencies` on retries. Downloads from Maven Central, the Plugin Portal and GitHub releases sometimes fail on a single runner (PR #1's first run lost Unit Tests to "Plugin org.jetbrains.kotlin.multiplatform … was not found" while six other jobs resolved it). A real compile or test failure fails all three attempts, so it still fails the job. Build iOS isn't wrapped: Gradle runs inside `xcodebuild` there.
+In PR Checks, every Gradle step goes through `scripts/gradle-retry.sh`. It tries up to 3 times, waiting 30 s and then 60 s, and adds `--refresh-dependencies` on retries. The **last attempt also adds Google's mirror of Maven Central** (`scripts/sandbox/maven-mirror.init.gradle.kts`, passed with `--init-script`). Before each retry, the script prints the HTTP status of the Kotlin plugin marker on Maven Central, the Plugin Portal and the mirror. On PR #2, a runner couldn't reach Central or the Portal for over 90 s, which beat retries against the same sources. Downloads from Maven Central, the Plugin Portal and GitHub releases sometimes fail on a single runner (PR #1's first run lost Unit Tests to "Plugin org.jetbrains.kotlin.multiplatform … was not found" while six other jobs resolved it). A real compile or test failure fails all three attempts, so it still fails the job. Build iOS isn't wrapped: Gradle runs inside `xcodebuild` there.
 
 ### PR Checks (parallel jobs)
 

@@ -1,4 +1,4 @@
-rootProject.name = "GatherBox"
+rootProject.name = "GameBox"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 

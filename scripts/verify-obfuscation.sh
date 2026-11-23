@@ -9,20 +9,20 @@
 # off) and the build still succeeds. Only the mapping file shows what R8 actually did.
 set -euo pipefail
 
-readonly APP_PACKAGE_PREFIX="com.neteinstein.gatherbox."
+readonly APP_PACKAGE_PREFIX="org.neteinstein.gamebox."
 
 # Instantiated by the system from the manifest: renaming them crashes the app on launch.
 readonly KEPT_CLASSES=(
-    "com.neteinstein.gatherbox.android.GatherBoxApplication"
-    "com.neteinstein.gatherbox.android.MainActivity"
+    "org.neteinstein.gamebox.android.GameBoxApplication"
+    "org.neteinstein.gamebox.android.MainActivity"
 )
 
 # Generated serializers reached only through @Serializable lookups. Without the catalog's the
 # in-person section is empty; without the routes' navigation crashes.
 readonly PRESENT_CLASSES=(
-    "com.neteinstein.gatherbox.feature.inperson.data.CatalogDto\$\$serializer"
-    "com.neteinstein.gatherbox.feature.inperson.data.GameDto\$\$serializer"
-    "com.neteinstein.gatherbox.app.ui.navigation.CategoryRoute\$\$serializer"
+    "org.neteinstein.gamebox.feature.inperson.data.CatalogDto\$\$serializer"
+    "org.neteinstein.gamebox.feature.inperson.data.GameDto\$\$serializer"
+    "org.neteinstein.gamebox.app.ui.navigation.CategoryRoute\$\$serializer"
 )
 
 failures=0

@@ -11,7 +11,7 @@ kotlin {
     jvmToolchain(21)
 
     android {
-        namespace = "com.neteinstein.gatherbox.core.designsystem"
+        namespace = "org.neteinstein.gamebox.core.designsystem"
         compileSdk =
             libs.versions.android.compileSdk
                 .get()
@@ -48,6 +48,6 @@ kotlin {
 
 compose.resources {
     publicResClass = true
-    packageOfResClass = "com.neteinstein.gatherbox.core.designsystem.resources"
+    packageOfResClass = "org.neteinstein.gamebox.core.designsystem.resources"
     generateResClass = always
 }

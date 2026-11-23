@@ -1,8 +1,8 @@
-# AGENTS.md — GatherBox
+# AGENTS.md — GameBox
 
 Guidance for coding agents (and humans) working in this repository. Read it before you change anything.
 
-GatherBox is one app with two big choices:
+GameBox is one app with two big choices:
 - **In person:** 365 physical party games from <https://www.pedrovicente.pt/games>, rendered natively (searchable, filterable, offline).
 - **Digital:** the browser games from <https://www.pedrovicente.pt/my-games> (MathClash, Memory Clash, MultiQuest, plus Halloween Minder), played inside the app's web view.
 
@@ -28,7 +28,7 @@ feature/inperson   In-person catalog: domain/ (repo interface, use cases), data/
 feature/digital    Digital games: domain/, data/ (static catalog), ui/ (list + player).
 composeApp         App shell: App(), navigation, di/AppModule.kt, di/InitKoin.kt, theme persistence.
                    Also builds the iOS framework "ComposeApp".
-androidApp         com.android.application: manifest, MainActivity, GatherBoxApplication, R8 rules.
+androidApp         com.android.application: manifest, MainActivity, GameBoxApplication, R8 rules.
 webApp             wasmJs executable: Main.kt, index.html, PWA manifest, service worker.
 iosApp             Hand-authored Xcode project + SwiftUI entry point.
 ```
@@ -49,7 +49,7 @@ Why it is split this way:
 ### Koin
 - **All** registrations live in `composeApp/src/commonMain/.../di/AppModule.kt`: data sources, repositories, use cases and ViewModels of every feature. Don't add per-platform modules.
 - Bootstrap lives separately, in `di/InitKoin.kt`:
-  - Android calls `initKoin { androidContext(...) }` in `GatherBoxApplication`.
+  - Android calls `initKoin { androidContext(...) }` in `GameBoxApplication`.
   - iOS calls `InitKoinKt.doInitKoin()` in `iOSApp.init()`.
   - Web calls `initKoin()` in `main()`.
 - `AppModuleTest` resolves every ViewModel from the real graph. Add a line there when you add a ViewModel.
@@ -63,7 +63,7 @@ Why it is split this way:
 ### Strings and UI
 - User-visible text goes in each module's `composeResources/values/strings.xml` **and** `values-pt/strings.xml`. Never hardcode it.
 - Apostrophes: write `’` (typographic). Compose resources do **not** unescape `\'`, so it would show literally.
-- The theme is light and dark × two worlds (`World.IN_PERSON` coral → tangerine, `World.DIGITAL` indigo → teal). Take colours from `GatherBoxTheme.world(...)` / `MaterialTheme`, never literals in feature code.
+- The theme is light and dark × two worlds (`World.IN_PERSON` coral → tangerine, `World.DIGITAL` indigo → teal). Take colours from `GameBoxTheme.world(...)` / `MaterialTheme`, never literals in feature code.
 - Layout is edge to edge. Headers pad with `WindowInsets.safeDrawing`, and lists pad the navigation bar.
 
 ## Source content (authoritative — do not invent)
@@ -118,6 +118,7 @@ To check UI changes without a device, use the skill `.claude/skills/check-web-ui
 
 ## Gotchas
 
+- **Name:** the app is **GameBox**, with package, Android application id and iOS bundle id `org.neteinstein.gamebox`. It was first called GatherBox (package `com.neteinstein.gatherbox`), and the GitHub repository was renamed from `neteinstein/GatherBox` to `neteinstein/GameBox`. Old clones and cloud checkouts may still sit in a `GatherBox/` folder, and GitHub redirects the old URL. Don't reintroduce the old name in code.
 - **AGP 9 module split:** don't add `com.android.application` to a KMP module, or the KMP plugin to `androidApp`. KMP library modules configure Android inside `kotlin { android { … } }` (namespace, SDKs, `withHostTest {}`, `androidResources.enable`).
 - **Version catalog only:** no version strings in any `build.gradle.kts`. Before bumping, check the new version supports every target (android, iosArm64, iosSimulatorArm64, wasmJs) and matches the Compose Multiplatform/lifecycle line. Koin comes in through its BOM. `composeApp` exports the BOM with `api(platform(...))` because `koin-core` is `api`. Without that, webApp fails with "Could not find io.insert-koin:koin-core:."
 - **Compose resources:** every module with resources sets `generateResClass = always` and its own `packageOfResClass`. Without that, feature modules (which get `components-resources` transitively) generate no `Res`.
@@ -130,7 +131,7 @@ To check UI changes without a device, use the skill `.claude/skills/check-web-ui
 - **Web view per platform:** the web build draws games as an HTML `<iframe>` overlay above the Compose canvas (`drawsOwnChrome = true`), with its own close and "open in new tab" pills. Compose for web already maps **Esc to Back**, so don't add a key listener, or Back fires twice. Offline, the overlay isn't added, so the Compose error state with Retry stays visible.
 - **`Dispatchers.IO` doesn't exist on wasm.** Use `Dispatchers.Default` in common code.
 - **R8:** the keep rules are minimal on purpose (see `androidApp/proguard-rules.pro`). `scripts/verify-obfuscation.sh` asserts app classes are renamed and the manifest classes and `@Serializable` serializers (catalog DTOs, nav routes) survive. Extend its lists when you add something reached by name.
-- **Sandbox Maven:** Maven Central can return 429/404 through the agent proxy. `scripts/setup-android-sdk.sh --maven-mirror` installs an init script that tries Google's mirror first. Never commit that into the build.
+- **Sandbox and CI Maven:** Maven Central can return 429/404 through the agent proxy. `scripts/setup-android-sdk.sh --maven-mirror` installs an init script that tries Google's mirror first. CI's `scripts/gradle-retry.sh` passes the same script with `--init-script` on its last attempt, because runners occasionally can't reach Central or the Plugin Portal for minutes ("Plugin org.jetbrains.kotlin.multiplatform … was not found"). Never commit the mirror into the build files.
 - **Kover + AGP 9:** run the test tasks explicitly before `koverXmlReport`/`koverVerify`, as CI does.
 
 ## Commits and PRs

@@ -89,12 +89,12 @@ jobs:
           VERSION_NAME: "1.0.${{ github.run_number }}"
         run: |
           V="${VERSION_NAME//./_}"
-          mv androidApp/build/outputs/apk/release/androidApp-release.apk "GatherBox_${V}.apk"
-          mv androidApp/build/outputs/bundle/release/androidApp-release.aab "GatherBox_${V}.aab"
-          cp androidApp/build/outputs/mapping/release/mapping.txt "GatherBox_${V}-mapping.txt"
-          gh release create "v${VERSION_NAME}" "GatherBox_${V}.apk" "GatherBox_${V}.aab" "GatherBox_${V}-mapping.txt" \
+          mv androidApp/build/outputs/apk/release/androidApp-release.apk "GameBox_${V}.apk"
+          mv androidApp/build/outputs/bundle/release/androidApp-release.aab "GameBox_${V}.aab"
+          cp androidApp/build/outputs/mapping/release/mapping.txt "GameBox_${V}-mapping.txt"
+          gh release create "v${VERSION_NAME}" "GameBox_${V}.apk" "GameBox_${V}.aab" "GameBox_${V}-mapping.txt" \
             --title "v${VERSION_NAME}" \
-            --notes "APK SHA-1: \`$(sha1sum "GatherBox_${V}.apk" | awk '{print $1}')\`. The mapping file de-obfuscates crash traces from this APK only." \
+            --notes "APK SHA-1: \`$(sha1sum "GameBox_${V}.apk" | awk '{print $1}')\`. The mapping file de-obfuscates crash traces from this APK only." \
             --generate-notes
 
       - name: Remove keystore

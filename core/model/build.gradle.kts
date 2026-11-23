@@ -10,7 +10,7 @@ kotlin {
     jvmToolchain(21)
 
     android {
-        namespace = "com.neteinstein.gatherbox.core.model"
+        namespace = "org.neteinstein.gamebox.core.model"
         compileSdk =
             libs.versions.android.compileSdk
                 .get()

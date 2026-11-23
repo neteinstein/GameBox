@@ -1,4 +1,4 @@
-# GatherBox
+# GameBox
 
 **Game night, sorted.** One box, two big choices:
 

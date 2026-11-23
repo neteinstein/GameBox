@@ -10,7 +10,7 @@
 // server has none, and the app then caches only what it loads.
 
 const VERSION = 'dev';
-const PREFIX = 'gatherbox';
+const PREFIX = 'gamebox';
 const CACHE = `${PREFIX}-${VERSION}`;
 
 self.addEventListener('install', (event) => {

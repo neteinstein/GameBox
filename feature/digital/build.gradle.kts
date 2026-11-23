@@ -12,7 +12,7 @@ kotlin {
     jvmToolchain(21)
 
     android {
-        namespace = "com.neteinstein.gatherbox.feature.digital"
+        namespace = "org.neteinstein.gamebox.feature.digital"
         compileSdk =
             libs.versions.android.compileSdk
                 .get()
@@ -54,6 +54,6 @@ kotlin {
 
 compose.resources {
     publicResClass = false
-    packageOfResClass = "com.neteinstein.gatherbox.feature.digital.resources"
+    packageOfResClass = "org.neteinstein.gamebox.feature.digital.resources"
     generateResClass = always
 }

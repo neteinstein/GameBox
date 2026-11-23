@@ -12,10 +12,10 @@ kotlin {
 
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
-        outputModuleName = "gatherbox"
+        outputModuleName = "gamebox"
         browser {
             commonWebpackConfig {
-                outputFileName = "gatherbox.js"
+                outputFileName = "gamebox.js"
             }
         }
         binaries.executable()

@@ -1,0 +1,102 @@
+package org.neteinstein.gamebox.feature.digital
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.neteinstein.gamebox.core.model.AppLanguage
+import org.neteinstein.gamebox.core.model.DigitalSection
+import org.neteinstein.gamebox.feature.digital.data.DigitalGameRepositoryImpl
+import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGameUseCase
+import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGamesUseCase
+import org.neteinstein.gamebox.feature.digital.ui.screens.list.DigitalGamesViewModel
+import org.neteinstein.gamebox.feature.digital.ui.screens.player.GamePlayerViewModel
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class DigitalTest {
+    private var language = AppLanguage.EN
+    private val repo = DigitalGameRepositoryImpl { language }
+
+    @BeforeTest
+    fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
+
+    @AfterTest
+    fun tearDown() = Dispatchers.resetMain()
+
+    @Test
+    fun catalogHasTheThreeEducationGamesAndHalloweenMinder() =
+        runTest {
+            val games = repo.games()
+            assertEquals(listOf("math-clash", "memory-clash", "multiquest", "halloween-minder"), games.map { it.id })
+            assertEquals(3, games.count { it.section == DigitalSection.EDUCATION })
+            assertEquals(DigitalSection.FESTIVE, games.last().section)
+            assertTrue(games.all { it.playUrl.startsWith("https://") && it.playUrl.endsWith("/") })
+        }
+
+    @Test
+    fun descriptionsFollowTheDeviceLanguage() =
+        runTest {
+            val en = repo.game("math-clash")!!.description
+            language = AppLanguage.PT
+            val pt = repo.game("math-clash")!!.description
+            assertTrue(en.startsWith("A maths game"))
+            assertTrue(pt.startsWith("Um jogo de matemática"))
+            assertNotEquals(en, pt)
+        }
+
+    @Test
+    fun unknownGameIsNull() = runTest { assertNull(GetDigitalGameUseCase(repo)("nope")) }
+
+    @Test
+    fun listViewModelGroupsBySectionInOrder() =
+        runTest {
+            val vm = DigitalGamesViewModel(GetDigitalGamesUseCase(repo))
+            val s = vm.state.value
+            assertFalse(s.loading)
+            assertEquals(listOf(DigitalSection.EDUCATION, DigitalSection.FESTIVE), s.sections.map { it.first })
+            assertEquals(
+                3,
+                s.sections
+                    .first()
+                    .second.size,
+            )
+        }
+
+    @Test
+    fun playerTracksLoadingErrorAndRetry() =
+        runTest {
+            val vm = GamePlayerViewModel("multiquest", GetDigitalGameUseCase(repo))
+            assertEquals(
+                "MultiQuest",
+                vm.state.value.game
+                    ?.title,
+            )
+            assertTrue(vm.state.value.pageLoading)
+            vm.onLoadingChange(false)
+            assertFalse(vm.state.value.pageLoading)
+            vm.onError()
+            assertTrue(vm.state.value.error)
+            vm.onLoadingChange(false)
+            assertTrue(vm.state.value.error, "a late page-finished must not clear the error")
+            vm.onRetry()
+            assertFalse(vm.state.value.error)
+            assertTrue(vm.state.value.pageLoading)
+            assertEquals(1, vm.state.value.reloadKey)
+        }
+
+    @Test
+    fun playerReportsAnUnknownGame() =
+        runTest {
+            assertTrue(GamePlayerViewModel("nope", GetDigitalGameUseCase(repo)).state.value.notFound)
+        }
+}

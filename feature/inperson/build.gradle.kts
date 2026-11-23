@@ -13,7 +13,7 @@ kotlin {
     jvmToolchain(21)
 
     android {
-        namespace = "com.neteinstein.gatherbox.feature.inperson"
+        namespace = "org.neteinstein.gamebox.feature.inperson"
         compileSdk =
             libs.versions.android.compileSdk
                 .get()
@@ -55,6 +55,6 @@ kotlin {
 
 compose.resources {
     publicResClass = false
-    packageOfResClass = "com.neteinstein.gatherbox.feature.inperson.resources"
+    packageOfResClass = "org.neteinstein.gamebox.feature.inperson.resources"
     generateResClass = always
 }
