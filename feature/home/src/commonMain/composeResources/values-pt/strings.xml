@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">GatherBox</string>
+    <string name="app_name">GameBox</string>
     <string name="greeting">Noite de jogos, resolvida.</string>
     <string name="tagline">Escolhe como jogar: à volta da sala ou à volta de um ecrã.</string>
     <string name="inperson_eyebrow">Presencial</string>

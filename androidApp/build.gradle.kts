@@ -8,14 +8,14 @@ kotlin {
 }
 
 android {
-    namespace = "com.neteinstein.gatherbox.android"
+    namespace = "org.neteinstein.gamebox.android"
     compileSdk =
         libs.versions.android.compileSdk
             .get()
             .toInt()
 
     defaultConfig {
-        applicationId = "com.neteinstein.gatherbox"
+        applicationId = "org.neteinstein.gamebox"
         minSdk =
             libs.versions.android.minSdk
                 .get()

@@ -1,6 +1,6 @@
 {
-  "name": "GatherBox",
-  "short_name": "GatherBox",
+  "name": "GameBox",
+  "short_name": "GameBox",
   "description": "365 in-person party games and educational web games, in one box.",
   "lang": "en",
   "id": "./",
@@ -43,8 +43,8 @@
   "related_applications": [
     {
       "platform": "play",
-      "url": "https://play.google.com/store/apps/details?id=com.neteinstein.gatherbox",
-      "id": "com.neteinstein.gatherbox"
+      "url": "https://play.google.com/store/apps/details?id=org.neteinstein.gamebox",
+      "id": "org.neteinstein.gamebox"
     }
   ],
   "prefer_related_applications": false

@@ -13,7 +13,7 @@ kotlin {
     jvmToolchain(21)
 
     android {
-        namespace = "com.neteinstein.gatherbox.app"
+        namespace = "org.neteinstein.gamebox.app"
         compileSdk =
             libs.versions.android.compileSdk
                 .get()
@@ -90,6 +90,6 @@ kotlin {
 
 compose.resources {
     publicResClass = false
-    packageOfResClass = "com.neteinstein.gatherbox.app.resources"
+    packageOfResClass = "org.neteinstein.gamebox.app.resources"
     generateResClass = always
 }

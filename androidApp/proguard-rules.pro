@@ -6,7 +6,7 @@
 # definition and the call site, so keeping it would only make the APK bigger.
 #
 # Needs no rule here:
-# - Manifest components (GatherBoxApplication, MainActivity): AGP keeps them from the merged manifest.
+# - Manifest components (GameBoxApplication, MainActivity): AGP keeps them from the merged manifest.
 # - kotlinx.serialization (catalog DTOs, navigation routes): the library ships rules that keep each
 #   @Serializable class's generated serializer. scripts/verify-obfuscation.sh checks they survive.
 # - Koin: definitions are lambdas / constructor references, resolved by KClass, never by name.

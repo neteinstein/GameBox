@@ -41,7 +41,7 @@ If a category was added, check that the UI copes: the category grid is data-driv
 
 ## 3. Sync the digital games
 
-Open `docs/source/my-games.en.html` and `.pt.html`. In the sections "Educational Games"/"Jogos educativos" and "Festivity Games"/"Jogos festivos", compare each game's title, description (the paragraph under the title), web-version URL and GitHub link with `feature/digital/src/commonMain/kotlin/com/neteinstein/gatherbox/feature/digital/data/DigitalGameCatalog.kt`. Copy changes verbatim.
+Open `docs/source/my-games.en.html` and `.pt.html`. In the sections "Educational Games"/"Jogos educativos" and "Festivity Games"/"Jogos festivos", compare each game's title, description (the paragraph under the title), web-version URL and GitHub link with `feature/digital/src/commonMain/kotlin/org/neteinstein/gamebox/feature/digital/data/DigitalGameCatalog.kt`. Copy changes verbatim.
 
 For a new game:
 1. Download its icon from the page's `/_astro/<name>-icon.*.webp` into `feature/digital/src/commonMain/composeResources/drawable/icon_<key>.webp`.

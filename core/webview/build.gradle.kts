@@ -11,7 +11,7 @@ kotlin {
     jvmToolchain(21)
 
     android {
-        namespace = "com.neteinstein.gatherbox.core.webview"
+        namespace = "org.neteinstein.gamebox.core.webview"
         compileSdk =
             libs.versions.android.compileSdk
                 .get()

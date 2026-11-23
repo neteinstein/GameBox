@@ -10,7 +10,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		6A1B2C3D4E5F600000000002 /* GatherBox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GatherBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6A1B2C3D4E5F600000000002 /* GameBox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GameBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6A1B2C3D4E5F600000000003 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		6A1B2C3D4E5F600000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -55,7 +55,7 @@
 		6A1B2C3D4E5F600000000032 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				6A1B2C3D4E5F600000000002 /* GatherBox.app */,
+				6A1B2C3D4E5F600000000002 /* GameBox.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -83,7 +83,7 @@
 			packageProductDependencies = (
 			);
 			productName = iosApp;
-			productReference = 6A1B2C3D4E5F600000000002 /* GatherBox.app */;
+			productReference = 6A1B2C3D4E5F600000000002 /* GameBox.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -228,7 +228,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = GatherBox;
+				INFOPLIST_KEY_CFBundleDisplayName = GameBox;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.family";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -269,7 +269,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = GatherBox;
+				INFOPLIST_KEY_CFBundleDisplayName = GameBox;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.family";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

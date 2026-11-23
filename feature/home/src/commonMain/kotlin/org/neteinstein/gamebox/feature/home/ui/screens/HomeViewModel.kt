@@ -1,0 +1,29 @@
+package org.neteinstein.gamebox.feature.home.ui.screens
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import org.neteinstein.gamebox.feature.home.domain.GetPlayCountsUseCase
+import org.neteinstein.gamebox.feature.home.domain.PlayCounts
+
+data class HomeUiState(
+    val counts: PlayCounts? = null,
+)
+
+class HomeViewModel(
+    private val getPlayCounts: GetPlayCountsUseCase,
+) : ViewModel() {
+    private val _state = MutableStateFlow(HomeUiState())
+    val state: StateFlow<HomeUiState> = _state.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val counts = getPlayCounts()
+            _state.update { it.copy(counts = counts) }
+        }
+    }
+}
