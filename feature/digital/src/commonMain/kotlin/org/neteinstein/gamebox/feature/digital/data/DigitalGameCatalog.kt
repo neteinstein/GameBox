@@ -64,22 +64,22 @@ internal object DigitalGameCatalog {
                     ),
             ),
             Entry(
-                id = "multiquest",
-                title = "MultiQuest",
-                playUrl = "https://neteinstein.github.io/MultiQuest/",
+                id = "pensatempo",
+                title = "Pensatempo",
+                playUrl = "https://pensatempo.pedrovicente.pt/",
                 section = DigitalSection.EDUCATION,
                 minPlayers = 2,
-                maxPlayers = 6,
-                iconKey = "multiquest",
-                sourceUrl = "https://github.com/neteinstein/MultiQuest",
+                maxPlayers = 10,
+                iconKey = "pensatempo",
+                sourceUrl = "https://github.com/neteinstein/Pensatempo",
                 description =
                     mapOf(
                         AppLanguage.EN to
-                            "A quiz board game for 2 to 6 players on one device: roll the die, answer questions on maths, Portuguese " +
+                            "A quiz board game for 2 to 10 players on one device: roll the die, answer questions on maths, Portuguese " +
                             "history, science, Portuguese and English, and be the first to land exactly on square 75. Each player picks " +
                             "their own difficulty.",
                         AppLanguage.PT to
-                            "Um jogo de tabuleiro de perguntas para 2 a 6 jogadores no mesmo dispositivo: lança o dado, responde a " +
+                            "Um jogo de tabuleiro de perguntas para 2 a 10 jogadores no mesmo dispositivo: lança o dado, responde a " +
                             "perguntas de matemática, história de Portugal, ciências, português e inglês, e sê o primeiro a chegar " +
                             "exatamente à casa 75. Cada jogador escolhe a sua dificuldade.",
                     ),

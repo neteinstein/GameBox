@@ -37,7 +37,7 @@ class DigitalTest {
     fun catalogHasTheThreeEducationGamesAndHalloweenMinder() =
         runTest {
             val games = repo.games()
-            assertEquals(listOf("math-clash", "memory-clash", "multiquest", "halloween-minder"), games.map { it.id })
+            assertEquals(listOf("math-clash", "memory-clash", "pensatempo", "halloween-minder"), games.map { it.id })
             assertEquals(3, games.count { it.section == DigitalSection.EDUCATION })
             assertEquals(DigitalSection.FESTIVE, games.last().section)
             assertTrue(games.all { it.playUrl.startsWith("https://") && it.playUrl.endsWith("/") })
@@ -75,9 +75,9 @@ class DigitalTest {
     @Test
     fun playerTracksLoadingErrorAndRetry() =
         runTest {
-            val vm = GamePlayerViewModel("multiquest", GetDigitalGameUseCase(repo))
+            val vm = GamePlayerViewModel("pensatempo", GetDigitalGameUseCase(repo))
             assertEquals(
-                "MultiQuest",
+                "Pensatempo",
                 vm.state.value.game
                     ?.title,
             )
