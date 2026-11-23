@@ -1,11 +1,14 @@
-// Gradle init script for sandboxed/cloud agent containers only.
+// Gradle init script that adds Google's mirror of Maven Central ahead of the build's own
+// repositories (and points Robolectric's android-all downloader at it). Never committed into the
+// build itself; used in two places:
 //
-// Maven Central (repo.maven.apache.org) intermittently answers 404/429 through
-// the agent egress proxy, and Gradle caches those misses. Google's mirror of
-// Maven Central is reliable there, so try it first, and point Robolectric's own
-// android-all downloader at it too. Installed into ~/.gradle/init.d by
-// `scripts/setup-android-sdk.sh --maven-mirror`; never needed on developer
-// machines or in CI.
+// - Sandboxed/cloud agent containers, where Maven Central intermittently answers 404/429 through
+//   the egress proxy and Gradle caches those misses. Installed into ~/.gradle/init.d by
+//   `scripts/setup-android-sdk.sh --maven-mirror`.
+// - CI's last retry: scripts/gradle-retry.sh passes it with --init-script when Maven Central and
+//   the Plugin Portal were unreachable from a runner on the earlier attempts.
+//
+// Not needed on developer machines.
 val mirror = "https://maven-central.storage-download.googleapis.com/maven2/"
 
 beforeSettings {
