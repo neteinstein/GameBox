@@ -1,0 +1,280 @@
+name: PR Checks
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+    types: [ opened, synchronize, reopened ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: '21'
+  JAVA_DISTRIBUTION: 'temurin'
+
+# Every job runs in parallel. Each sets up the same JDK + Gradle cache; see CI_CD.md for the map.
+# Gradle steps go through scripts/gradle-retry.sh (3 attempts): Maven Central / Plugin Portal and
+# GitHub release downloads fail transiently on single runners. Real build/test failures still fail.
+jobs:
+  # ─── Lint ───────────────────────────────────────────────────────────────────
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # The bundled catalog JSON must match the committed source HTML (docs/source/).
+      - name: Check the game catalog is up to date
+        run: python3 scripts/extract_games.py --check
+
+      - name: Run ktlint (+ Compose rules)
+        run: ./scripts/gradle-retry.sh ktlintCheck --console=plain
+
+      - name: Run Android Lint
+        run: ./scripts/gradle-retry.sh :androidApp:lintDebug
+
+      - name: Upload lint reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lint-reports
+          path: |
+            **/build/reports/ktlint/
+            androidApp/build/reports/lint-results-debug.*
+          if-no-files-found: warn
+
+  # ─── Compile ────────────────────────────────────────────────────────────────
+  compile:
+    name: Compile Android
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # No platform secret files today. When one is added (e.g. google-services.json), copy its
+      # committed placeholder here so the build validates without real credentials:
+      #   cp androidApp/google-services.json.ci androidApp/google-services.json
+      - name: Compile debug
+        run: ./scripts/gradle-retry.sh assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: debug-apk
+          path: androidApp/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+  # ─── Minified Release ───────────────────────────────────────────────────────
+  # assembleDebug never runs R8, so a broken keep rule would only show after merge. This builds
+  # the same minified/obfuscated/resource-shrunk APK as release.yml (debug-signed: no secrets on
+  # PRs) and asserts on R8's mapping that obfuscation happened and what must survive did.
+  minified-release:
+    name: Minified Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build minified release APK
+        run: ./scripts/gradle-retry.sh assembleRelease
+
+      - name: Verify obfuscation
+        run: ./scripts/verify-obfuscation.sh
+
+      - name: Upload R8 mapping
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r8-mapping
+          path: androidApp/build/outputs/mapping/release/
+          if-no-files-found: warn
+
+  # ─── Unit Tests ─────────────────────────────────────────────────────────────
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # Every module's commonTest on the JVM (the Android host-test compilation of each KMP module).
+      - name: Run unit tests
+        run: ./scripts/gradle-retry.sh testAndroidHostTest
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: unit-test-results
+          path: '**/build/test-results/**/*.xml'
+          if-no-files-found: warn
+
+      - name: Publish unit test results
+        if: always()
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        with:
+          files: '**/build/test-results/**/*.xml'
+          comment_title: '🧪 Unit Test Results'
+
+  # ─── Web (wasmJs) ───────────────────────────────────────────────────────────
+  compile-web:
+    name: Compile Web
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build wasmJs production distribution
+        run: ./scripts/gradle-retry.sh :webApp:wasmJsBrowserDistribution
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-dist
+          path: webApp/build/dist/wasmJs/productionExecutable/
+          if-no-files-found: error
+
+  # ─── iOS ────────────────────────────────────────────────────────────────────
+  # Needs macOS (Kotlin/Native's Apple toolchain + Xcode). Builds the hand-authored Xcode project
+  # for the simulator, unsigned: its Run Script phase compiles and embeds the ComposeApp framework
+  # through Gradle, so this covers the shared Kotlin code for iOS and the Swift entry point.
+  build-ios:
+    name: Build iOS
+    runs-on: macos-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Cache Kotlin/Native toolchain
+        uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - name: Build for the iOS simulator
+        run: |
+          xcodebuild build \
+            -project iosApp/iosApp.xcodeproj \
+            -scheme iosApp \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO
+
+  # ─── Code Coverage ──────────────────────────────────────────────────────────
+  coverage:
+    name: Code Coverage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # Kover merges every module's host tests at the root (kover(...) dependencies in the root
+      # build.gradle.kts). Compose UI is filtered out; koverVerify enforces >= 80 % lines.
+      - name: Run tests with coverage
+        run: ./scripts/gradle-retry.sh testAndroidHostTest koverXmlReport koverHtmlReport koverLog koverVerify
+
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-reports
+          path: build/reports/kover/
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          files: build/reports/kover/report.xml
+          # Optional: set CODECOV_TOKEN once the repository is added on codecov.io.
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false

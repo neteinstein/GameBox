@@ -1,0 +1,48 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+kotlin-js-store/
+local.properties
+
+# IDEs
+*.iml
+.idea/
+.vscode/
+.fleet/
+.DS_Store
+
+# Android
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+output-metadata.json
+
+# Signing material — never commit (CI decodes it from secrets)
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+keystore.properties
+
+# Platform secrets — never commit. CI copies the committed *.ci placeholders in for build
+# validation only (see CI_CD.md, "Secrets").
+google-services.json
+GoogleService-Info.plist
+!**/*.ci
+
+# Xcode
+iosApp/build/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+*.xcworkspace/xcuserdata/
+iosApp/iosApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+
+# Kotlin/Native
+*.klib
+
+# Python
+__pycache__/

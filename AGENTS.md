@@ -1,0 +1,140 @@
+# AGENTS.md — GatherBox
+
+Guidance for coding agents (and humans) working in this repository. Read it before you change anything.
+
+GatherBox is one app with two big choices:
+- **In person:** 365 physical party games from <https://www.pedrovicente.pt/games>, rendered natively (searchable, filterable, offline).
+- **Digital:** the browser games from <https://www.pedrovicente.pt/my-games> (MathClash, Memory Clash, MultiQuest, plus Halloween Minder), played inside the app's web view.
+
+It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
+
+## Stack
+
+- Kotlin Multiplatform + Compose Multiplatform (Material 3). Targets: `android`, `iosArm64`, `iosSimulatorArm64`, `wasmJs`. **No `iosX64`**: it was removed upstream.
+- MVVM: ViewModels (`org.jetbrains.androidx.lifecycle`) expose `StateFlow<XxxUiState>`, and Coroutines do the work.
+- Koin 4 for DI, navigation-compose (JetBrains) with type-safe `@Serializable` routes, and shared-element transitions.
+- kotlinx.serialization for the bundled catalog, Coil 3 + Ktor for remote illustrations, and multiplatform-settings for the theme preference.
+- Gradle Kotlin DSL with **all versions in `gradle/libs.versions.toml`**. AGP 9, compile/target SDK 37, minSdk 32.
+- Tests use `kotlin.test` + kotlinx-coroutines-test in `commonTest`, run on the JVM. Coverage uses Kover; lint uses ktlint with Compose rules plus Android Lint.
+
+## Module layout (and why)
+
+```
+core/model         Pure Kotlin domain models (InPersonGame, GameFilter, DigitalGame, ThemeMode…). No Compose, ever.
+core/designsystem  Theme (light/dark × two "worlds"), fonts, motion tokens, shared composables.
+core/webview       expect/actual GameWebView: Android WebView, iOS WKWebView, web <iframe> overlay.
+feature/home       Landing screen (the two big choices).
+feature/inperson   In-person catalog: domain/ (repo interface, use cases), data/ (bundled JSON), ui/.
+feature/digital    Digital games: domain/, data/ (static catalog), ui/ (list + player).
+composeApp         App shell: App(), navigation, di/AppModule.kt, di/InitKoin.kt, theme persistence.
+                   Also builds the iOS framework "ComposeApp".
+androidApp         com.android.application: manifest, MainActivity, GatherBoxApplication, R8 rules.
+webApp             wasmJs executable: Main.kt, index.html, PWA manifest, service worker.
+iosApp             Hand-authored Xcode project + SwiftUI entry point.
+```
+
+Why it is split this way:
+- **AGP 9 forbids** applying `org.jetbrains.kotlin.multiplatform` and `com.android.application` to the same module. Shared code therefore lives in KMP *library* modules (`com.android.kotlin.multiplatform.library`), and `androidApp` is a thin application module.
+- **One module per feature**, each with its own clean-architecture layers: `domain/` (models, use cases, repository interfaces, no Compose types), `data/` (implementations, data sources), and `ui/{screens,components}`. Features never depend on each other. When one needs another's data, it declares an interface in its own domain and `composeApp` bridges it. Example: `feature/home/domain/PlayCountsProvider` is implemented by `composeApp/.../data/PlayCountsProviderImpl`.
+- **commonMain first.** Platform source sets exist only where a platform genuinely can't share code: `core/webview` (web views), `composeApp/iosMain` (the `UIViewController` entry), and `webApp`. The device language comes from Compose's common `Locale.current`, so it needs no expect/actual.
+
+## Conventions
+
+### MVVM
+- Every screen has a `XxxViewModel` (in `ui/screens/<screen>/`) with an immutable `data class XxxUiState`, exposed as `StateFlow`. UI events go back as plain method calls (`onQueryChange`, `onSurpriseMe`, …).
+- One-shot navigation requests are state fields (e.g. `openGameId`) that the screen consumes and acknowledges (`onNavigated()`).
+- `XxxScreen(…, viewModel = koinViewModel())` collects the state and forwards events. `XxxContent(state, callbacks…)` is **stateless** and has a `@Preview`. Composables hold no business logic.
+- Parameterised ViewModels use `koinViewModel(key = …) { parametersOf(id) }`.
+
+### Koin
+- **All** registrations live in `composeApp/src/commonMain/.../di/AppModule.kt`: data sources, repositories, use cases and ViewModels of every feature. Don't add per-platform modules.
+- Bootstrap lives separately, in `di/InitKoin.kt`:
+  - Android calls `initKoin { androidContext(...) }` in `GatherBoxApplication`.
+  - iOS calls `InitKoinKt.doInitKoin()` in `iOSApp.init()`.
+  - Web calls `initKoin()` in `main()`.
+- `AppModuleTest` resolves every ViewModel from the real graph. Add a line there when you add a ViewModel.
+
+### Testing
+- Every test goes in a module's `commonTest`, using `kotlin.test`. They run on the JVM through the Android host-test compilation: `./gradlew testAndroidHostTest` for all modules, or `:feature:inperson:testAndroidHostTest` for one. This is the KMP-library counterpart of `testDebugUnitTest`.
+- **New domain/data code arrives with tests.** CI can verify them on every PR without an emulator.
+- ViewModel tests use `Dispatchers.setMain(UnconfinedTestDispatcher())` and fakes. Don't use a mocking library.
+- Coverage: Kover merges all modules at the root and excludes Compose UI. `koverVerify` enforces ≥ 80 % lines.
+
+### Strings and UI
+- User-visible text goes in each module's `composeResources/values/strings.xml` **and** `values-pt/strings.xml`. Never hardcode it.
+- Apostrophes: write `’` (typographic). Compose resources do **not** unescape `\'`, so it would show literally.
+- The theme is light and dark × two worlds (`World.IN_PERSON` coral → tangerine, `World.DIGITAL` indigo → teal). Take colours from `GatherBoxTheme.world(...)` / `MaterialTheme`, never literals in feature code.
+- Layout is edge to edge. Headers pad with `WindowInsets.safeDrawing`, and lists pad the navigation bar.
+
+## Source content (authoritative — do not invent)
+
+The game content is **derived from pedrovicente.pt**, not written for this app. The canonical sources are committed:
+
+| Canonical file | What it is | Feeds |
+| --- | --- | --- |
+| `docs/source/games.en.html` | Snapshot of <https://www.pedrovicente.pt/games>; each `<section aria-labelledby="<id>-title">` is a category, each `<article data-spotlight>` a game | `feature/inperson/src/commonMain/composeResources/files/games.en.json` |
+| `docs/source/games.pt.html` | Snapshot of <https://www.pedrovicente.pt/pt/games> (same ids/order) | `games.pt.json` |
+| `docs/source/my-games.en.html`, `my-games.pt.html` | Snapshot of <https://www.pedrovicente.pt/my-games>; the "Educational Games" and "Festivity Games" sections | `feature/digital/.../data/DigitalGameCatalog.kt` (copied by hand) |
+
+Rules:
+- The JSON is **generated** by `scripts/extract_games.py` and checked by `--check` in CI. Never edit it by hand.
+- Copy titles, rules, materials, descriptions and video links **verbatim**. Don't "clean up", shorten, translate, merge or invent games, rules or copy that aren't in the source. Typos and odd phrasing in the source stay as they are.
+- The only derived data is the filter `facets` (indoor/outdoor, min age, max players, pairs, needs materials), computed from the English card in `extract_games.py`.
+- To refresh the content, use the skill `.claude/skills/refresh-game-catalog`.
+- Illustrations aren't bundled. They load from `https://www.pedrovicente.pt/_astro/*.webp`, which allows CORS (`*`), and fall back to an emoji placeholder offline. The digital games' icons *are* bundled (`feature/digital/composeResources/drawable`).
+- **Reachability:** pedrovicente.pt and `*.github.io` were reachable from the cloud agent container when this repo was set up. Other sandboxes may block them. If yours does, work from the committed snapshots and say so in the PR.
+
+## Build and verify
+
+```bash
+./scripts/setup-android-sdk.sh --maven-mirror   # fresh container: Android SDK + Maven Central mirror
+python3 scripts/extract_games.py --check        # catalog JSON matches docs/source
+./gradlew ktlintCheck                           # style (ktlintFormat fixes most)
+./gradlew :androidApp:lintDebug                 # Android Lint
+./gradlew testAndroidHostTest                   # all unit tests (JVM)
+./gradlew testAndroidHostTest koverVerify       # + coverage gate
+./gradlew assembleDebug                         # Android debug APK
+./gradlew assembleRelease && ./scripts/verify-obfuscation.sh   # R8 release + assertions
+./gradlew :webApp:wasmJsBrowserDistribution     # web build → webApp/build/dist/wasmJs/productionExecutable
+```
+
+To check UI changes without a device, use the skill `.claude/skills/check-web-ui`: serve the web build and screenshot it with Playwright (`scripts/web-screenshots.js`).
+
+### What a cloud/sandboxed agent can and cannot check
+
+- **Can (verified in the setup session):**
+  - the catalog check
+  - ktlint and Android Lint
+  - all unit tests and Kover
+  - `assembleDebug`, `assembleRelease` + obfuscation check
+  - the wasm build, screenshotted in headless Chromium
+
+  These need Google Maven, Maven Central (through the mirror), services.gradle.org and the Android SDK download. A container that blocks those can't build at all. Then the only thing you can check offline is `python3 scripts/extract_games.py --check`.
+- **Cannot:**
+  - anything iOS (Kotlin/Native Apple targets and Xcode need macOS)
+  - running the Android app (no emulator)
+
+  The **CI on the PR is the real build signal**, especially the `Build iOS` job. Say this in the PR's "Not run, and why".
+
+## Gotchas
+
+- **AGP 9 module split:** don't add `com.android.application` to a KMP module, or the KMP plugin to `androidApp`. KMP library modules configure Android inside `kotlin { android { … } }` (namespace, SDKs, `withHostTest {}`, `androidResources.enable`).
+- **Version catalog only:** no version strings in any `build.gradle.kts`. Before bumping, check the new version supports every target (android, iosArm64, iosSimulatorArm64, wasmJs) and matches the Compose Multiplatform/lifecycle line. Koin comes in through its BOM. `composeApp` exports the BOM with `api(platform(...))` because `koin-core` is `api`. Without that, webApp fails with "Could not find io.insert-koin:koin-core:."
+- **Compose resources:** every module with resources sets `generateResClass = always` and its own `packageOfResClass`. Without that, feature modules (which get `components-resources` transitively) generate no `Res`.
+- **iOS Koin init name:** Kotlin/Native exports `initKoin()` as `doInitKoin()`, because Obj-C reserves `init*`. Default arguments aren't exported, which is why `InitKoin.kt` has a no-arg overload for Swift.
+- **Hand-authored Xcode project:** `iosApp/iosApp.xcodeproj/project.pbxproj` was written by hand, not exported from Xcode, and there's no CocoaPods or xcodegen.
+  - It's a single app target with a "Compile Kotlin Framework" Run Script phase that runs `./gradlew :composeApp:embedAndSignAppleFrameworkForXcode`.
+  - `FRAMEWORK_SEARCH_PATHS` points at `composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)`, and `OTHER_LDFLAGS` has `-framework ComposeApp` (a static framework).
+  - Swift sources live in the *synchronized* folder `iosApp/iosApp`, so adding a file needs no pbxproj edit.
+  - If you edit the pbxproj, keep object IDs unique 24-hex strings, and remember `x86_64` is excluded.
+- **Web view per platform:** the web build draws games as an HTML `<iframe>` overlay above the Compose canvas (`drawsOwnChrome = true`), with its own close and "open in new tab" pills. Compose for web already maps **Esc to Back**, so don't add a key listener, or Back fires twice. Offline, the overlay isn't added, so the Compose error state with Retry stays visible.
+- **`Dispatchers.IO` doesn't exist on wasm.** Use `Dispatchers.Default` in common code.
+- **R8:** the keep rules are minimal on purpose (see `androidApp/proguard-rules.pro`). `scripts/verify-obfuscation.sh` asserts app classes are renamed and the manifest classes and `@Serializable` serializers (catalog DTOs, nav routes) survive. Extend its lists when you add something reached by name.
+- **Sandbox Maven:** Maven Central can return 429/404 through the agent proxy. `scripts/setup-android-sdk.sh --maven-mirror` installs an init script that tries Google's mirror first. Never commit that into the build.
+- **Kover + AGP 9:** run the test tasks explicitly before `koverXmlReport`/`koverVerify`, as CI does.
+
+## Commits and PRs
+
+- Use Conventional Commits, e.g. `feat(inperson): …`, `fix(webview): …`, `docs(agents): …`, `ci: …`. The PR title is checked by `.github/workflows/pr-title.yml`.
+- Fill in `.github/pull_request_template.md`. The **Test plan must state what couldn't be run and why.**
+- CI/CD topology, secrets and signing are documented in [`CI_CD.md`](CI_CD.md).

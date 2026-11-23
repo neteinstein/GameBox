@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="digital_eyebrow">Digital</string>
+    <string name="digital_title">Learn and play on one screen</string>
+    <string name="digital_subtitle">Pass the phone or gather round a tablet</string>
+    <string name="section_education">Educational Games</string>
+    <string name="section_festive">Festivity Games</string>
+    <string name="players_range">%1$d–%2$d players · one device</string>
+    <string name="play">Play</string>
+    <string name="source_code">Source code</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="open_in_new_tab">Open in new tab</string>
+    <string name="loading_game">Warming up the game…</string>
+    <string name="error_title">Can’t reach the game</string>
+    <string name="error_body">These games run online. Check your connection and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="not_found_title">Game not found</string>
+    <string name="credit">Web games by Pedro Vicente, from pedrovicente.pt/my-games</string>
+</resources>

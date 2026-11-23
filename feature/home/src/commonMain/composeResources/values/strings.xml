@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GatherBox</string>
+    <string name="greeting">Game night, sorted.</string>
+    <string name="tagline">Pick your play: around the room or around a screen.</string>
+    <string name="inperson_eyebrow">In person</string>
+    <string name="inperson_title">Party games</string>
+    <string name="inperson_body">%1$d games for the room you’re in</string>
+    <string name="digital_eyebrow">Digital</string>
+    <string name="digital_title">Screen games</string>
+    <string name="digital_body">%1$d web games to learn and play together</string>
+    <string name="theme_system">Theme: follow system</string>
+    <string name="theme_light">Theme: light</string>
+    <string name="theme_dark">Theme: dark</string>
+</resources>

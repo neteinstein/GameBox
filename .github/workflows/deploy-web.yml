@@ -1,0 +1,71 @@
+name: Deploy Web
+
+# Publishes webApp's wasmJs production build to GitHub Pages on every push to main.
+# Paused until enabled: set the repository variable DEPLOY_GITHUB_PAGES to 'true'
+# (Settings → Secrets and variables → Actions → Variables) and Settings → Pages → Source to
+# "GitHub Actions". See CI_CD.md.
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+concurrency:
+  group: web-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  JAVA_VERSION: '21'
+  JAVA_DISTRIBUTION: 'temurin'
+  DIST_DIR: webApp/build/dist/wasmJs/productionExecutable
+
+jobs:
+  build:
+    name: Build wasmJs distribution
+    if: vars.DEPLOY_GITHUB_PAGES == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build wasmJs production distribution
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew :webApp:wasmJsBrowserDistribution --no-daemon --stacktrace && exit 0
+            echo "::warning::Web build failed (attempt $attempt), retrying in 30 s"
+            sleep 30
+          done
+          exit 1
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ env.DIST_DIR }}
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
