@@ -100,6 +100,8 @@ python3 scripts/extract_games.py --check        # catalog JSON matches docs/sour
 ./gradlew :webApp:wasmJsBrowserDistribution     # web build → webApp/build/dist/wasmJs/productionExecutable
 ```
 
+Play Store listing (text, graphics, screenshots, privacy policy, Play Console answers) lives in `store-listing/`; see its README. Regenerate the graphics with `store-listing/scripts/store_assets/build.sh` after a visible UI change.
+
 To check UI changes without a device, use the skill `.claude/skills/check-web-ui`: serve the web build and screenshot it with Playwright (`scripts/web-screenshots.js`).
 
 ### What a cloud/sandboxed agent can and cannot check

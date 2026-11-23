@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only the theme preference is stored; back it up and transfer it. WebView data stays local. -->
+<!-- Only the theme and language preferences are stored; back them up and transfer them. WebView data stays local. -->
 <data-extraction-rules>
     <cloud-backup>
         <include domain="sharedpref" path="." />
