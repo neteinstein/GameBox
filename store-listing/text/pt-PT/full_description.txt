@@ -20,7 +20,7 @@ Pesquisa por nome, material ou idade. Filtra por jogos de interior ou exterior, 
 Passa o telemóvel ou juntem-se à volta de um tablet para os jogos web de pedrovicente.pt/my-games:
 • MathClash: acerta nas contas e pinta o tabuleiro, de 2 a 4 jogadores
 • Memory Clash: repete as sequências e conquista o tabuleiro, de 2 a 4 jogadores
-• MultiQuest: um jogo de tabuleiro com perguntas, de 2 a 6 jogadores
+• Pensatempo: um jogo de tabuleiro com perguntas, de 2 a 10 jogadores
 • Halloween Minder: um jogo de labirinto assustador e parvo
 
 ✨ FEITO PARA NÃO ATRAPALHAR
