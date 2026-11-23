@@ -144,9 +144,10 @@ fun GamePlayerContent(
                 }
             }
         }
-        // The web build draws its own close pill above the game (see GameWebView.wasmJs.kt), except
-        // when the game is not showing.
-        if (!drawsOwnChrome || state.error || state.notFound || state.game == null) {
+        // On Android and iOS there is no close button: players leave with the system back
+        // gesture/button. The web build draws its own close pill above the game (see
+        // GameWebView.wasmJs.kt), so this one only covers the web while the game isn't showing.
+        if (drawsOwnChrome && (state.error || state.notFound || state.game == null)) {
             Row(Modifier.safeDrawingPadding().padding(12.dp)) {
                 FilledIconButton(
                     onClick = onClose,
