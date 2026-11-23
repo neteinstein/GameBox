@@ -118,7 +118,7 @@ To check UI changes without a device, use the skill `.claude/skills/check-web-ui
 
 ## Gotchas
 
-- **Name:** the app is **GameBox**, with package and application id `org.neteinstein.gamebox` and iOS bundle id `org.neteinstein.gamebox`. The GitHub repository and the checkout folder are still called `GatherBox`, the app's original name. Don't "fix" the repo name in code, and don't reintroduce the old name in code.
+- **Name:** the app is **GameBox**, with package, Android application id and iOS bundle id `org.neteinstein.gamebox`. It was first called GatherBox (package `com.neteinstein.gatherbox`), and the GitHub repository was renamed from `neteinstein/GatherBox` to `neteinstein/GameBox`. Old clones and cloud checkouts may still sit in a `GatherBox/` folder, and GitHub redirects the old URL. Don't reintroduce the old name in code.
 - **AGP 9 module split:** don't add `com.android.application` to a KMP module, or the KMP plugin to `androidApp`. KMP library modules configure Android inside `kotlin { android { … } }` (namespace, SDKs, `withHostTest {}`, `androidResources.enable`).
 - **Version catalog only:** no version strings in any `build.gradle.kts`. Before bumping, check the new version supports every target (android, iosArm64, iosSimulatorArm64, wasmJs) and matches the Compose Multiplatform/lifecycle line. Koin comes in through its BOM. `composeApp` exports the BOM with `api(platform(...))` because `koin-core` is `api`. Without that, webApp fails with "Could not find io.insert-koin:koin-core:."
 - **Compose resources:** every module with resources sets `generateResClass = always` and its own `packageOfResClass`. Without that, feature modules (which get `components-resources` transitively) generate no `Res`.
