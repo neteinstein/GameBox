@@ -10,7 +10,7 @@ PR checks run as parallel jobs. A signed Android release comes from `main`, and 
 | PR Checks | `.github/workflows/pr.yml` | PRs into `main` or `develop` (opened, synchronised, reopened). Superseded runs are cancelled. |
 | PR title | `.github/workflows/pr-title.yml` | PRs (opened, edited, synchronised, reopened) |
 | Release | `.github/workflows/release.yml` | Push to `main`; manual run |
-| Deploy Web | `.github/workflows/deploy-web.yml` | Push to `main`; manual run. **Paused** until `DEPLOY_GITHUB_PAGES` is `true`. |
+| Deploy Web | `.github/workflows/deploy-web.yml` | Push to `main`; manual run. Builds every time; deploys once Pages is set to GitHub Actions. |
 | Dependabot | `.github/dependabot.yml` | Weekly `gradle` and `github-actions` update PRs |
 
 Every Gradle job uses Temurin JDK 21, `actions/setup-java` with the Gradle cache, and `gradle/actions/setup-gradle`. Gradle runs with `--no-daemon --stacktrace`.
@@ -41,17 +41,15 @@ The title must be a Conventional Commit: `type(scope)!: subject`, where the type
 ### Release (Android)
 
 On every push to `main` (or a manual run):
-1. It checks for the four signing secrets. If any is missing, it **skips with a notice** and doesn't fail.
+1. It checks for the four signing secrets.
 2. It re-runs `ktlintCheck testAndroidHostTest`, because a squash merge lands a commit PR Checks never built.
-3. It decodes the keystore and builds the signed `assembleRelease bundleRelease`, with `versionCode` = run number and `versionName` = `1.0.<run>`.
+3. It builds `assembleRelease bundleRelease`, with `versionCode` = run number and `versionName` = `1.0.<run>`. With the secrets, it decodes the keystore and signs with the upload key. **Without them, it falls back to debug signing** (androidApp/build.gradle.kts).
 4. It runs `verify-obfuscation.sh`.
-5. It creates a GitHub Release `v1.0.<run>` with the APK, the AAB and the R8 `mapping.txt`.
+5. It creates a GitHub Release `v1.0.<run>` with the APK, the AAB and the R8 `mapping.txt`. A debug-signed build is marked as a **pre-release** and says so in its notes: fine to sideload for testing, not for Google Play. Re-running the same run refreshes the assets instead of failing.
 
 ### Deploy Web
 
-This builds the wasm distribution and deploys it with `actions/upload-pages-artifact` + `actions/deploy-pages`. To enable it:
-1. Settings → Pages → Source = **GitHub Actions**.
-2. Settings → Secrets and variables → Actions → Variables: `DEPLOY_GITHUB_PAGES` = `true`.
+On every push to `main` (or a manual run), it builds the wasm distribution (kept as the `web-dist` artifact), then checks whether GitHub Pages deploys from GitHub Actions. If it does, it deploys with `actions/upload-pages-artifact` + `actions/deploy-pages`. If not, it skips the deploy with a notice instead of failing. `GITHUB_TOKEN` can't turn Pages on (that needs admin), so do it once by hand: Settings → Pages → Source = **GitHub Actions**.
 
 The site is a PWA: the service worker precaches the build (`precache.json` is written by `webApp/build.gradle.kts`), so it opens offline once installed. The digital games themselves need the network.
 
@@ -64,7 +62,6 @@ The site is a PWA: the service worker precaches the build (`precache.json` is wr
 | `KEY_ALIAS` | secret | release.yml | Key alias |
 | `KEY_PASSWORD` | secret | release.yml | Key password |
 | `CODECOV_TOKEN` | secret (optional) | pr.yml | Codecov upload; the job doesn't fail without it |
-| `DEPLOY_GITHUB_PAGES` | variable | deploy-web.yml | `true` turns on the Pages deploy |
 
 **Platform secret files.** The app uses no Firebase or other config files today. `.gitignore` already ignores `google-services.json` and `GoogleService-Info.plist`. If one is added:
 1. Commit a placeholder next to it as `*.ci` (e.g. `androidApp/google-services.json.ci`, with fake ids). `!**/*.ci` keeps it tracked.
@@ -75,6 +72,6 @@ The site is a PWA: the service worker precaches the build (`precache.json` is wr
 
 | Platform | Status |
 | --- | --- |
-| Android | Release signing is ready but **inactive until the four secrets are set**. Locally and on PRs, `assembleRelease` falls back to debug signing (androidApp/build.gradle.kts). Play Console upload isn't automated: upload the `.aab` from the GitHub Release by hand. |
+| Android | Release signing is ready but **inactive until the four secrets are set**; until then each push to `main` publishes a debug-signed pre-release. Locally and on PRs, `assembleRelease` falls back to debug signing (androidApp/build.gradle.kts). Play Console upload isn't automated: upload the `.aab` from the GitHub Release by hand. |
 | iOS | **Unsigned.** CI builds for the simulator only. `iosApp/Configuration/Config.xcconfig` has an empty `TEAM_ID`. App Store signing and TestFlight upload aren't set up (they'd need an Apple Developer team, a certificate and a provisioning profile as secrets). |
-| Web | No signing. Deployed to GitHub Pages when enabled. |
+| Web | No signing. Deployed to GitHub Pages on every push to `main` once Pages' source is GitHub Actions. |
