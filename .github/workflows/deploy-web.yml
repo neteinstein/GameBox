@@ -1,9 +1,9 @@
 name: Deploy Web
 
-# Publishes webApp's wasmJs production build to GitHub Pages on every push to main.
-# Paused until enabled: set the repository variable DEPLOY_GITHUB_PAGES to 'true'
-# (Settings → Secrets and variables → Actions → Variables) and Settings → Pages → Source to
-# "GitHub Actions". See CI_CD.md.
+# Builds webApp's wasmJs production distribution on every push to main and publishes it to GitHub
+# Pages. The build always runs (and is kept as the `web-dist` artifact). The deploy job runs when
+# GitHub Pages is set up with Source = "GitHub Actions" (Settings → Pages); until then it is
+# skipped with a notice instead of failing. See CI_CD.md.
 
 on:
   push:
@@ -25,8 +25,12 @@ env:
 jobs:
   build:
     name: Build wasmJs distribution
-    if: vars.DEPLOY_GITHUB_PAGES == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages: ${{ steps.pages.outputs.enabled }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -42,15 +46,30 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build wasmJs production distribution
+        run: ./scripts/gradle-retry.sh :webApp:wasmJsBrowserDistribution
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-dist
+          path: ${{ env.DIST_DIR }}
+
+      # GITHUB_TOKEN can't turn Pages on (that needs admin), so only check whether it's on.
+      - name: Check GitHub Pages is enabled
+        id: pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for attempt in 1 2 3; do
-            ./gradlew :webApp:wasmJsBrowserDistribution --no-daemon --stacktrace && exit 0
-            echo "::warning::Web build failed (attempt $attempt), retrying in 30 s"
-            sleep 30
-          done
-          exit 1
+          build_type="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || true)"
+          if [ "$build_type" = "workflow" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages isn't set to deploy from GitHub Actions (build_type='${build_type:-none}'). Set Settings → Pages → Source = GitHub Actions to publish the site. The build is attached as the web-dist artifact."
+          fi
 
       - name: Upload Pages artifact
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ env.DIST_DIR }}
@@ -58,6 +77,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
+    if: needs.build.outputs.pages == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
