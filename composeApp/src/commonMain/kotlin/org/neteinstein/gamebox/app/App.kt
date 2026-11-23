@@ -14,6 +14,7 @@ import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.crossfade
 import org.koin.compose.viewmodel.koinViewModel
 import org.neteinstein.gamebox.app.ui.navigation.AppNavHost
+import org.neteinstein.gamebox.core.designsystem.locale.ProvideAppLanguage
 import org.neteinstein.gamebox.core.designsystem.theme.GameBoxTheme
 import org.neteinstein.gamebox.core.designsystem.theme.isDark
 
@@ -36,15 +37,13 @@ fun App(
             .build()
     }
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+    val language by viewModel.language.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val onReady by rememberUpdatedState(onNavHostReady)
     LaunchedEffect(navController) { onReady(navController) }
-    GameBoxTheme(darkTheme = themeMode.isDark()) {
-        AppNavHost(
-            navController = navController,
-            themeMode = themeMode,
-            onToggleTheme = viewModel::onToggleTheme,
-            modifier = modifier,
-        )
+    ProvideAppLanguage(language?.tag) {
+        GameBoxTheme(darkTheme = themeMode.isDark()) {
+            AppNavHost(navController = navController, modifier = modifier)
+        }
     }
 }

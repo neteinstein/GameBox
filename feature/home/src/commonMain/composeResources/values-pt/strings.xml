@@ -9,7 +9,5 @@
     <string name="digital_eyebrow">Digital</string>
     <string name="digital_title">Jogos de ecrã</string>
     <string name="digital_body">%1$d jogos web para aprender e jogar juntos</string>
-    <string name="theme_system">Tema: seguir o sistema</string>
-    <string name="theme_light">Tema: claro</string>
-    <string name="theme_dark">Tema: escuro</string>
+    <string name="settings">Definições</string>
 </resources>

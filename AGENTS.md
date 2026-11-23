@@ -26,7 +26,9 @@ core/webview       expect/actual GameWebView: Android WebView, iOS WKWebView, we
 feature/home       Landing screen (the two big choices).
 feature/inperson   In-person catalog: domain/ (repo interface, use cases), data/ (bundled JSON), ui/.
 feature/digital    Digital games: domain/, data/ (static catalog), ui/ (list + player).
-composeApp         App shell: App(), navigation, di/AppModule.kt, di/InitKoin.kt, theme persistence.
+feature/settings   Settings (gear on Home): theme, in-app language, About. domain/ + data/ own the persisted
+                   theme and language preferences (multiplatform-settings).
+composeApp         App shell: App(), navigation, di/AppModule.kt, di/InitKoin.kt, AppLanguageProvider.
                    Also builds the iOS framework "ComposeApp".
 androidApp         com.android.application: manifest, MainActivity, GameBoxApplication, R8 rules.
 webApp             wasmJs executable: Main.kt, index.html, PWA manifest, service worker.
@@ -128,6 +130,7 @@ To check UI changes without a device, use the skill `.claude/skills/check-web-ui
   - `FRAMEWORK_SEARCH_PATHS` points at `composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)`, and `OTHER_LDFLAGS` has `-framework ComposeApp` (a static framework).
   - Swift sources live in the *synchronized* folder `iosApp/iosApp`, so adding a file needs no pbxproj edit.
   - If you edit the pbxproj, keep object IDs unique 24-hex strings, and remember `x86_64` is excluded.
+- **In-app language:** Settings stores an optional language override. `AppLanguageProvider` (composeApp) feeds it to the catalogs, and `ProvideAppLanguage` (`core/designsystem/locale`) makes `stringResource` follow it by swapping compose-resources' `internal` `LocalComposeEnvironment` (hence `@file:Suppress("INVISIBLE_REFERENCE")`). If a Compose Multiplatform bump breaks that file, re-check `ResourceEnvironment.kt` in that version's components-resources.
 - **Web view per platform:** the web build draws games as an HTML `<iframe>` overlay above the Compose canvas (`drawsOwnChrome = true`), with its own close and "open in new tab" pills. Compose for web already maps **Esc to Back**, so don't add a key listener, or Back fires twice. Offline, the overlay isn't added, so the Compose error state with Retry stays visible.
 - **`Dispatchers.IO` doesn't exist on wasm.** Use `Dispatchers.Default` in common code.
 - **R8:** the keep rules are minimal on purpose (see `androidApp/proguard-rules.pro`). `scripts/verify-obfuscation.sh` asserts app classes are renamed and the manifest classes and `@Serializable` serializers (catalog DTOs, nav routes) survive. Extend its lists when you add something reached by name.

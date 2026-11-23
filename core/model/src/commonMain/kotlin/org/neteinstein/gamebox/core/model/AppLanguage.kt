@@ -3,9 +3,11 @@ package org.neteinstein.gamebox.core.model
 /** The content languages the catalog ships in. Anything else falls back to [EN]. */
 enum class AppLanguage(
     val tag: String,
+    /** The language's name in itself, as language pickers show it (never translated). */
+    val nativeName: String,
 ) {
-    EN("en"),
-    PT("pt"),
+    EN("en", "English"),
+    PT("pt", "Português"),
     ;
 
     companion object {

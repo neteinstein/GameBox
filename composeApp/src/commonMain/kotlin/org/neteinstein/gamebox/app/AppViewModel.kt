@@ -2,16 +2,18 @@ package org.neteinstein.gamebox.app
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.StateFlow
-import org.neteinstein.gamebox.app.domain.CycleThemeUseCase
-import org.neteinstein.gamebox.app.domain.ThemeRepository
+import org.neteinstein.gamebox.core.model.AppLanguage
 import org.neteinstein.gamebox.core.model.ThemeMode
+import org.neteinstein.gamebox.feature.settings.domain.LanguageRepository
+import org.neteinstein.gamebox.feature.settings.domain.ThemeRepository
 
-/** App-wide state shared by every screen: today just the theme. */
+/** App-wide state shared by every screen: the theme and the language override (set in Settings). */
 class AppViewModel(
-    repository: ThemeRepository,
-    private val cycleTheme: CycleThemeUseCase,
+    themeRepository: ThemeRepository,
+    languageRepository: LanguageRepository,
 ) : ViewModel() {
-    val themeMode: StateFlow<ThemeMode> = repository.themeMode
+    val themeMode: StateFlow<ThemeMode> = themeRepository.themeMode
 
-    fun onToggleTheme() = cycleTheme()
+    /** `null` = follow the device language. */
+    val language: StateFlow<AppLanguage?> = languageRepository.language
 }

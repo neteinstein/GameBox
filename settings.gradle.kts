@@ -38,6 +38,7 @@ include(":core:webview")
 include(":feature:home")
 include(":feature:inperson")
 include(":feature:digital")
+include(":feature:settings")
 
 // Shared app shell (navigation, theme switch, Koin graph) consumed by every platform entry point.
 include(":composeApp")

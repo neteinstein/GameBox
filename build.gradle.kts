@@ -41,6 +41,7 @@ dependencies {
     kover(projects.feature.home)
     kover(projects.feature.inperson)
     kover(projects.feature.digital)
+    kover(projects.feature.settings)
     kover(projects.composeApp)
 }
 

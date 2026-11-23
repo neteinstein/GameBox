@@ -1,11 +1,11 @@
-package org.neteinstein.gamebox.app.data
+package org.neteinstein.gamebox.feature.settings.data
 
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.neteinstein.gamebox.app.domain.ThemeRepository
 import org.neteinstein.gamebox.core.model.ThemeMode
+import org.neteinstein.gamebox.feature.settings.domain.ThemeRepository
 
 /** Persists the theme choice in platform key-value storage (SharedPreferences, NSUserDefaults, localStorage). */
 class SettingsThemeRepository(

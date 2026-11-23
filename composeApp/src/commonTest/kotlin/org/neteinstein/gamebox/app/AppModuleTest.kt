@@ -24,6 +24,7 @@ import org.neteinstein.gamebox.feature.inperson.domain.InPersonGameRepository
 import org.neteinstein.gamebox.feature.inperson.ui.screens.detail.GameDetailViewModel
 import org.neteinstein.gamebox.feature.inperson.ui.screens.home.InPersonHomeViewModel
 import org.neteinstein.gamebox.feature.inperson.ui.screens.list.GameListViewModel
+import org.neteinstein.gamebox.feature.settings.ui.screens.SettingsViewModel
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -59,6 +60,7 @@ class AppModuleTest {
         assertNotNull(koin.get<GameDetailViewModel> { parametersOf("tag") })
         assertNotNull(koin.get<DigitalGamesViewModel>())
         assertNotNull(koin.get<GamePlayerViewModel> { parametersOf("math-clash") })
+        assertNotNull(koin.get<SettingsViewModel>())
         koin.close()
     }
 

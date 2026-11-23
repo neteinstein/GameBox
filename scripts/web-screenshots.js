@@ -39,5 +39,10 @@ const { chromium } = require('playwright');
   await shot('5-digital');
   await page.mouse.click(wide ? w * 0.25 : w * 0.5, h * 0.6); // first game -> player
   await shot('6-player', 5000);
+  await page.goto('http://localhost:8765/', { waitUntil: 'load' });
+  await page.waitForTimeout(6000);
+  // Settings gear: top-right of the home header (content is centred, max 1100dp wide).
+  await page.mouse.click((w + Math.min(w, 1100)) / 2 - 42, 34);
+  await shot('7-settings');
   await browser.close();
 })();
