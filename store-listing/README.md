@@ -135,7 +135,8 @@ it under the Families policy (certified SDKs, teacher-approved content, stricter
    **debug-signed** pre-release that Play rejects. Enrol in **Play App Signing** and register the
    upload key.
 2. **Build:** every push to `main` creates a GitHub Release `v1.0.<run>` with the signed `.aab`
-   and the R8 `mapping.txt`.
+   and the R8 `mapping.txt`, and uploads the `.aab` to Play's **internal** track (see
+   [`CI_CD.md`](../CI_CD.md), Release step 6).
 3. **Create the app** in Play Console (`org.neteinstein.gamebox`, App, Free).
 4. **Store listing:** paste `text/`, upload `graphics/` and `screenshots/` for en-US and pt-PT.
 5. **App content:** privacy policy URL, ads, app access, content rating, target audience, data
@@ -146,5 +147,7 @@ it under the Families policy (certified SDKs, teacher-approved content, stricter
    developer accounts must run a **closed test with at least 12 testers for 14 days** before
    production access.
 
-Play Console upload isn't automated yet: upload the `.aab` by hand. Automating it needs a Play
-service account key as a repository secret.
+After the first manual upload, `release.yml` uploads every signed build to the internal track
+by itself (secret `PLAY_STORE_SERVICE_ACCOUNT_JSON`). To send a build to another track, run the
+**Release** workflow by hand and pick `alpha`, `beta` or `production`, or promote it in Play
+Console. The R8 `mapping.txt` still goes up by hand.
