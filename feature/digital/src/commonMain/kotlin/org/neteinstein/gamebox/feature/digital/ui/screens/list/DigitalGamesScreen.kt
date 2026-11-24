@@ -131,7 +131,7 @@ private fun DigitalGamesPreview() {
                                         "math-clash",
                                         "MathClash",
                                         "A maths game for 2 to 4 players at the same time.",
-                                        "https://neteinstein.github.io/MathClash/",
+                                        "https://mathclash.pedrovicente.pt/",
                                         DigitalSection.EDUCATION,
                                         2,
                                         4,

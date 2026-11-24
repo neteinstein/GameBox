@@ -16,7 +16,8 @@ What the app actually does (verify before each submission):
 - **SDKs:** no analytics, crash reporting, ads or Firebase. Network code is Ktor + Coil for images
   (`gradle/libs.versions.toml`).
 - **Network:** illustrations from `www.pedrovicente.pt`; digital games in a WebView from
-  `neteinstein.github.io` and `mindera.github.io`.
+  `mathclash.pedrovicente.pt`, `memoryclash.pedrovicente.pt`, `pensatempo.pedrovicente.pt` and
+  `mindera.github.io`.
 
 ## Suggested answers
 
@@ -40,5 +41,5 @@ What the app actually does (verify before each submission):
 
 ⚠️ **Re-check the web games before each submission.** They are web pages loaded in the app's
 WebView. If any of them adds analytics, ads or a login, Google may treat that as data collected
-through the app: check the pages on `neteinstein.github.io` and `mindera.github.io` and update
+through the app: check the pages on `*.pedrovicente.pt` and `mindera.github.io` and update
 this sheet and the privacy policy if they change.

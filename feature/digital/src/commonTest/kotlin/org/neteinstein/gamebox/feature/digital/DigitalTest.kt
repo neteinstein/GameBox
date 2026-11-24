@@ -44,6 +44,16 @@ class DigitalTest {
         }
 
     @Test
+    fun clashGamesUseTheirOwnDomains() =
+        runTest {
+            // neteinstein.github.io/{MathClash,MemoryClash}/ now 301 to cleartext http://, which
+            // Android WebView, iOS ATS and the web iframe (mixed content) all refuse to follow.
+            assertEquals("https://mathclash.pedrovicente.pt/", repo.game("math-clash")!!.playUrl)
+            assertEquals("https://memoryclash.pedrovicente.pt/", repo.game("memory-clash")!!.playUrl)
+            assertTrue(repo.games().none { "neteinstein.github.io" in it.playUrl })
+        }
+
+    @Test
     fun descriptionsFollowTheDeviceLanguage() =
         runTest {
             val en = repo.game("math-clash")!!.description
