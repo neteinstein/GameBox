@@ -28,7 +28,7 @@ python3 scripts/extract_games.py --check
 ```
 
 The script asserts:
-- 365 games per language (update `validate()` only if the site really gained or lost games, and say so)
+- 365 games per language in the source, of which the `EXCLUDED_CATEGORIES` (the "Bachelor parties" section, 39 games) are dropped, leaving 326 in the app (update `SOURCE_GAMES`/`EXCLUDED_GAMES` only if the site really gained or lost games, and say so)
 - the same ids and order in EN and PT
 - the same optional fields present in both languages
 - a title, group, age, duration, where, rules and an image for every game

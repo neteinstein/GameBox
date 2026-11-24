@@ -69,7 +69,7 @@ class AppModuleTest {
         runTest {
             val inPerson =
                 object : InPersonGameRepository {
-                    override suspend fun categories() = listOf(Category("a", "", "", "", "", 129), Category("b", "", "", "", "", 236))
+                    override suspend fun categories() = listOf(Category("a", "", "", "", "", 129), Category("b", "", "", "", "", 197))
 
                     override suspend fun games() = emptyList<org.neteinstein.gamebox.core.model.InPersonGame>()
 
@@ -78,7 +78,7 @@ class AppModuleTest {
                     override suspend fun category(id: String) = null
                 }
             val provider = PlayCountsProviderImpl(inPerson, DigitalGameRepositoryImpl { AppLanguage.EN })
-            assertEquals(365, provider.inPersonCount())
+            assertEquals(326, provider.inPersonCount())
             assertEquals(4, provider.digitalCount())
         }
 }

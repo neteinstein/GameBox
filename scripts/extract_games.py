@@ -227,6 +227,14 @@ def parse_chapters(root: Node) -> dict:
     return names
 
 
+# Source categories GameBox leaves out of the app (still in docs/source, so --check stays honest).
+# "bachelor-olympics" is the Bachelor Parties section: adult/drinking games, not shipped.
+EXCLUDED_CATEGORIES = {"bachelor-olympics"}
+SOURCE_GAMES = 365  # games on the source page, before exclusions
+EXCLUDED_GAMES = 39  # games in EXCLUDED_CATEGORIES
+APP_GAMES = SOURCE_GAMES - EXCLUDED_GAMES
+
+
 def extract(lang: str) -> dict:
     root = parse(SOURCE / f"games.{lang}.html")
     short = parse_chapters(root)
@@ -236,6 +244,13 @@ def extract(lang: str) -> dict:
             cat = parse_category(sec)
             cat["shortTitle"] = short.get(cat["id"], cat["title"])
             categories.append(cat)
+    excluded = [c for c in categories if c["id"] in EXCLUDED_CATEGORIES]
+    assert {c["id"] for c in excluded} == EXCLUDED_CATEGORIES, f"{lang}: excluded category missing from source"
+    n_source = sum(len(c["games"]) for c in categories)
+    n_excluded = sum(len(c["games"]) for c in excluded)
+    assert n_source == SOURCE_GAMES, f"{lang}: expected {SOURCE_GAMES} games in source, found {n_source}"
+    assert n_excluded == EXCLUDED_GAMES, f"{lang}: expected {EXCLUDED_GAMES} excluded games, found {n_excluded}"
+    categories = [c for c in categories if c["id"] not in EXCLUDED_CATEGORIES]
     return {"language": lang, "source": f"{IMAGE_BASE}{'/pt' if lang == 'pt' else ''}/games", "categories": categories}
 
 
@@ -268,7 +283,7 @@ def validate(catalogs: dict) -> None:
     ids = {}
     for lang, cat in catalogs.items():
         games = [g for c in cat["categories"] for g in c["games"]]
-        assert len(games) == 365, f"{lang}: expected 365 games, found {len(games)}"
+        assert len(games) == APP_GAMES, f"{lang}: expected {APP_GAMES} games, found {len(games)}"
         for g in games:
             for k in ("title", "group", "age", "duration", "where"):
                 assert g[k], f"{lang}: game {g['id']} has empty {k}"

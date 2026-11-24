@@ -139,6 +139,6 @@ fun HomeContent(
 @Composable
 private fun HomePreview() {
     GameBoxTheme {
-        HomeContent(HomeUiState(PlayCounts(365, 4)), {}, {}, {})
+        HomeContent(HomeUiState(PlayCounts(326, 4)), {}, {}, {})
     }
 }
