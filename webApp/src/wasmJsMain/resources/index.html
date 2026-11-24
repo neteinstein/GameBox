@@ -34,6 +34,17 @@
     </style>
     <script>
         if ('serviceWorker' in navigator) {
+            // sw.js serves the build's files cache first, so the first visit after a deploy still runs
+            // the previous build while the new worker installs. When that new worker takes over
+            // (skipWaiting + clients.claim), reload once so the page runs the build it just cached.
+            // No reload on the very first install: there was no older build on screen.
+            var hadController = !!navigator.serviceWorker.controller;
+            var reloading = false;
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+                if (!hadController || reloading) return;
+                reloading = true;
+                window.location.reload();
+            });
             window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
         }
     </script>
