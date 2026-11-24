@@ -1,22 +1,18 @@
 package org.neteinstein.gamebox.feature.digital.ui.screens.list
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -40,6 +36,8 @@ import org.neteinstein.gamebox.feature.digital.resources.digital_title
 import org.neteinstein.gamebox.feature.digital.resources.section_education
 import org.neteinstein.gamebox.feature.digital.resources.section_festive
 import org.neteinstein.gamebox.feature.digital.ui.components.DigitalGameCard
+import org.neteinstein.gamebox.feature.digital.ui.components.UniformCardGrid
+import org.neteinstein.gamebox.feature.digital.ui.components.fullSpan
 
 /** Shared-bounds key the landing card uses to grow into this screen's header. */
 const val DIGITAL_WORLD_KEY = "world-DIGITAL"
@@ -54,8 +52,7 @@ fun DigitalGamesScreen(
     viewModel: DigitalGamesViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val uriHandler = LocalUriHandler.current
-    DigitalGamesContent(state, onBack, onPlay, onOpenSource = { uriHandler.openUri(it) }, modifier = modifier)
+    DigitalGamesContent(state, onBack, onPlay, modifier = modifier)
 }
 
 @Composable
@@ -63,65 +60,57 @@ fun DigitalGamesContent(
     state: DigitalGamesUiState,
     onBack: () -> Unit,
     onPlay: (String) -> Unit,
-    onOpenSource: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(modifier = modifier, contentWindowInsets = WindowInsets(0)) { padding ->
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(340.dp),
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(start = GridPadding, end = GridPadding, bottom = 32.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+        UniformCardGrid(
+            minCellWidth = 340.dp,
+            spacing = 16.dp,
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = GridPadding, end = GridPadding, bottom = 32.dp),
         ) {
-            item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
-                WorldHeader(
-                    world = World.DIGITAL,
-                    eyebrow = stringResource(Res.string.digital_eyebrow),
-                    title = stringResource(Res.string.digital_title),
-                    subtitle = stringResource(Res.string.digital_subtitle),
-                    onBack = onBack,
-                    backLabel = stringResource(Res.string.back),
-                    modifier = Modifier.fullBleed(GridPadding).sharedBoundsIfAvailable(DIGITAL_WORLD_KEY),
-                )
-            }
+            WorldHeader(
+                world = World.DIGITAL,
+                eyebrow = stringResource(Res.string.digital_eyebrow),
+                title = stringResource(Res.string.digital_title),
+                subtitle = stringResource(Res.string.digital_subtitle),
+                onBack = onBack,
+                backLabel = stringResource(Res.string.back),
+                modifier = Modifier.fullSpan().fullBleed(GridPadding).sharedBoundsIfAvailable(DIGITAL_WORLD_KEY),
+            )
             var index = 0
             state.sections.forEach { (section, games) ->
-                item(key = "section-$section", span = { GridItemSpan(maxLineSpan) }) {
+                key("section-$section") {
                     Text(
                         stringResource(
-                            if (section ==
-                                DigitalSection.EDUCATION
-                            ) {
-                                Res.string.section_education
-                            } else {
-                                Res.string.section_festive
-                            },
+                            if (section == DigitalSection.EDUCATION) Res.string.section_education else Res.string.section_festive,
                         ),
                         style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.padding(top = 8.dp),
+                        modifier = Modifier.fullSpan().padding(top = 8.dp),
                     )
                 }
-                val start = index
-                itemsIndexed(games, key = { _, g -> g.id }) { i, game ->
-                    DigitalGameCard(
-                        game = game,
-                        onPlay = { onPlay(game.id) },
-                        onOpenSource = onOpenSource,
-                        modifier = Modifier.staggeredEntrance(start + i),
-                    )
+                games.forEach { game ->
+                    val order = index++
+                    key(game.id) {
+                        DigitalGameCard(
+                            game = game,
+                            onPlay = { onPlay(game.id) },
+                            modifier = Modifier.staggeredEntrance(order),
+                        )
+                    }
                 }
-                index += games.size
             }
-            item(key = "credit", span = { GridItemSpan(maxLineSpan) }) {
-                Text(
-                    stringResource(Res.string.credit),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(vertical = 16.dp).navigationBarsPadding(),
-                )
-            }
+            Text(
+                stringResource(Res.string.credit),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fullSpan().padding(vertical = 16.dp).navigationBarsPadding(),
+            )
         }
     }
 }
@@ -153,7 +142,6 @@ private fun DigitalGamesPreview() {
                 ),
             onBack = {},
             onPlay = {},
-            onOpenSource = {},
         )
     }
 }

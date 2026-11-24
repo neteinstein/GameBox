@@ -25,7 +25,7 @@ The 326 in-person games are bundled in the app and work offline. The app goes on
 - **Run the digital games** (MathClash, Memory Clash, Pensatempo, Halloween Minder) inside the
   app's web view. They are web pages hosted on GitHub Pages (`neteinstein.github.io` and
   `mindera.github.io`).
-- **Open links you tap** (original game videos, source code, pedrovicente.pt) in your browser or
+- **Open links you tap** (original game videos, pedrovicente.pt) in your browser or
   the matching app.
 
 These are ordinary web requests. Like any website, those servers may see your IP address and

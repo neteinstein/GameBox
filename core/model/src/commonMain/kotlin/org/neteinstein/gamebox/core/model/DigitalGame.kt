@@ -15,5 +15,4 @@ data class DigitalGame(
     val minPlayers: Int?,
     val maxPlayers: Int?,
     val iconKey: String,
-    val sourceUrl: String? = null,
 )
