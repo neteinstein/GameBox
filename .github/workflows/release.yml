@@ -6,12 +6,26 @@ name: Release
 #   ("latest") release.
 # - Without them, the build falls back to debug signing (androidApp/build.gradle.kts) and is
 #   published as a pre-release, so every merge still produces an installable build.
+# - A signed release is then uploaded to Google Play (the `internal` track on a push to main, or
+#   the track picked on a manual run) with .github/scripts/play_publish.py, the same uploader as
+#   neteinstein/sms-redirect. Needs PLAY_STORE_SERVICE_ACCOUNT_JSON; debug-signed builds never go.
 # iOS has no signing in CI yet (see CI_CD.md, "Signing status").
 
 on:
   push:
     branches: [ main ]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Google Play track for this build (a new run = a new versionCode)'
+        required: true
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
 
 concurrency:
   group: release-${{ github.ref }}
@@ -36,7 +50,13 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          PLAY_STORE_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
         run: |
+          if [ -n "$PLAY_STORE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "play=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "play=false" >> "$GITHUB_OUTPUT"
+          fi
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
             echo "signed=true" >> "$GITHUB_OUTPUT"
           else
@@ -111,6 +131,46 @@ jobs:
               "${flags[@]}"
           fi
 
-      - name: Remove keystore
+      # Only an upload-key-signed bundle can go to Play; the debug-signed fallback never does.
+      - name: Skip Google Play upload
+        if: steps.secrets.outputs.signed != 'true' || steps.secrets.outputs.play != 'true'
+        env:
+          SIGNED: ${{ steps.secrets.outputs.signed }}
+        run: |
+          if [ "$SIGNED" != "true" ]; then
+            echo "::notice::Not uploading to Google Play: this build is debug-signed."
+          else
+            echo "::notice::Not uploading to Google Play: PLAY_STORE_SERVICE_ACCOUNT_JSON isn't set. See CI_CD.md."
+          fi
+
+      - name: Decode Play Store service account key
+        if: steps.secrets.outputs.signed == 'true' && steps.secrets.outputs.play == 'true'
+        env:
+          PLAY_STORE_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+        run: echo "$PLAY_STORE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/play-store-key.json"
+
+      - name: Set up the Play upload script
+        if: steps.secrets.outputs.signed == 'true' && steps.secrets.outputs.play == 'true'
+        run: |
+          # A virtualenv: the runner's system Python refuses pip installs (PEP 668).
+          python3 -m venv "$RUNNER_TEMP/play-venv"
+          "$RUNNER_TEMP/play-venv/bin/pip" install --quiet google-auth==2.61.0 requests==2.32.5
+          (cd .github/scripts && "$RUNNER_TEMP/play-venv/bin/python" -m unittest test_play_publish)
+
+      # Last step on purpose: if it fails, the GitHub Release already exists. Re-running this job
+      # refreshes the release assets and uploads the same versionCode again.
+      - name: Upload to Google Play
+        if: steps.secrets.outputs.signed == 'true' && steps.secrets.outputs.play == 'true'
+        env:
+          VERSION_NAME: "1.0.${{ github.run_number }}"
+          TRACK: ${{ inputs.track || 'internal' }}
+        run: >-
+          "$RUNNER_TEMP/play-venv/bin/python" .github/scripts/play_publish.py
+          --key "$RUNNER_TEMP/play-store-key.json"
+          --package org.neteinstein.gamebox
+          --aab "GameBox_${VERSION_NAME//./_}.aab"
+          --track "$TRACK"
+
+      - name: Remove keystore and Play key
         if: always()
-        run: rm -f "$RUNNER_TEMP/release.keystore"
+        run: rm -f "$RUNNER_TEMP/release.keystore" "$RUNNER_TEMP/play-store-key.json"

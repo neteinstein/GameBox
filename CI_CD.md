@@ -1,7 +1,7 @@
 # CI/CD
 
 GitHub Actions, modelled on the owner's standard KMP pipeline (neteinstein/Tempus-Remedium).
-PR checks run as parallel jobs. A signed Android release comes from `main`, and the web build goes to GitHub Pages.
+PR checks run as parallel jobs. A signed Android release comes from `main`, goes to GitHub Releases and Google Play, and the web build goes to GitHub Pages.
 
 ## Workflows
 
@@ -9,7 +9,7 @@ PR checks run as parallel jobs. A signed Android release comes from `main`, and 
 | --- | --- | --- |
 | PR Checks | `.github/workflows/pr.yml` | PRs into `main` or `develop` (opened, synchronised, reopened). Superseded runs are cancelled. |
 | PR title | `.github/workflows/pr-title.yml` | PRs (opened, edited, synchronised, reopened) |
-| Release | `.github/workflows/release.yml` | Push to `main`; manual run |
+| Release | `.github/workflows/release.yml` | Push to `main`; manual run (picks the Google Play track) |
 | Deploy Web | `.github/workflows/deploy-web.yml` | Push to `main`; manual run. Builds every time; deploys once Pages is set to GitHub Actions. |
 | Dependabot | `.github/dependabot.yml` | Weekly `gradle` and `github-actions` update PRs |
 
@@ -21,7 +21,7 @@ In PR Checks, every Gradle step goes through `scripts/gradle-retry.sh`. It tries
 
 | Job | Runner | What it runs | Artifacts |
 | --- | --- | --- | --- |
-| `Lint` | ubuntu | `python3 scripts/extract_games.py --check`, then `ktlintCheck` (with Compose rules), then `:androidApp:lintDebug` | `lint-reports` |
+| `Lint` | ubuntu | `python3 scripts/extract_games.py --check`, the Play upload script's unit tests, then `ktlintCheck` (with Compose rules), then `:androidApp:lintDebug` | `lint-reports` |
 | `Compile Android` | ubuntu | `assembleDebug` | `debug-apk` |
 | `Minified Release` | ubuntu | `assembleRelease` + `scripts/verify-obfuscation.sh` | `r8-mapping` |
 | `Unit Tests` | ubuntu | `testAndroidHostTest`: every module's `commonTest` on the JVM | `unit-test-results`; summary comment "🧪 Unit Test Results" |
@@ -46,6 +46,7 @@ On every push to `main` (or a manual run):
 3. It builds `assembleRelease bundleRelease`, with `versionCode` = run number and `versionName` = `1.0.<run>`. With the secrets, it decodes the keystore and signs with the upload key. **Without them, it falls back to debug signing** (androidApp/build.gradle.kts).
 4. It runs `verify-obfuscation.sh`.
 5. It creates a GitHub Release `v1.0.<run>` with the APK, the AAB and the R8 `mapping.txt`. A debug-signed build is marked as a **pre-release** and says so in its notes: fine to sideload for testing, not for Google Play. Re-running the same run refreshes the assets instead of failing.
+6. If the build is signed **and** `PLAY_STORE_SERVICE_ACCOUNT_JSON` is set, it uploads the `.aab` to Google Play with `.github/scripts/play_publish.py` (the uploader from neteinstein/sms-redirect): the **internal** track on a push to `main`, or the track chosen when the workflow is run by hand (Actions → Release → Run workflow → `internal`/`alpha`/`beta`/`production`). A manual run is a new run number, so a new `versionCode` and a new GitHub Release too. Debug-signed builds are never uploaded; a missing key skips the upload with a notice. The script commits the Play edit and, when Play rejects the `changesNotSentForReview` setting, retries with the other one; while the app is still a draft in Play Console it creates a draft release. Errors only Play Console can fix (versionCode already used, missing permission, app not created/first upload not done) are explained in the job log.
 
 ### Deploy Web
 
@@ -61,6 +62,7 @@ The site is a PWA: the service worker precaches the build (`precache.json` is wr
 | `KEYSTORE_PASSWORD` | secret | release.yml | Keystore password |
 | `KEY_ALIAS` | secret | release.yml | Key alias |
 | `KEY_PASSWORD` | secret | release.yml | Key password |
+| `PLAY_STORE_SERVICE_ACCOUNT_JSON` | secret | release.yml | Full JSON key of a Google Cloud service account invited in Play Console (Users and permissions) with release permissions for `org.neteinstein.gamebox`. Without it, the Play upload is skipped. |
 | `CODECOV_TOKEN` | secret (optional) | pr.yml | Codecov upload; the job doesn't fail without it |
 
 **Platform secret files.** The app uses no Firebase or other config files today. `.gitignore` already ignores `google-services.json` and `GoogleService-Info.plist`. If one is added:
@@ -72,6 +74,6 @@ The site is a PWA: the service worker precaches the build (`precache.json` is wr
 
 | Platform | Status |
 | --- | --- |
-| Android | Release signing is ready but **inactive until the four secrets are set**; until then each push to `main` publishes a debug-signed pre-release. Locally and on PRs, `assembleRelease` falls back to debug signing (androidApp/build.gradle.kts). Play Console upload isn't automated: upload the `.aab` from the GitHub Release by hand. |
+| Android | Release signing is ready but **inactive until the four secrets are set**; until then each push to `main` publishes a debug-signed pre-release. Locally and on PRs, `assembleRelease` falls back to debug signing (androidApp/build.gradle.kts). Signed builds are uploaded to Google Play automatically (internal track on every push to `main`), once `PLAY_STORE_SERVICE_ACCOUNT_JSON` is set. Google requires the very first bundle to be uploaded by hand. |
 | iOS | **Unsigned.** CI builds for the simulator only. `iosApp/Configuration/Config.xcconfig` has an empty `TEAM_ID`. App Store signing and TestFlight upload aren't set up (they'd need an Apple Developer team, a certificate and a provisioning profile as secrets). |
 | Web | No signing. Deployed to GitHub Pages on every push to `main` once Pages' source is GitHub Actions. |
