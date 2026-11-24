@@ -9,7 +9,7 @@ build.
 **Answer: "All functionality is available without special access."** GameBox has no login, no
 account, no paywall and no region lock. Optional note for the reviewer:
 
-> GameBox has no account. The Home screen has two choices: "Party games" (365 in-person games,
+> GameBox has no account. The Home screen has two choices: "Party games" (326 in-person games,
 > bundled, work offline) and "Screen games" (four web games that need an internet connection).
 > The gear at the top right opens Settings: theme (System/Light/Dark), app language
 > (Automatic/English/Português) and About.
@@ -21,7 +21,7 @@ app's minSdk) and, if possible, a tablet. Run each step in English, then switch 
 Settings and spot-check again.
 
 **Home**
-- [ ] Opens to "Game night, sorted." with the two cards; counts read 365 and 4.
+- [ ] Opens to "Game night, sorted." with the two cards; counts read 326 and 4.
 - [ ] The gear (top right) opens Settings; Back returns to Home.
 
 **In person**

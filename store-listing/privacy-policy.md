@@ -19,7 +19,7 @@ system settings. The developer never receives them.
 
 ## Network access
 
-The 365 in-person games are bundled in the app and work offline. The app goes online only to:
+The 326 in-person games are bundled in the app and work offline. The app goes online only to:
 
 - **Load game illustrations** from `www.pedrovicente.pt`, the site the games come from.
 - **Run the digital games** (MathClash, Memory Clash, Pensatempo, Halloween Minder) inside the
@@ -40,8 +40,8 @@ GameBox does not share data with third parties, because it does not collect any.
 ## Children
 
 GameBox does not knowingly collect data from anyone, including children, because it does not
-collect data at all. Some in-person games (the "Bachelor Parties" category) are meant for adults
-and mention alcohol; the app's age filter shows each game's recommended age.
+collect data at all. A few in-person games are meant for adults or mention alcohol; the app's age
+filter shows each game's recommended age.
 
 ## Your choices
 

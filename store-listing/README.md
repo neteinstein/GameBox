@@ -115,9 +115,9 @@ There is no promo video. The **Video** field is optional and takes a YouTube URL
 ### Content rating (IARC questionnaire)
 
 Answer honestly for the content the app shows. Points that matter:
-- The **Bachelor Parties** category and a few other games **reference alcohol** (drinking games,
-  "shots"), and some mention kissing. Declare *references to alcohol*. Expect a rating around
-  PEGI 12 / Teen rather than Everyone.
+- A few games **reference alcohol** (drinking games, "shots"), and some mention kissing. (The
+  source's Bachelor Parties category is excluded from the app.) Declare *references to alcohol*.
+  Expect a rating around PEGI 12 / Teen rather than Everyone.
 - No violence, no gambling, no user-generated content, no chat, no purchases.
 - The digital games load web pages in a WebView. They are fixed, known pages (not open web
   browsing), so answer *No* to "unrestricted internet access".
