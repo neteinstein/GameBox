@@ -18,7 +18,6 @@ internal object DigitalGameCatalog {
         val minPlayers: Int?,
         val maxPlayers: Int?,
         val iconKey: String,
-        val sourceUrl: String?,
         val description: Map<AppLanguage, String>,
     )
 
@@ -32,7 +31,6 @@ internal object DigitalGameCatalog {
                 minPlayers = 2,
                 maxPlayers = 4,
                 iconKey = "math_clash",
-                sourceUrl = null,
                 description =
                     mapOf(
                         AppLanguage.EN to
@@ -52,7 +50,6 @@ internal object DigitalGameCatalog {
                 minPlayers = 2,
                 maxPlayers = 4,
                 iconKey = "memory_clash",
-                sourceUrl = null,
                 description =
                     mapOf(
                         AppLanguage.EN to
@@ -71,7 +68,6 @@ internal object DigitalGameCatalog {
                 minPlayers = 2,
                 maxPlayers = 10,
                 iconKey = "pensatempo",
-                sourceUrl = "https://github.com/neteinstein/Pensatempo",
                 description =
                     mapOf(
                         AppLanguage.EN to
@@ -92,7 +88,6 @@ internal object DigitalGameCatalog {
                 minPlayers = null,
                 maxPlayers = null,
                 iconKey = "halloween_minder",
-                sourceUrl = null,
                 description =
                     mapOf(
                         AppLanguage.EN to
@@ -116,7 +111,6 @@ internal object DigitalGameCatalog {
                 minPlayers = e.minPlayers,
                 maxPlayers = e.maxPlayers,
                 iconKey = e.iconKey,
-                sourceUrl = e.sourceUrl,
             )
         }
 }

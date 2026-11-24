@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -15,7 +16,6 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,7 +31,6 @@ import org.neteinstein.gamebox.core.model.DigitalGame
 import org.neteinstein.gamebox.feature.digital.resources.Res
 import org.neteinstein.gamebox.feature.digital.resources.play
 import org.neteinstein.gamebox.feature.digital.resources.players_range
-import org.neteinstein.gamebox.feature.digital.resources.source_code
 
 fun digitalIconKey(id: String) = "digital-icon-$id"
 
@@ -39,12 +38,11 @@ fun digitalIconKey(id: String) = "digital-icon-$id"
 fun DigitalGameCard(
     game: DigitalGame,
     onPlay: () -> Unit,
-    onOpenSource: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = GameBoxTheme.world(World.DIGITAL)
     PressableCard(onClick = onPlay, modifier = modifier.fillMaxWidth()) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(Modifier.fillMaxHeight().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 GameIcon(
                     game.iconKey,
@@ -62,11 +60,14 @@ fun DigitalGameCard(
                     }
                 }
             }
-            Text(game.description, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // Takes the spare height so Play sits at the bottom of every equally sized card.
+            Text(
+                game.description,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
             Row(verticalAlignment = Alignment.CenterVertically) {
-                game.sourceUrl?.let { url ->
-                    TextButton(onClick = { onOpenSource(url) }) { Text("</>  " + stringResource(Res.string.source_code)) }
-                }
                 Spacer(Modifier.weight(1f))
                 Box(
                     Modifier.background(colors.gradient, CircleShape).padding(start = 16.dp, end = 22.dp, top = 10.dp, bottom = 10.dp),
