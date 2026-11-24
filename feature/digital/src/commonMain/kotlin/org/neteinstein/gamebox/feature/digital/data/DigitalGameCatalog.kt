@@ -26,7 +26,7 @@ internal object DigitalGameCatalog {
             Entry(
                 id = "math-clash",
                 title = "MathClash",
-                playUrl = "https://neteinstein.github.io/MathClash/",
+                playUrl = "https://mathclash.pedrovicente.pt/",
                 section = DigitalSection.EDUCATION,
                 minPlayers = 2,
                 maxPlayers = 4,
@@ -45,7 +45,7 @@ internal object DigitalGameCatalog {
             Entry(
                 id = "memory-clash",
                 title = "Memory Clash",
-                playUrl = "https://neteinstein.github.io/MemoryClash/",
+                playUrl = "https://memoryclash.pedrovicente.pt/",
                 section = DigitalSection.EDUCATION,
                 minPlayers = 2,
                 maxPlayers = 4,

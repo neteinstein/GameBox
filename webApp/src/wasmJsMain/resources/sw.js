@@ -70,4 +70,4 @@ self.addEventListener('fetch', (event) => {
 });
 
 // Only same-origin requests are handled: the game illustrations (pedrovicente.pt) and the digital
-// games (github.io) are other origins, cached by the browser and by those sites' own workers.
+// games (*.pedrovicente.pt, mindera.github.io) are other origins, cached by the browser and by those sites' own workers.
