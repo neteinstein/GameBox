@@ -1,9 +1,10 @@
 name: Deploy Web
 
-# Builds webApp's wasmJs production distribution on every push to main and publishes it to GitHub
-# Pages. The build always runs (and is kept as the `web-dist` artifact). The deploy job runs when
-# GitHub Pages is set up with Source = "GitHub Actions" (Settings → Pages); until then it is
-# skipped with a notice instead of failing. See CI_CD.md.
+# Builds webApp's wasmJs production distribution on every push to main and publishes it to
+# Cloudflare Pages (free plan), project "gamebox" → https://gamebox-72s.pages.dev. The build always
+# runs (and is kept as the `web-dist` artifact). The deploy step runs when the CLOUDFLARE_API_TOKEN
+# and CLOUDFLARE_ACCOUNT_ID secrets are set; until then it is skipped with a notice instead of
+# failing. See CI_CD.md.
 
 on:
   push:
@@ -21,16 +22,15 @@ env:
   JAVA_VERSION: '21'
   JAVA_DISTRIBUTION: 'temurin'
   DIST_DIR: webApp/build/dist/wasmJs/productionExecutable
+  CF_PAGES_PROJECT: gamebox
 
 jobs:
-  build:
-    name: Build wasmJs distribution
+  deploy:
+    name: Build and deploy to Cloudflare Pages
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
-    outputs:
-      pages: ${{ steps.pages.outputs.enabled }}
+    environment:
+      name: cloudflare-pages
+      url: ${{ steps.deploy.outputs.deployment-url || 'https://gamebox-72s.pages.dev' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -54,38 +54,24 @@ jobs:
           name: web-dist
           path: ${{ env.DIST_DIR }}
 
-      # GITHUB_TOKEN can't turn Pages on (that needs admin), so only check whether it's on.
-      - name: Check GitHub Pages is enabled
-        id: pages
+      - name: Check Cloudflare secrets
+        id: cf
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          build_type="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || true)"
-          if [ "$build_type" = "workflow" ]; then
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::GitHub Pages isn't set to deploy from GitHub Actions (build_type='${build_type:-none}'). Set Settings → Pages → Source = GitHub Actions to publish the site. The build is attached as the web-dist artifact."
+            echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID aren't set, so the site isn't deployed. The build is attached as the web-dist artifact. See CI_CD.md."
           fi
 
-      - name: Upload Pages artifact
-        if: steps.pages.outputs.enabled == 'true'
-        uses: actions/upload-pages-artifact@v5
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        if: steps.cf.outputs.enabled == 'true'
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: ${{ env.DIST_DIR }}
-
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    if: needs.build.outputs.pages == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v5
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ${{ env.DIST_DIR }} --project-name=${{ env.CF_PAGES_PROJECT }} --branch=main --commit-dirty=true

@@ -1,7 +1,7 @@
 # CI/CD
 
 GitHub Actions, modelled on the owner's standard KMP pipeline (neteinstein/Tempus-Remedium).
-PR checks run as parallel jobs. A signed Android release comes from `main`, goes to GitHub Releases and Google Play, and the web build goes to GitHub Pages.
+PR checks run as parallel jobs. A signed Android release comes from `main`, goes to GitHub Releases and Google Play, and the web build goes to Cloudflare Pages.
 
 ## Workflows
 
@@ -10,7 +10,7 @@ PR checks run as parallel jobs. A signed Android release comes from `main`, goes
 | PR Checks | `.github/workflows/pr.yml` | PRs into `main` or `develop` (opened, synchronised, reopened). Superseded runs are cancelled. |
 | PR title | `.github/workflows/pr-title.yml` | PRs (opened, edited, synchronised, reopened) |
 | Release | `.github/workflows/release.yml` | Push to `main`; manual run (picks the Google Play track) |
-| Deploy Web | `.github/workflows/deploy-web.yml` | Push to `main`; manual run. Builds every time; deploys once Pages is set to GitHub Actions. |
+| Deploy Web | `.github/workflows/deploy-web.yml` | Push to `main`; manual run. Builds every time; deploys to Cloudflare Pages once its two secrets are set. |
 | Dependabot | `.github/dependabot.yml` | Weekly `gradle` and `github-actions` update PRs |
 
 Every Gradle job uses Temurin JDK 21, `actions/setup-java` with the Gradle cache, and `gradle/actions/setup-gradle`. Gradle runs with `--no-daemon --stacktrace`.
@@ -50,7 +50,11 @@ On every push to `main` (or a manual run):
 
 ### Deploy Web
 
-On every push to `main` (or a manual run), it builds the wasm distribution (kept as the `web-dist` artifact), then checks whether GitHub Pages deploys from GitHub Actions. If it does, it deploys with `actions/upload-pages-artifact` + `actions/deploy-pages`. If not, it skips the deploy with a notice instead of failing. `GITHUB_TOKEN` can't turn Pages on (that needs admin), so do it once by hand: Settings → Pages → Source = **GitHub Actions**.
+On every push to `main` (or a manual run), it builds the wasm distribution (kept as the `web-dist` artifact) and uploads it to the Cloudflare Pages project **`gamebox`** (free plan) with `cloudflare/wrangler-action` (`wrangler pages deploy`, direct upload, production branch `main`). The site is <https://gamebox-72s.pages.dev>. Without `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` it skips the deploy with a notice instead of failing.
+
+One-time setup (already done for the project itself; `cf pages create --name gamebox --production-branch main`):
+1. Cloudflare dashboard → My Profile → API Tokens → Create token → *Custom*, permission **Account → Cloudflare Pages → Edit**, scoped to your account.
+2. GitHub → Settings → Secrets and variables → Actions: add `CLOUDFLARE_API_TOKEN` (that token) and `CLOUDFLARE_ACCOUNT_ID` (the dashboard's account ID).
 
 The site is a PWA: the service worker precaches the build (`precache.json` is written by `webApp/build.gradle.kts`), so it opens offline once installed. The digital games themselves need the network.
 
@@ -63,6 +67,8 @@ The site is a PWA: the service worker precaches the build (`precache.json` is wr
 | `KEY_ALIAS` | secret | release.yml | Key alias |
 | `KEY_PASSWORD` | secret | release.yml | Key password |
 | `PLAY_STORE_SERVICE_ACCOUNT_JSON` | secret | release.yml | Full JSON key of a Google Cloud service account invited in Play Console (Users and permissions) with release permissions for `org.neteinstein.gamebox`. Without it, the Play upload is skipped. |
+| `CLOUDFLARE_API_TOKEN` | secret | deploy-web.yml | API token with *Cloudflare Pages: Edit*. Without it, the web deploy is skipped. |
+| `CLOUDFLARE_ACCOUNT_ID` | secret | deploy-web.yml | Cloudflare account ID that owns the `gamebox` Pages project |
 | `CODECOV_TOKEN` | secret (optional) | pr.yml | Codecov upload; the job doesn't fail without it |
 
 **Platform secret files.** The app uses no Firebase or other config files today. `.gitignore` already ignores `google-services.json` and `GoogleService-Info.plist`. If one is added:
@@ -76,4 +82,4 @@ The site is a PWA: the service worker precaches the build (`precache.json` is wr
 | --- | --- |
 | Android | Release signing is ready but **inactive until the four secrets are set**; until then each push to `main` publishes a debug-signed pre-release. Locally and on PRs, `assembleRelease` falls back to debug signing (androidApp/build.gradle.kts). Signed builds are uploaded to Google Play automatically (internal track on every push to `main`), once `PLAY_STORE_SERVICE_ACCOUNT_JSON` is set. Google requires the very first bundle to be uploaded by hand. |
 | iOS | **Unsigned.** CI builds for the simulator only. `iosApp/Configuration/Config.xcconfig` has an empty `TEAM_ID`. App Store signing and TestFlight upload aren't set up (they'd need an Apple Developer team, a certificate and a provisioning profile as secrets). |
-| Web | No signing. Deployed to GitHub Pages on every push to `main` once Pages' source is GitHub Actions. |
+| Web | No signing. Deployed to Cloudflare Pages (<https://gamebox-72s.pages.dev>) on every push to `main` once the Cloudflare secrets are set. |
