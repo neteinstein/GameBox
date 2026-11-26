@@ -17,6 +17,8 @@ Every Gradle job uses Temurin JDK 21, `actions/setup-java` with the Gradle cache
 
 In PR Checks, every Gradle step goes through `scripts/gradle-retry.sh`. It tries up to 3 times, waiting 30 s and then 60 s, and adds `--refresh-dependencies` on retries. The **last attempt also adds Google's mirror of Maven Central** (`scripts/sandbox/maven-mirror.init.gradle.kts`, passed with `--init-script`). Before each retry, the script prints the HTTP status of the Kotlin plugin marker on Maven Central, the Plugin Portal and the mirror. On PR #2, a runner couldn't reach Central or the Portal for over 90 s, which beat retries against the same sources. Downloads from Maven Central, the Plugin Portal and GitHub releases sometimes fail on a single runner (PR #1's first run lost Unit Tests to "Plugin org.jetbrains.kotlin.multiplatform … was not found" while six other jobs resolved it). A real compile or test failure fails all three attempts, so it still fails the job. Build iOS isn't wrapped: Gradle runs inside `xcodebuild` there.
 
+Every `upload-artifact` step in PR Checks keeps its files for 7 days and has `continue-on-error: true`. The reports and builds are only for download, and a full Actions artifact storage quota (shared by the account's private repos) used to fail checks that had passed.
+
 ### PR Checks (parallel jobs)
 
 | Job | Runner | What it runs | Artifacts |
@@ -50,7 +52,7 @@ On every push to `main` (or a manual run):
 
 ### Deploy Web
 
-On every push to `main` (or a manual run), it builds the wasm distribution (kept as the `web-dist` artifact) and uploads it to the Cloudflare Pages project **`gamebox`** (free plan) with `cloudflare/wrangler-action` (`wrangler pages deploy`, direct upload, production branch `main`). The site is <https://gamebox-72s.pages.dev>. Without `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` it skips the deploy with a notice instead of failing.
+On every push to `main` (or a manual run), it builds the wasm distribution and uploads it to the Cloudflare Pages project **`gamebox`** (free plan) with `cloudflare/wrangler-action` (`wrangler pages deploy`, direct upload, production branch `main`). The site is <https://gamebox-72s.pages.dev>. Without `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` it skips the deploy with a notice instead of failing. After the deploy it also keeps the build as the `web-dist` artifact for 7 days; that upload can't fail the job, so a full Actions artifact quota no longer blocks a deploy.
 
 One-time setup (already done for the project itself; `cf pages create --name gamebox --production-branch main`):
 1. Cloudflare dashboard → My Profile → API Tokens → Create token → *Custom*, permission **Account → Cloudflare Pages → Edit**, scoped to your account.
