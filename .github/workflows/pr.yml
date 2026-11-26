@@ -54,8 +54,11 @@ jobs:
 
       - name: Upload lint reports
         if: always()
+        # Reports and builds are kept for download only: a full artifact quota mustn't fail the check.
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: lint-reports
           path: |
             **/build/reports/ktlint/
@@ -89,8 +92,11 @@ jobs:
         run: ./scripts/gradle-retry.sh assembleDebug
 
       - name: Upload debug APK
+        # Reports and builds are kept for download only: a full artifact quota mustn't fail the check.
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: debug-apk
           path: androidApp/build/outputs/apk/debug/*.apk
           if-no-files-found: error
@@ -126,8 +132,11 @@ jobs:
 
       - name: Upload R8 mapping
         if: always()
+        # Reports and builds are kept for download only: a full artifact quota mustn't fail the check.
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: r8-mapping
           path: androidApp/build/outputs/mapping/release/
           if-no-files-found: warn
@@ -160,8 +169,11 @@ jobs:
 
       - name: Upload test results
         if: always()
+        # Reports and builds are kept for download only: a full artifact quota mustn't fail the check.
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: unit-test-results
           path: '**/build/test-results/**/*.xml'
           if-no-files-found: warn
@@ -197,8 +209,11 @@ jobs:
         run: ./scripts/gradle-retry.sh :webApp:wasmJsBrowserDistribution
 
       - name: Upload web build
+        # Reports and builds are kept for download only: a full artifact quota mustn't fail the check.
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: web-dist
           path: webApp/build/dist/wasmJs/productionExecutable/
           if-no-files-found: error
@@ -273,8 +288,11 @@ jobs:
 
       - name: Upload coverage reports
         if: always()
+        # Reports and builds are kept for download only: a full artifact quota mustn't fail the check.
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: coverage-reports
           path: build/reports/kover/
 
