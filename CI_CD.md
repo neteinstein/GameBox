@@ -50,7 +50,7 @@ On every push to `main` (or a manual run):
 
 ### Deploy Web
 
-On every push to `main` (or a manual run), it builds the wasm distribution (kept as the `web-dist` artifact) and uploads it to the Cloudflare Pages project **`gamebox`** (free plan) with `cloudflare/wrangler-action` (`wrangler pages deploy`, direct upload, production branch `main`). The site is <https://gamebox-72s.pages.dev>. Without `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` it skips the deploy with a notice instead of failing.
+On every push to `main` (or a manual run), it builds the wasm distribution and uploads it to the Cloudflare Pages project **`gamebox`** (free plan) with `cloudflare/wrangler-action` (`wrangler pages deploy`, direct upload, production branch `main`). The site is <https://gamebox-72s.pages.dev>. Without `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` it skips the deploy with a notice instead of failing. After the deploy it also keeps the build as the `web-dist` artifact for 7 days; that upload can't fail the job, so a full Actions artifact quota no longer blocks a deploy.
 
 One-time setup (already done for the project itself; `cf pages create --name gamebox --production-branch main`):
 1. Cloudflare dashboard → My Profile → API Tokens → Create token → *Custom*, permission **Account → Cloudflare Pages → Edit**, scoped to your account.

@@ -46,13 +46,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build wasmJs production distribution
+        id: build
         run: ./scripts/gradle-retry.sh :webApp:wasmJsBrowserDistribution
-
-      - name: Upload web build
-        uses: actions/upload-artifact@v7
-        with:
-          name: web-dist
-          path: ${{ env.DIST_DIR }}
 
       - name: Check Cloudflare secrets
         id: cf
@@ -75,3 +70,15 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy ${{ env.DIST_DIR }} --project-name=${{ env.CF_PAGES_PROJECT }} --branch=main --commit-dirty=true
+
+      # A copy of the build for download. It runs after the deploy and can't fail the job:
+      # when the account's Actions artifact storage is full, the upload is refused, and that
+      # once stopped a good build from being deployed.
+      - name: Upload web build
+        if: always() && steps.build.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-dist
+          path: ${{ env.DIST_DIR }}
+          retention-days: 7
