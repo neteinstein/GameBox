@@ -81,7 +81,8 @@ actual fun GameWebView(
 
         val frame = document.createElement("iframe") as HTMLIFrameElement
         frame.setAttribute("style", FRAME_STYLE)
-        frame.setAttribute("allow", "fullscreen; autoplay; gamepad")
+        // screen-wake-lock keeps the screen on during a game; web-share and clipboard-write let Pensatempo share a room link.
+        frame.setAttribute("allow", "fullscreen; autoplay; gamepad; screen-wake-lock; web-share; clipboard-write")
         frame.setAttribute("title", url)
         frame.addEventListener("load", { _: Event -> loading(false) })
         frame.src = url
