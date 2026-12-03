@@ -83,7 +83,7 @@ Rules:
 - Copy titles, rules, materials, descriptions and video links **verbatim**. Don't "clean up", shorten, translate, merge or invent games, rules or copy that aren't in the source. Typos and odd phrasing in the source stay as they are.
 - The only derived data is the filter `facets` (indoor/outdoor, min age, max players, pairs, needs materials), computed from the English card in `extract_games.py`.
 - To refresh the content, use the skill `.claude/skills/refresh-game-catalog`.
-- Illustrations aren't bundled. They load from `https://www.pedrovicente.pt/_astro/*.webp`, which allows CORS (`*`), and fall back to an emoji placeholder offline. The digital games' icons *are* bundled (`feature/digital/composeResources/drawable`).
+- Illustrations aren't bundled. They load from `https://www.pedrovicente.pt/_astro/*.webp`, and fall back to an emoji placeholder offline. The web build needs CORS on those images, because Coil downloads them with `fetch()`. pedrovicente.pt doesn't send the header itself: a Cloudflare response-header Transform Rule on the `pedrovicente.pt` zone sets `Access-Control-Allow-Origin: *` for `/_astro/*`. If web images show only placeholders, check that rule first (DevTools shows "blocked by CORS policy"). The digital games' icons *are* bundled (`feature/digital/composeResources/drawable`).
 - **Reachability:** pedrovicente.pt and `*.github.io` were reachable from the cloud agent container when this repo was set up. Other sandboxes may block them. If yours does, work from the committed snapshots and say so in the PR.
 
 ## Build and verify
