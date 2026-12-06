@@ -13,13 +13,20 @@ const VERSION = 'dev';
 const PREFIX = 'gamebox';
 const CACHE = `${PREFIX}-${VERSION}`;
 
+// The build's files are fetched past the browser's HTTP cache. The pedrovicente.pt Cloudflare zone
+// (gamebox.pedrovicente.pt) lets browsers keep .js files for 4 hours (max-age=14400), and gamebox.js
+// keeps its name from build to build. A plain addAll() could therefore fill the new build's cache
+// with the previous build's bundle, which cache-first would then serve until the next build: a
+// phone that had the site open shortly before a deploy kept running the old code.
+const fromServer = (urls) => urls.map((url) => new Request(url, { cache: 'reload' }));
+
 self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
         const cache = await caches.open(CACHE);
-        await cache.addAll(['./', 'index.html', 'manifest.webmanifest']);
+        await cache.addAll(fromServer(['./', 'index.html', 'manifest.webmanifest']));
         try {
             const response = await fetch('precache.json', { cache: 'no-store' });
-            if (response.ok) await cache.addAll(await response.json());
+            if (response.ok) await cache.addAll(fromServer(await response.json()));
         } catch (e) {
             // No list (development server): runtime caching below covers what the app loads.
         }
