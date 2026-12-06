@@ -31,7 +31,8 @@ feature/settings   Settings (gear on Home): theme, in-app language, About. domai
 composeApp         App shell: App(), navigation, di/AppModule.kt, di/InitKoin.kt, AppLanguageProvider.
                    Also builds the iOS framework "ComposeApp".
 androidApp         com.android.application: manifest, MainActivity, GameBoxApplication, R8 rules.
-webApp             wasmJs executable: Main.kt, index.html, PWA manifest, service worker.
+webApp             wasmJs executable: Main.kt, index.html, PWA manifest, service worker,
+                   webpack.config.d (the Safari 27.2 workaround, see Gotchas).
 iosApp             Hand-authored Xcode project + SwiftUI entry point.
 ```
 
@@ -135,6 +136,7 @@ To check UI changes without a device, use the skill `.claude/skills/check-web-ui
 - **In-app language:** Settings stores an optional language override. `AppLanguageProvider` (composeApp) feeds it to the catalogs, and `ProvideAppLanguage` (`core/designsystem/locale`) makes `stringResource` follow it by swapping compose-resources' `internal` `LocalComposeEnvironment` (hence `@file:Suppress("INVISIBLE_REFERENCE")`). If a Compose Multiplatform bump breaks that file, re-check `ResourceEnvironment.kt` in that version's components-resources.
 - **Web view per platform:** the web build draws games as an HTML `<iframe>` overlay above the Compose canvas (`drawsOwnChrome = true`), with its own close and "open in new tab" pills. Compose for web already maps **Esc to Back**, so don't add a key listener, or Back fires twice. Offline, the overlay isn't added, so the Compose error state with Retry stays visible.
 - **`Dispatchers.IO` doesn't exist on wasm.** Use `Dispatchers.Default` in common code.
+- **Safari 27.2 white page:** `webApp/webpack.config.d/skiko-no-tail-call.js` works around WebKit bug 329421 (JetBrains CMP-10986). In Safari 27.2, which every iPhone browser uses, an f32/f64 argument of 0 or 1 reaches Wasm as NaN once the JIT has optimised a JS function that tail-calls into Wasm. Skiko sends every Skia call through such a wrapper. Without the workaround, the app draws its first frames, then only Skiko's white clear. The plugin rewrites the wrappers in the emitted bundle so that the call is not a tail call. The build fails if it finds no wrappers, or if one is left. Playwright's WebKit (26.6) doesn't have the bug, so only a device on 27.2 can show it. Delete the file once the Safari versions in use have the WebKit fix. The same file is in neteinstein/BatchelorPartyBox.
 - **R8:** the keep rules are minimal on purpose (see `androidApp/proguard-rules.pro`). `scripts/verify-obfuscation.sh` asserts app classes are renamed and the manifest classes and `@Serializable` serializers (catalog DTOs, nav routes) survive. Extend its lists when you add something reached by name.
 - **Sandbox and CI Maven:** Maven Central can return 429/404 through the agent proxy. `scripts/setup-android-sdk.sh --maven-mirror` installs an init script that tries Google's mirror first. CI's `scripts/gradle-retry.sh` passes the same script with `--init-script` on its last attempt, because runners occasionally can't reach Central or the Plugin Portal for minutes ("Plugin org.jetbrains.kotlin.multiplatform … was not found"). Never commit the mirror into the build files.
 - **Kover + AGP 9:** run the test tasks explicitly before `koverXmlReport`/`koverVerify`, as CI does.
