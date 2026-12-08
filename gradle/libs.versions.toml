@@ -3,7 +3,7 @@
 [versions]
 kotlin = "2.4.21"
 agp = "9.5.3"
-compose-multiplatform = "1.12.2"
+compose-multiplatform = "1.13.0"
 compose-material3 = "1.9.0"
 compose-material-icons = "1.7.3"
 androidx-lifecycle-jb = "2.11.0"
@@ -23,6 +23,8 @@ ktlint = "1.8.0"
 compose-rules = "0.6.10"
 
 android-compileSdk = "37"
+# Compile against 37.2: AndroidX Compose 1.13 (from Compose Multiplatform 1.13) needs 37.1 or later.
+android-compileSdkMinor = "2"
 android-targetSdk = "37"
 # Android 10+. The system splash screen (API 31) is themed in values-v31 only, so Android 10 and 11
 # start on a plain splash-coloured window; nothing else needs a compat branch.
