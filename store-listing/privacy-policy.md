@@ -22,10 +22,10 @@ system settings. The developer never receives them.
 The 326 in-person games are bundled in the app and work offline. The app goes online only to:
 
 - **Load game illustrations** from `www.pedrovicente.pt`, the site the games come from.
-- **Run the digital games** (MathClash, Memory Clash, Pensatempo, Halloween Minder) inside the
-  app's web view. They are web pages hosted on GitHub Pages
-  (`mathclash.pedrovicente.pt`, `memoryclash.pedrovicente.pt`, `pensatempo.pedrovicente.pt` and
-  `mindera.github.io`).
+- **Run the digital games** (Abecedário, MathClash, Memory Clash, Pensatempo, Halloween Minder)
+  inside the app's web view. They are web pages hosted on GitHub Pages
+  (`abecedario.pedrovicente.pt`, `mathclash.pedrovicente.pt`, `memoryclash.pedrovicente.pt`,
+  `pensatempo.pedrovicente.pt` and `mindera.github.io`).
 - **Open links you tap** (original game videos, pedrovicente.pt) in your browser or
   the matching app.
 
