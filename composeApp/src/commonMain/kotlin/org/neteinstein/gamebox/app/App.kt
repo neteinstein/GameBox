@@ -22,11 +22,15 @@ import org.neteinstein.gamebox.core.designsystem.theme.isDark
  * The whole app, shared by Android, iOS and web. Koin must already be started (initKoin()).
  *
  * @param onNavHostReady lets a platform hook into navigation (the web binds it to browser history).
+ * @param onDarkThemeChange tells the platform whether the app is drawn dark, at start and on every
+ *   change: Settings → Theme can differ from the device's dark mode, and Android styles the system
+ *   bars from the device's unless told otherwise.
  */
 @Composable
 fun App(
     modifier: Modifier = Modifier,
     onNavHostReady: suspend (NavHostController) -> Unit = {},
+    onDarkThemeChange: (Boolean) -> Unit = {},
     viewModel: AppViewModel = koinViewModel(),
 ) {
     setSingletonImageLoaderFactory { context ->
@@ -41,8 +45,11 @@ fun App(
     val navController = rememberNavController()
     val onReady by rememberUpdatedState(onNavHostReady)
     LaunchedEffect(navController) { onReady(navController) }
+    val darkTheme = themeMode.isDark()
+    val onDarkTheme by rememberUpdatedState(onDarkThemeChange)
+    LaunchedEffect(darkTheme) { onDarkTheme(darkTheme) }
     ProvideAppLanguage(language?.tag) {
-        GameBoxTheme(darkTheme = themeMode.isDark()) {
+        GameBoxTheme(darkTheme = darkTheme) {
             AppNavHost(navController = navController, modifier = modifier)
         }
     }
