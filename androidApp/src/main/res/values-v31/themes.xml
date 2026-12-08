@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The system splash screen exists from Android 12 (API 31). Light and dark come from
+         Base.Theme.GameBox (values / values-night) and the colours from values(-night)/colors.xml.
+         The cutout mode "always" needs API 30; below that enableEdgeToEdge() sets the mode itself. -->
+    <style name="Theme.GameBox" parent="Base.Theme.GameBox">
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/icon_background</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+</resources>

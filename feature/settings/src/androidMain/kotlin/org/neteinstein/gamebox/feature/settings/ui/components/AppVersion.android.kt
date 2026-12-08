@@ -5,7 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 
 // getPackageInfo(String, Int) is deprecated in favour of the PackageInfoFlags overload added in
-// API 33, but minSdk is 32, so there is no non-deprecated way to read it below API 33.
+// API 33, but minSdk is 29, so there is no non-deprecated way to read it below API 33.
 @Suppress("DEPRECATION")
 @Composable
 actual fun rememberAppVersion(): String {

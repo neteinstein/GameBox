@@ -24,9 +24,9 @@ compose-rules = "0.6.10"
 
 android-compileSdk = "37"
 android-targetSdk = "37"
-# Five below the target: Android 12L+. Keeps edge-to-edge, splash screen and themed-icon APIs
-# available without compat branches.
-android-minSdk = "32"
+# Android 10+. The system splash screen (API 31) is themed in values-v31 only, so Android 10 and 11
+# start on a plain splash-coloured window; nothing else needs a compat branch.
+android-minSdk = "29"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }

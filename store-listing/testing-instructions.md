@@ -16,7 +16,7 @@ account, no paywall and no region lock. Optional note for the reviewer:
 
 ## 2. Internal testing checklist
 
-Install the build from the internal track on at least one phone (Android 12L/API 32 or newer, the
+Install the build from the internal track on at least one phone (Android 10/API 29 or newer, the
 app's minSdk) and, if possible, a tablet. Run each step in English, then switch to Português in
 Settings and spot-check again.
 
