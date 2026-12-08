@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 10 and 11 read this instead of data_extraction_rules.xml (API 31+); keep the two in step.
+     Only the theme and language preferences are backed up. WebView data stays local. -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+</full-backup-content>

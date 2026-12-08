@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Compose draws everything; this theme only shapes the system splash and window. -->
-    <style name="Theme.GameBox" parent="android:Theme.Material.Light.NoActionBar">
+    <!-- Compose draws everything; this theme only shapes the system splash and window. On Android 10
+         and 11 the starting window is just windowBackground; values-v31 adds the system splash screen. -->
+    <style name="Base.Theme.GameBox" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/splash_background</item>
-        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">@color/icon_background</item>
-        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
     </style>
+
+    <style name="Theme.GameBox" parent="Base.Theme.GameBox" />
 </resources>
