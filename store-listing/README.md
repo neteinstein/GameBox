@@ -32,8 +32,8 @@ store-listing/
 | Play Console field | File | Limit | Length (en-US / pt-PT) |
 |---|---|---|---|
 | App name | `text/<locale>/title.txt` | 30 | 20 / 23 |
-| Short description | `text/<locale>/short_description.txt` | 80 | 75 / 76 |
-| Full description | `text/<locale>/full_description.txt` | 4000 | 1619 / 1775 |
+| Short description | `text/<locale>/short_description.txt` | 80 | 75 / 77 |
+| Full description | `text/<locale>/full_description.txt` | 4000 | 1639 / 1749 |
 | Release notes ("What's new") | `text/<locale>/release_notes.txt` | 500 | 178 / 177 |
 
 Paste each file verbatim into the field for that locale. Add **pt-PT** under *Store presence →

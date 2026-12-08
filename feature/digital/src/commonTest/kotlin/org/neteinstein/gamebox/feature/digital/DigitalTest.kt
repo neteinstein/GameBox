@@ -34,13 +34,39 @@ class DigitalTest {
     fun tearDown() = Dispatchers.resetMain()
 
     @Test
-    fun catalogHasTheThreeEducationGamesAndHalloweenMinder() =
+    fun catalogHasTheFourEducationGamesAndHalloweenMinder() =
         runTest {
             val games = repo.games()
-            assertEquals(listOf("math-clash", "memory-clash", "pensatempo", "halloween-minder"), games.map { it.id })
-            assertEquals(3, games.count { it.section == DigitalSection.EDUCATION })
+            assertEquals(listOf("abecedario", "math-clash", "memory-clash", "pensatempo", "halloween-minder"), games.map { it.id })
+            assertEquals(4, games.count { it.section == DigitalSection.EDUCATION })
             assertEquals(DigitalSection.FESTIVE, games.last().section)
             assertTrue(games.all { it.playUrl.startsWith("https://") && it.playUrl.endsWith("/") })
+        }
+
+    @Test
+    fun eachSectionIsSortedAlphabeticallyInBothLanguages() =
+        runTest {
+            for (lang in AppLanguage.entries) {
+                language = lang
+                val games = repo.games()
+                assertEquals(games.sortedBy { it.section }, games, "sections stay grouped in DigitalSection order")
+                games.groupBy { it.section }.values.forEach { section ->
+                    val titles = section.map { it.title.lowercase() }
+                    assertEquals(titles.sorted(), titles, "$lang ${section.first().section}")
+                }
+            }
+        }
+
+    @Test
+    fun abecedarioIsForOneOrTwoPlayers() =
+        runTest {
+            val game = repo.game("abecedario")!!
+            assertEquals("Abecedário", game.title)
+            assertEquals("https://abecedario.pedrovicente.pt/", game.playUrl)
+            assertEquals(DigitalSection.EDUCATION, game.section)
+            assertEquals(1, game.minPlayers)
+            assertEquals(2, game.maxPlayers)
+            assertEquals("abecedario", game.iconKey)
         }
 
     @Test
@@ -75,7 +101,7 @@ class DigitalTest {
             assertFalse(s.loading)
             assertEquals(listOf(DigitalSection.EDUCATION, DigitalSection.FESTIVE), s.sections.map { it.first })
             assertEquals(
-                3,
+                4,
                 s.sections
                     .first()
                     .second.size,

@@ -8,6 +8,12 @@ import org.neteinstein.gamebox.core.model.DigitalSection
  * The games of https://www.pedrovicente.pt/my-games that have a playable web build. Titles and
  * descriptions are copied verbatim from docs/source/my-games.<lang>.html; keep them in sync with
  * the site (see AGENTS.md, "Source content"). Moral Hazard is left out: it has no web build yet.
+ *
+ * Abecedário isn't on my-games yet. Its Portuguese description is the game's own meta description
+ * (https://abecedario.pedrovicente.pt/), and the English one translates it. Replace both with the
+ * my-games copy once the game is listed there.
+ *
+ * [games] lists each section alphabetically by title, whatever the order of [entries].
  */
 internal object DigitalGameCatalog {
     private class Entry(
@@ -23,6 +29,24 @@ internal object DigitalGameCatalog {
 
     private val entries =
         listOf(
+            Entry(
+                id = "abecedario",
+                title = "Abecedário",
+                playUrl = "https://abecedario.pedrovicente.pt/",
+                section = DigitalSection.EDUCATION,
+                minPlayers = 1,
+                maxPlayers = 2,
+                iconKey = "abecedario",
+                description =
+                    mapOf(
+                        AppLanguage.EN to
+                            "A game to learn the alphabet in European Portuguese: listen and pick the letter, or say the letter " +
+                            "into the microphone. On your own or in pairs.",
+                        AppLanguage.PT to
+                            "Jogo para aprender o abecedário em português de Portugal: ouve e escolhe a letra, ou diz a letra ao " +
+                            "microfone. Sozinho ou a pares.",
+                    ),
+            ),
             Entry(
                 id = "math-clash",
                 title = "MathClash",
@@ -101,16 +125,17 @@ internal object DigitalGameCatalog {
         )
 
     fun games(language: AppLanguage): List<DigitalGame> =
-        entries.map { e ->
-            DigitalGame(
-                id = e.id,
-                title = e.title,
-                description = e.description.getValue(language),
-                playUrl = e.playUrl,
-                section = e.section,
-                minPlayers = e.minPlayers,
-                maxPlayers = e.maxPlayers,
-                iconKey = e.iconKey,
-            )
-        }
+        entries
+            .map { e ->
+                DigitalGame(
+                    id = e.id,
+                    title = e.title,
+                    description = e.description.getValue(language),
+                    playUrl = e.playUrl,
+                    section = e.section,
+                    minPlayers = e.minPlayers,
+                    maxPlayers = e.maxPlayers,
+                    iconKey = e.iconKey,
+                )
+            }.sortedWith(compareBy({ it.section }, { it.title.lowercase() }))
 }
