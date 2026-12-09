@@ -31,13 +31,13 @@ store-listing/
 
 | Play Console field | File | Limit | Length (en-US / pt-PT) |
 |---|---|---|---|
-| App name | `text/<locale>/title.txt` | 30 | 20 / 23 |
-| Short description | `text/<locale>/short_description.txt` | 80 | 75 / 77 |
-| Full description | `text/<locale>/full_description.txt` | 4000 | 1639 / 1749 |
+| App name | `text/<locale>/title.txt` | 30 | 27 / 23 |
+| Short description | `text/<locale>/short_description.txt` | 80 | 72 / 77 |
+| Full description | `text/<locale>/full_description.txt` | 4000 | 2915 / 3103 |
 | Release notes ("What's new") | `text/<locale>/release_notes.txt` | 500 | 178 / 177 |
 
 Paste each file verbatim into the field for that locale. Add **pt-PT** under *Store presence →
-Main store listing → Manage translations*. The store title is "GameBox: Party Games" ("GameBox:
+Main store listing → Manage translations*. The store title is "GameBox: Family Party Games" ("GameBox:
 Jogos de Grupo"); the name on the device stays "GameBox", which Play allows.
 
 The category names and the digital games' descriptions are taken from the app's catalog, which
