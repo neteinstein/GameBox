@@ -1,0 +1,342 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>GameBox launch video</title>
+<!-- Rendered frame by frame by render.mjs: window.render(t) draws the frame at t seconds. ?lang=pt for Portuguese. -->
+<style>
+  @font-face { font-family: Bricolage; font-weight: 700; src: url(../../core/designsystem/src/commonMain/composeResources/font/bricolage_bold.ttf); }
+  @font-face { font-family: Bricolage; font-weight: 800; src: url(../../core/designsystem/src/commonMain/composeResources/font/bricolage_extrabold.ttf); }
+  @font-face { font-family: Nunito; font-weight: 600; src: url(../../core/designsystem/src/commonMain/composeResources/font/nunito_semibold.ttf); }
+  @font-face { font-family: Nunito; font-weight: 700; src: url(../../core/designsystem/src/commonMain/composeResources/font/nunito_bold.ttf); }
+  @font-face { font-family: Nunito; font-weight: 800; src: url(../../core/designsystem/src/commonMain/composeResources/font/nunito_extrabold.ttf); }
+  :root {
+    --paper: #FFF8F1; --ink: #1E1B2E; --ink-soft: #4A4560;
+    --coral: #FF6B5A; --tangerine: #FFA43A; --indigo: #5B5BF7; --teal: #14C3B4; --violet: #8B5CF6;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #000; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); font-family: Nunito, sans-serif; color: var(--ink); }
+  .abs { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+  .blob { width: 1100px; height: 1100px; border-radius: 50%; filter: blur(40px); }
+  .emoji { font-family: 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size: 96px; line-height: 1; width: 120px; height: 120px; display: grid; place-items: center; }
+  .head { font-family: Bricolage, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
+  .grad-in { background: linear-gradient(100deg, var(--coral), var(--tangerine)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-dig { background: linear-gradient(100deg, var(--indigo), var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .center { text-align: center; width: 1920px; }
+  .chip { display: inline-block; padding: 10px 24px; border-radius: 999px; color: #fff; font-weight: 800; font-size: 30px; letter-spacing: 0.06em; }
+  .sub { font-weight: 600; font-size: 38px; line-height: 1.32; color: var(--ink-soft); text-wrap: pretty; }
+  .col { width: 980px; left: 150px; }
+  .phone { width: 444px; height: 933px; border-radius: 64px; background: #15131C; padding: 12px;
+           box-shadow: 0 50px 90px -30px rgba(30, 27, 46, 0.45), 0 0 0 2px #2C2838 inset; }
+  .screen { position: relative; width: 420px; height: 909px; border-radius: 52px; overflow: hidden; background: var(--paper); }
+  .screen img { position: absolute; left: 0; top: 0; width: 420px; height: 909px; display: none; }
+  .tap { width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: rgba(30, 27, 46, 0.28); border: 4px solid rgba(255, 255, 255, 0.95); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+  .window { width: 1000px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 50px 90px -30px rgba(30, 27, 46, 0.4), 0 0 0 1px rgba(30,27,46,0.08); }
+  .bar { height: 46px; background: #F3EBE3; display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; }
+  .url { margin-left: 18px; flex: 1; height: 28px; border-radius: 14px; background: #fff; font-size: 17px; font-weight: 700; color: var(--ink-soft); display: flex; align-items: center; padding-left: 16px; }
+  .window img { display: block; width: 1000px; height: 625px; }
+  .pill { display: inline-block; padding: 18px 44px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 800; font-size: 46px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs blob" id="blobA"></div>
+  <div class="abs blob" id="blobB"></div>
+
+  <!-- 1. Hook -->
+  <div class="abs head center" id="hook1" style="font-size: 120px; top: 352px;"></div>
+  <div class="abs head center" id="hook2" style="font-size: 120px; top: 500px;"></div>
+  <div id="emojis"></div>
+
+  <!-- 2. Reveal -->
+  <img class="abs" id="icon" src="assets/icon.png" style="width: 260px; height: 260px; border-radius: 60px; box-shadow: 0 30px 60px -20px rgba(232, 85, 63, 0.55);">
+  <div class="abs col" id="reveal">
+    <div class="head" id="rvName" style="font-size: 128px;">GameBox</div>
+    <div class="head grad-in" id="rvTag" style="font-size: 76px; margin-top: 18px; padding-bottom: 8px;"></div>
+    <div class="sub" id="rvSub" style="margin-top: 22px;"></div>
+  </div>
+
+  <!-- 3. In person / 4. Digital copy -->
+  <div class="abs col" id="inCopy">
+    <div class="chip" id="inChip" style="background: linear-gradient(100deg, var(--coral), var(--tangerine));"></div>
+    <div class="head" id="inHead" style="font-size: 84px; margin-top: 28px;"></div>
+    <div class="sub" id="inSub" style="margin-top: 30px;"></div>
+  </div>
+  <div class="abs col" id="digCopy">
+    <div class="chip" id="digChip" style="background: linear-gradient(100deg, var(--indigo), var(--teal));">DIGITAL</div>
+    <div class="head" id="digHead" style="font-size: 84px; margin-top: 28px;"></div>
+    <div class="sub" id="digSub" style="margin-top: 30px;"></div>
+  </div>
+
+  <!-- The phone, scenes 2–4 -->
+  <div class="abs phone" id="phone"><div class="screen" id="screen"></div><div class="abs tap" id="tap"></div></div>
+
+  <!-- 5. Everywhere -->
+  <div class="abs head center" id="evHead" style="font-size: 92px; top: 70px;"></div>
+  <div class="abs sub center" id="evSub" style="top: 186px;"></div>
+  <div class="abs window" id="desk">
+    <div class="bar"><span class="dot" style="background:#FF6B5A"></span><span class="dot" style="background:#FFD166"></span><span class="dot" style="background:#14C3B4"></span><span class="url">gamebox.pedrovicente.pt</span></div>
+    <img id="deskImg">
+  </div>
+  <div class="abs phone" id="phoneL" style="transform-origin: 50% 0;"><div class="screen"><img id="phoneLImg" style="display:block"></div></div>
+  <div class="abs phone" id="phoneR" style="transform-origin: 50% 0;"><div class="screen"><img id="phoneRImg" style="display:block"></div></div>
+
+  <!-- 6. Outro -->
+  <div class="abs head center" id="outTag" style="font-size: 120px; top: 496px;"></div>
+  <div class="abs center" id="outUrl" style="top: 676px;"><span class="pill">gamebox.pedrovicente.pt</span></div>
+  <div class="abs sub center" id="outStores" style="top: 814px; font-weight: 800; letter-spacing: 0.02em;"></div>
+</div>
+
+<script>
+const PT = new URLSearchParams(location.search).get('lang') === 'pt';
+const DIR = PT ? 'assets-pt/' : 'assets/';
+
+const COPY = PT ? {
+  hook1: 'Já cá estão todos.', hook2: 'E agora, <span class="grad-in">jogamos a quê?</span>',
+  tag: 'Noite de jogos, resolvida.', rvSub: 'Uma caixa, duas grandes escolhas.',
+  inChip: 'PRESENCIAL', inHead: '326 jogos de grupo para a sala onde estás.',
+  inSub: 'Filtra por local, idade ou tamanho do grupo. Marca os materiais à medida que os juntas.',
+  digHead: 'Ou joguem juntos<br><span class="grad-dig">num só ecrã.</span>',
+  digSub: '5 jogos web para aprender e jogar juntos. Acerta nas contas e pinta o tabuleiro.',
+  evHead: 'No Android, iOS e na web.', evSub: 'Português ou inglês. Claro ou escuro. Funciona offline.',
+  outStores: 'Google Play · Web',
+} : {
+  hook1: 'Everyone’s here.', hook2: 'So… <span class="grad-in">what do we play?</span>',
+  tag: 'Game night, sorted.', rvSub: 'One box, two big choices.',
+  inChip: 'IN PERSON', inHead: '326 party games for the room you’re in.',
+  inSub: 'Filter by place, age or group size. Tick off materials as you gather them.',
+  digHead: 'Or play together<br><span class="grad-dig">on one screen.</span>',
+  digSub: '5 web games to learn and play together. Right answers paint the board.',
+  evHead: 'On Android, iOS and the web.', evSub: 'English or Portuguese. Light or dark. Works offline.',
+  outStores: 'Google Play · Web',
+};
+for (const [id, html] of Object.entries({ hook1: COPY.hook1, hook2: COPY.hook2, rvTag: COPY.tag, rvSub: COPY.rvSub,
+  inChip: COPY.inChip, inHead: COPY.inHead, inSub: COPY.inSub, digHead: COPY.digHead, digSub: COPY.digSub,
+  evHead: COPY.evHead, evSub: COPY.evSub, outTag: COPY.tag, outStores: COPY.outStores })) {
+  document.getElementById(id).innerHTML = html;
+}
+document.getElementById('outTag').classList.add('grad-in');
+
+// Tap positions in the app's own coordinates (a 412×892 viewport), as driver.mjs tapped them.
+const TAPS = PT ? { party: [206, 360], outdoors: [192, 346], surprise: [330, 846], ticks: [662, 720, 777, 835], screen: [206, 741], play: [325, 766] }
+                : { party: [206, 343], outdoors: [188, 346], surprise: [346, 846], ticks: [596, 654, 711, 769], screen: [206, 714], play: [330, 694] };
+
+// ---- screens ----
+const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const SCREENS = ['home', 'inperson', 'outdoors', ...range(16, (i) => `outdoors-scroll-${String(i).padStart(2, '0')}`),
+  'surprise', 'tick1', 'tick2', 'tick3', 'tick4', 'digital', ...range(4, (i) => `digital-scroll-0${i}`), 'player-a'];
+const GAME = ['game-b', 'game-d', 'game-e', 'game-f', 'game-g', 'game-h', 'game-i', 'game-j'];
+const screenEl = document.getElementById('screen');
+const img = {};
+for (const name of [...SCREENS, ...GAME]) {
+  const el = document.createElement('img');
+  el.src = (GAME.includes(name) ? 'assets/' : DIR) + name + '.jpg';
+  screenEl.appendChild(el);
+  img[name] = el;
+}
+document.getElementById('deskImg').src = DIR + 'desktop-home.jpg';
+document.getElementById('phoneLImg').src = DIR + 'home.jpg';
+document.getElementById('phoneRImg').src = (PT ? 'assets/' : 'assets-pt/') + 'dark-home.jpg';
+
+// ---- emoji for the hook: the app's own category and card emojis ----
+const EMOJI = [
+  ['🎈', 330, 170], ['🎲', 1470, 160], ['🎄', 110, 520], ['🎮', 1700, 470], ['🍪', 420, 840],
+  ['🙈', 1380, 850], ['🏃', 760, 130], ['⛺', 1140, 880], ['🤝', 860, 860], ['🧩', 1150, 120],
+];
+const emojiEls = EMOJI.map(([ch]) => {
+  const el = document.createElement('div');
+  el.className = 'abs emoji';
+  el.textContent = ch;
+  document.getElementById('emojis').appendChild(el);
+  return el;
+});
+
+// ---- helpers ----
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (p) => 1 - (1 - p) ** 3;
+const inOut = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+const outBack = (p) => { const c = 1.7; return 1 + (c + 1) * (p - 1) ** 3 + c * (p - 1) ** 2; };
+const lerp = (a, b, p) => a + (b - a) * p;
+function set(el, { x = 0, y = 0, s = 1, r = 0, o = 1 } = {}) {
+  el.style.transform = `translate(${x}px, ${y}px) scale(${s}) rotate(${r}deg)`;
+  el.style.opacity = o;
+  el.style.display = o <= 0.001 ? 'none' : '';
+}
+// A line of copy: rises in over 0.35 s at `a`, leaves over 0.2 s at `b`.
+function line(el, t, a, b, x = 0, y = 0) {
+  const pin = outCubic(seg(t, a, a + 0.35));
+  const pout = seg(t, b - 0.2, b);
+  set(el, { x, y: y + (1 - pin) * 36 - pout * 24, o: pin * (1 - pout) });
+}
+
+// The phone screen is a stack of layers: [name, x, y, opacity].
+function drawScreen(layers) {
+  for (const el of Object.values(img)) el.style.display = 'none';
+  layers.forEach(([name, x = 0, y = 0, o = 1], z) => {
+    const el = img[name];
+    el.style.display = 'block';
+    el.style.zIndex = z;
+    el.style.transform = `translate(${x}px, ${y}px)`;
+    el.style.opacity = o;
+  });
+}
+// Forward navigation: the new screen slides in from the right over the old one.
+const push = (t, at, from, to, d = 0.32) => {
+  const p = inOut(seg(t, at, at + d));
+  if (p <= 0) return [[from]];
+  if (p >= 1) return [[to]];
+  return [[from, -120 * p], [to, 420 * (1 - p)]];
+};
+const pop = (t, at, from, to, d = 0.3) => {
+  const p = inOut(seg(t, at, at + d));
+  if (p <= 0) return [[from]];
+  if (p >= 1) return [[to]];
+  return [[to, -120 * (1 - p)], [from, 420 * p]];
+};
+const fade = (t, at, from, to, d = 0.12) => {
+  const p = seg(t, at, at + d);
+  if (p <= 0) return [[from]];
+  if (p >= 1) return [[to]];
+  return [[from], [to, 0, 0, p]];
+};
+
+function phoneScreen(t) {
+  if (t < 6.6) return [['home']];
+  if (t < 7.75) return push(t, 6.6, 'home', 'inperson');
+  if (t < 8.25) return fade(t, 7.8, 'inperson', 'outdoors');
+  if (t < 9.55) {
+    const i = Math.round(inOut(seg(t, 8.25, 9.25)) * 15);
+    return [[`outdoors-scroll-${String(i).padStart(2, '0')}`]];
+  }
+  if (t < 10.5) return push(t, 9.55, 'outdoors-scroll-15', 'surprise', 0.36);
+  if (t < 12.5) {
+    const n = [10.5, 11.0, 11.5, 12.0].filter((a) => t >= a + 0.05).length;
+    return [[n ? `tick${n}` : 'surprise']];
+  }
+  if (t < 12.8) return pop(t, 12.5, 'tick4', 'home');
+  if (t < 13.5) return push(t, 12.8, 'home', 'digital');
+  if (t < 14.05) return [[`digital-scroll-0${Math.round(inOut(seg(t, 13.5, 13.9)) * 3)}`]];
+  if (t < 14.75) {
+    const p = outCubic(seg(t, 14.05, 14.4));
+    return [['digital-scroll-03'], ['player-a', 0, (1 - p) * 140, p]];
+  }
+  if (t < 14.9) return fade(t, 14.75, 'player-a', 'game-b', 0.15);
+  const answers = [15.0, 15.25, 15.5, 15.75, 16.0, 16.25, 16.5].filter((a) => t >= a + 0.05).length;
+  return [[GAME[answers]]];
+}
+
+// Taps: [time, x, y] in app coordinates.
+const TAP_LIST = [
+  [6.5, ...TAPS.party], [7.75, ...TAPS.outdoors], [9.5, ...TAPS.surprise],
+  ...TAPS.ticks.map((y, i) => [10.5 + i * 0.5, 43, y]),
+  [12.75, ...TAPS.screen], [14.0, ...TAPS.play],
+  [15.0, 58, 838], [15.25, 254, 52], [15.5, 354, 838], [15.75, 55, 52], [16.0, 354, 838], [16.25, 155, 52], [16.5, 155, 838],
+];
+function drawTap(t) {
+  const el = $('tap');
+  const k = 420 / 412;
+  for (const [at, x, y] of TAP_LIST) {
+    const p = seg(t, at - 0.08, at + 0.32);
+    if (p > 0 && p < 1) {
+      el.style.left = `${12 + x * k}px`;
+      el.style.top = `${12 + y * k}px`;
+      const press = p < 0.25 ? outCubic(p / 0.25) : 1;
+      set(el, { s: lerp(1.25, 0.85, press) + (p > 0.25 ? (p - 0.25) * 0.5 : 0), o: p < 0.25 ? press : 1 - (p - 0.25) / 0.75 });
+      return;
+    }
+  }
+  set(el, { o: 0 });
+}
+
+const PHONE_X = 1290, PHONE_Y = 74;
+
+window.render = (t) => {
+  // Background blobs drift from the in-person colours to the digital ones and back.
+  const dig = inOut(seg(t, 12.4, 13.0)) * (1 - inOut(seg(t, 17.3, 17.9)));
+  const mix = (a, b) => a.map((v, i) => Math.round(lerp(v, b[i], dig))).join(',');
+  $('blobA').style.background = `radial-gradient(circle, rgba(${mix([255, 107, 90], [91, 91, 247])},0.22), transparent 65%)`;
+  $('blobB').style.background = `radial-gradient(circle, rgba(${mix([255, 164, 58], [20, 195, 180])},0.22), transparent 65%)`;
+  const wob = Math.sin(t * 0.9);
+  set($('blobA'), { x: 980 + wob * 40, y: -380 + Math.cos(t * 0.7) * 30 });
+  set($('blobB'), { x: -260 - wob * 30, y: 380 + Math.sin(t * 0.6) * 40 });
+
+  // 1. Hook
+  line($('hook1'), t, 0.25, 3.0);
+  line($('hook2'), t, 1.25, 3.0);
+  EMOJI.forEach(([, ex, ey], i) => {
+    const at = 0.5 + i * 0.25;
+    const pin = outBack(seg(t, at, at + 0.3));
+    const fly = inOut(seg(t, 2.9, 3.25));
+    const bob = Math.sin(t * 3 + i * 1.7) * 10;
+    const x = lerp(ex, 960 - 60, fly), y = lerp(ey + bob, 540 - 60, fly);
+    set(emojiEls[i], { x, y, s: pin * (1 - fly * 0.85), r: Math.sin(t * 2 + i) * 8, o: t < at ? 0 : 1 - seg(t, 3.15, 3.25) });
+  });
+
+  // 2. Reveal: the icon pops in the middle, then moves into the left column as the phone rises.
+  const pop1 = outBack(seg(t, 3.0, 3.4));
+  const move = inOut(seg(t, 3.75, 4.35));
+  const iconOut = seg(t, 6.25, 6.5);
+  set($('icon'), {
+    x: lerp(960 - 130, 150 - 52, move), y: lerp(540 - 130, 210 - 52, move) - iconOut * 24,
+    s: pop1 * lerp(1, 0.6, move), o: (t >= 3.0 ? 1 : 0) * (1 - iconOut),
+  });
+  set($('reveal'), { y: 430 });
+  for (const [id, a] of [['rvName', 4.0], ['rvTag', 4.25], ['rvSub', 4.6]]) line($(id), t, a, 6.5);
+
+  // The phone: rises at 3.75, sits on the right through the in-person and digital scenes, leaves at 17.5.
+  const rise = outCubic(seg(t, 3.75, 4.45));
+  const leave = inOut(seg(t, 17.15, 17.5));
+  const zoom = 1 + 0.04 * inOut(seg(t, 14.6, 15.0)) * (1 - seg(t, 16.9, 17.3));
+  set($('phone'), { x: PHONE_X, y: PHONE_Y + (1 - rise) * 1100 + leave * 1150, s: zoom, r: (1 - rise) * 6, o: t >= 3.75 && leave < 1 ? 1 : 0 });
+  if (t >= 3.75 && t < 17.6) drawScreen(phoneScreen(t));
+  drawTap(t);
+
+  // 3. In person copy
+  set($('inCopy'), { y: 290 });
+  for (const [id, a] of [['inChip', 6.5], ['inHead', 6.6], ['inSub', 6.95]]) line($(id), t, a, 12.5);
+  // 4. Digital copy
+  set($('digCopy'), { y: 330 });
+  for (const [id, a] of [['digChip', 12.6], ['digHead', 12.7], ['digSub', 13.05]]) line($(id), t, a, 17.5);
+
+  // 5. Everywhere
+  line($('evHead'), t, 17.5, 20.5);
+  line($('evSub'), t, 17.75, 20.5);
+  const ev = (a) => outCubic(seg(t, a, a + 0.5)) * (1 - seg(t, 20.3, 20.5));
+  const evOut = inOut(seg(t, 20.25, 20.55));
+  set($('desk'), { x: 460, y: 330 + (1 - ev(17.45)) * 700 + evOut * 80, o: ev(17.45) });
+  set($('phoneL'), { x: 250, y: 400 + (1 - ev(17.7)) * 700 + evOut * 80, s: 0.68, r: -4 * ev(17.7), o: ev(17.7) });
+  set($('phoneR'), { x: 1226, y: 400 + (1 - ev(17.85)) * 700 + evOut * 80, s: 0.68, r: 4 * ev(17.85), o: ev(17.85) });
+
+  // 6. Outro
+  if (t >= 20.5) {
+    const p = outBack(seg(t, 20.5, 20.9));
+    set($('icon'), { x: 960 - 130, y: 196 + Math.sin((t - 20.5) * 2.2) * 6, s: p * 0.92, o: 1 });
+  }
+  line($('outTag'), t, 20.75, 99);
+  line($('outUrl'), t, 21.0, 99);
+  line($('outStores'), t, 21.25, 99);
+  // The hook's emojis come back and float around the outro.
+  if (t >= 20.6) {
+    EMOJI.forEach(([, ex, ey], i) => {
+      const at = 20.6 + i * 0.125;
+      const pin = outBack(seg(t, at, at + 0.35));
+      const ox = ex < 960 ? ex - 60 : ex + 60;
+      set(emojiEls[i], { x: ox, y: ey + Math.sin(t * 2.4 + i * 1.7) * 12, s: pin * 0.8, r: Math.sin(t * 1.6 + i) * 10, o: t < at ? 0 : 1 });
+    });
+  }
+};
+
+window.ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => console.error('missing', i.src))));
+  await document.fonts.load('800 80px Bricolage');
+  await document.fonts.load('600 30px Nunito');
+  window.render(0);
+})();
+</script>
+</body>
+</html>

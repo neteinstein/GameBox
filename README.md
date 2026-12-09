@@ -1,5 +1,10 @@
 # GameBox
 
+<p align="center">
+  <a href="docs/brag/brag.mp4"><img src="docs/brag/brag.gif" alt="Launch video: everyone's here, so what do we play? GameBox filters the party games to the outdoor ones, rolls Surprise me and ticks off the materials, then plays a MathClash match on one phone, and runs on Android, iOS and the web" width="800"></a>
+  <br><sub><a href="docs/brag/brag.mp4">Watch with sound (MP4, 24 s)</a> · Em português: <a href="docs/brag/brag-pt.mp4">vídeo</a> · Made with <a href="https://github.com/latent-spaces/brag">/brag</a>.</sub>
+</p>
+
 **Game night, sorted.** One box, two big choices:
 
 - 🎈 **In person**: 326 party games for the room you're in, from [pedrovicente.pt/games](https://www.pedrovicente.pt/games). Search, filter by place, age, group size or materials, roll a 🎲 "surprise me", and tick off materials as you gather them. Works offline.
