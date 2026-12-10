@@ -1,9 +1,11 @@
 package org.neteinstein.gamebox.core.webview
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.view.ViewGroup
 import android.webkit.WebResourceError
@@ -11,14 +13,18 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -27,6 +33,11 @@ actual val drawsOwnChrome: Boolean = false
 
 private class ReloadState(
     var key: Int,
+)
+
+/** Who waits for the answer to the microphone permission prompt. */
+private class MicrophoneRequest(
+    var onResult: ((Boolean) -> Unit)? = null,
 )
 
 @SuppressLint("SetJavaScriptEnabled")
@@ -43,6 +54,25 @@ actual fun GameWebView(
     val loading by rememberUpdatedState(onLoadingChange)
     val error by rememberUpdatedState(onError)
     val reload = remember { ReloadState(reloadKey) }
+    val context = LocalContext.current
+    val microphone = remember { MicrophoneRequest() }
+    val permission =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            microphone.onResult?.invoke(granted)
+            microphone.onResult = null
+        }
+    val askForMicrophone by rememberUpdatedState { onResult: (Boolean) -> Unit ->
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            onResult(true)
+        } else {
+            // A second ask while the prompt is up only takes over the answer: the latest listen is the one that counts.
+            val asking = microphone.onResult != null
+            microphone.onResult = onResult
+            if (!asking) permission.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+    // The WebView has no Web Speech API of its own; this lends it Android's (see SpeechPolyfill.kt).
+    val speech = remember { WebSpeechBridge(context.applicationContext) { askForMicrophone(it) } }
     AndroidView(
         modifier = modifier,
         factory = { context ->
@@ -90,6 +120,7 @@ actual fun GameWebView(
                             }
                         }
                     }
+                speech.install(this, url)
                 loadUrl(url)
             }
         },
@@ -100,6 +131,7 @@ actual fun GameWebView(
             }
         },
         onRelease = { view ->
+            speech.release()
             view.stopLoading()
             view.destroy()
         },

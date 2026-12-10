@@ -1,6 +1,6 @@
 # Privacy Policy — GameBox
 
-**Last updated: 2026-11-23**
+**Last updated: 2026-12-10**
 
 GameBox (`org.neteinstein.gamebox`) is a catalogue of party games and a launcher for a few web
 games. This policy covers the Android app (Google Play and GitHub Releases), the iOS app and the
@@ -16,6 +16,16 @@ language** (automatic, English or Portuguese). They are stored on your device on
 SharedPreferences, iOS NSUserDefaults, or your browser's localStorage). On Android they are
 included in your device's own backup and device-to-device transfer, which you control in your
 system settings. The developer never receives them.
+
+## Microphone and voice
+
+Abecedário reads letters aloud and, in its "say the letter" mode, listens for the letter the
+child says. In the apps this uses your device's own text-to-speech and speech-recognition
+services (on Android, the system speech recognizer, usually Google's; on iOS, Apple's), and in
+the web version your browser's. GameBox asks for the microphone only the first time that mode
+listens. It doesn't record, store or send the audio: the device's speech service turns it into
+text for the game, under that service's own privacy policy. You can turn the permission off at
+any time in your system settings, and a grown-up can then check the answer instead.
 
 ## Network access
 
