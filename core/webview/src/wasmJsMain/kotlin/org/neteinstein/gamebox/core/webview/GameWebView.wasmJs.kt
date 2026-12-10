@@ -19,6 +19,7 @@ import org.w3c.dom.HTMLButtonElement
 import org.w3c.dom.HTMLDivElement
 import org.w3c.dom.HTMLIFrameElement
 import org.w3c.dom.events.Event
+import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.js.Promise
 
 actual val drawsOwnChrome: Boolean = true
@@ -52,6 +53,7 @@ private const val PROBE_TIMEOUT_MS = 4000
  * frame's own load can't be inspected, and offline or unreachable it would show the browser's
  * error page. Never rejects.
  */
+@OptIn(ExperimentalWasmJsInterop::class)
 @Suppress("UNUSED_PARAMETER")
 private fun probe(
     url: String,
@@ -59,6 +61,7 @@ private fun probe(
 ): Promise<JsBoolean> =
     js("fetch(url, {method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(ms)}).then(() => true, () => false)")
 
+@OptIn(ExperimentalWasmJsInterop::class)
 private suspend fun isReachable(url: String): Boolean =
     window.navigator.onLine && probe(url, PROBE_TIMEOUT_MS).await<JsBoolean>().toBoolean()
 
