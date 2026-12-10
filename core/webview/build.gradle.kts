@@ -29,6 +29,8 @@ kotlin {
             libs.versions.android.minSdk
                 .get()
                 .toInt()
+        // commonTest on the JVM: `./gradlew :core:webview:testAndroidHostTest`.
+        withHostTest {}
     }
 
     iosArm64()
@@ -42,6 +44,9 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.core.designsystem)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)

@@ -4,7 +4,7 @@ Guidance for coding agents (and humans) working in this repository. Read it befo
 
 GameBox is one app with two big choices:
 - **In person:** 326 physical party games from <https://www.pedrovicente.pt/games> (all except the "Bachelor parties" category), rendered natively (searchable, filterable, offline).
-- **Digital:** the browser games from <https://www.pedrovicente.pt/my-games> (Abecedário, MathClash, Memory Clash, Pensatempo, plus Halloween Minder), played inside the app's web view.
+- **Digital:** the browser games from <https://www.pedrovicente.pt/my-games> (Abecedário, MathClash, Memory Clash, Pensatempo, plus Halloween Minder), played inside the app's web view. Offline they play from a copy on the device, which the app updates by itself ([docs/offline-games.md](docs/offline-games.md)).
 
 It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 
@@ -22,10 +22,12 @@ It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 ```
 core/model         Pure Kotlin domain models (InPersonGame, GameFilter, DigitalGame, ThemeMode…). No Compose, ever.
 core/designsystem  Theme (light/dark × two "worlds"), fonts, motion tokens, shared composables.
-core/webview       expect/actual GameWebView: Android WebView, iOS WKWebView, web <iframe> overlay.
+core/webview       expect/actual GameWebView: Android WebView, iOS WKWebView, web <iframe> overlay; opens the
+                   game's LocalGameCopy when the live site can't load.
 feature/home       Landing screen (the two big choices).
 feature/inperson   In-person catalog: domain/ (repo interface, use cases), data/ (bundled JSON), ui/.
-feature/digital    Digital games: domain/, data/ (static catalog), ui/ (list + player).
+feature/digital    Digital games: domain/, data/ (static catalog; offline copies: bundled in composeResources/files/games,
+                   downloaded with Ktor, kept with Okio), ui/ (list + player).
 feature/settings   Settings (gear on Home): theme, in-app language, About. domain/ + data/ own the persisted
                    theme and language preferences (multiplatform-settings).
 composeApp         App shell: App(), navigation, di/AppModule.kt, di/InitKoin.kt, AppLanguageProvider.
@@ -39,7 +41,7 @@ iosApp             Hand-authored Xcode project + SwiftUI entry point.
 Why it is split this way:
 - **AGP 9 forbids** applying `org.jetbrains.kotlin.multiplatform` and `com.android.application` to the same module. Shared code therefore lives in KMP *library* modules (`com.android.kotlin.multiplatform.library`), and `androidApp` is a thin application module.
 - **One module per feature**, each with its own clean-architecture layers: `domain/` (models, use cases, repository interfaces, no Compose types), `data/` (implementations, data sources), and `ui/{screens,components}`. Features never depend on each other. When one needs another's data, it declares an interface in its own domain and `composeApp` bridges it. Example: `feature/home/domain/PlayCountsProvider` is implemented by `composeApp/.../data/PlayCountsProviderImpl`.
-- **commonMain first.** Platform source sets exist only where a platform genuinely can't share code: `core/webview` (web views), `composeApp/iosMain` (the `UIViewController` entry), and `webApp`. The device language comes from Compose's common `Locale.current`, so it needs no expect/actual.
+- **commonMain first.** Platform source sets exist only where a platform genuinely can't share code: `core/webview` (web views), `composeApp/iosMain` (the `UIViewController` entry), `composeApp/{android,ios,wasmJs}Main/.../OfflineGameStorage.*.kt` (where downloaded game copies live), and `webApp`. The device language comes from Compose's common `Locale.current`, so it needs no expect/actual.
 
 ## Conventions
 
@@ -78,6 +80,7 @@ The game content is **derived from pedrovicente.pt**, not written for this app. 
 | `docs/source/games.en.html` | Snapshot of <https://www.pedrovicente.pt/games>; each `<section aria-labelledby="<id>-title">` is a category, each `<article data-spotlight>` a game | `feature/inperson/src/commonMain/composeResources/files/games.en.json` |
 | `docs/source/games.pt.html` | Snapshot of <https://www.pedrovicente.pt/pt/games> (same ids/order) | `games.pt.json` |
 | `docs/source/my-games.en.html`, `my-games.pt.html` | Snapshot of <https://www.pedrovicente.pt/my-games>; the "Educational Games" and "Festivity Games" sections | `feature/digital/.../data/DigitalGameCatalog.kt` (copied by hand) |
+| Each digital game's own site (`<playUrl>offline.json`), or its built `dist/` | The game's files, for offline play | `feature/digital/src/commonMain/composeResources/files/games/<id>/` via `scripts/bundle_games.py` (checked by `--check` in CI). Never edit by hand. |
 
 Rules:
 - The JSON is **generated** by `scripts/extract_games.py` and checked by `--check` in CI. Never edit it by hand.
@@ -92,6 +95,7 @@ Rules:
 ```bash
 ./scripts/setup-android-sdk.sh --maven-mirror   # fresh container: Android SDK + Maven Central mirror
 python3 scripts/extract_games.py --check        # catalog JSON matches docs/source
+python3 scripts/bundle_games.py --check         # bundled game copies match their offline.json
 ./gradlew ktlintCheck                           # style (ktlintFormat fixes most)
 ./gradlew :androidApp:lintDebug                 # Android Lint
 ./gradlew testAndroidHostTest                   # all unit tests (JVM)
@@ -136,6 +140,11 @@ To check UI changes without a device, use the skill `.claude/skills/check-web-ui
 - **In-app language:** Settings stores an optional language override. `AppLanguageProvider` (composeApp) feeds it to the catalogs, and `ProvideAppLanguage` (`core/designsystem/locale`) makes `stringResource` follow it by swapping compose-resources' `internal` `LocalComposeEnvironment` (hence `@file:Suppress("INVISIBLE_REFERENCE")`). If a Compose Multiplatform bump breaks that file, re-check `ResourceEnvironment.kt` in that version's components-resources.
 - **Web view per platform:** the web build draws games as an HTML `<iframe>` overlay above the Compose canvas (`drawsOwnChrome = true`), with its own close and "open in new tab" pills. Compose for web already maps **Esc to Back**, so don't add a key listener, or Back fires twice. Offline, the overlay isn't added, so the Compose error state with Retry stays visible.
 - **Web Speech in the Android WebView:** Android's WebView has no working `speechSynthesis` or `SpeechRecognition`, which Chrome has. Without them Abecedário can't read letters aloud or hear them. `core/webview/.../SpeechPolyfill.kt` replaces both at document start, for the game's origin only, and `WebSpeechBridge` serves them with Android's TextToSpeech and SpeechRecognizer (androidx.webkit `addDocumentStartJavaScript` + `addWebMessageListener`). Abecedário asks for the microphone itself (getUserMedia) when a game that listens starts, and won't start without it. `MicrophoneChromeClient` (`GameWebView.android.kt`) answers that request with Android's RECORD_AUDIO prompt, for the game's origin and the microphone only. WebView denies such requests unless the app grants them, and it also needs `MODIFY_AUDIO_SETTINGS` to capture audio. The `<queries>` for `RecognitionService` and `TTS_SERVICE` in the manifest are what let Android 11+ find those services. iOS's WKWebView has both APIs itself and only needs the microphone and speech-recognition usage descriptions (`INFOPLIST_KEY_NS…UsageDescription` in the pbxproj), or iOS kills the app when it listens. The web build's iframe needs `microphone` in its `allow` list.
+- **Offline game copies** ([docs/offline-games.md](docs/offline-games.md)): every digital game ships a copy in `composeResources/files/games/<id>/` with an `offline.json` (files + SHA-256). While in the foreground, `AppViewModel` runs `KeepOfflineGamesFreshUseCase`: it reads each game's `<playUrl>offline.json` and `OfflineGameRepositoryImpl` downloads changed files into `staging/`, verifies them and only then switches `current`. `GameWebView` opens the live site and falls back to the copy:
+  - **Android** answers the game's **real origin** from the copy (`LocalCopyServer` in `shouldInterceptRequest`, plus a service worker client for games that installed one), so saved progress is shared with online play.
+  - **iOS** can't intercept https, so it serves `gamebox-game://<id>/` through a `WKURLSchemeHandler` (separate origin, separate progress).
+  - **Web** frames the bundled copy on GameBox's own origin, which the service worker precaches (it's in `precache.json`). That's why copies never include a game's `sw.js`: its `activate` would delete GameBox's caches on the shared origin. A 4 s no-cors probe picks live or copy.
+  - A new digital game needs a bundled copy (`bundle_games.py import` or `fetch`), and its site should publish `offline.json` with `scripts/offline-manifest.mjs`. Settings lists each copy's `label` and `updated` through `OfflineGamesProvider` (bridged in composeApp).
 - **`Dispatchers.IO` doesn't exist on wasm.** Use `Dispatchers.Default` in common code.
 - **npm lock file:** the wasm build's npm dependencies (Skiko, Ktor, js-joda… pulled in by the Kotlin libraries) are pinned in the committed `kotlin-js-store/wasm/package-lock.json`. Every wasm build runs `kotlinWasmStorePackageLock`, which fails with "Lock file was changed" when the resolved packages no longer match it. That happens after a bump of Kotlin, Compose Multiplatform or another library with npm dependencies, Dependabot PRs included. Run `./gradlew kotlinWasmUpgradePackageLock` and commit the updated lock in the same PR. Don't put `kotlin-js-store/` back in `.gitignore`.
 - **Safari 27.2 white page:** `webApp/webpack.config.d/skiko-no-tail-call.js` works around WebKit bug 329421 (JetBrains CMP-10986). In Safari 27.2, which every iPhone browser uses, an f32/f64 argument of 0 or 1 reaches Wasm as NaN once the JIT has optimised a JS function that tail-calls into Wasm. Skiko sends every Skia call through such a wrapper. Without the workaround, the app draws its first frames, then only Skiko's white clear. The plugin rewrites the wrappers in the emitted bundle so that the call is not a tail call. The build fails if it finds no wrappers, or if one is left. Playwright's WebKit (26.6) doesn't have the bug, so only a device on 27.2 can show it. Delete the file once the Safari versions in use have the WebKit fix. The same file is in neteinstein/BatchelorPartyBox.

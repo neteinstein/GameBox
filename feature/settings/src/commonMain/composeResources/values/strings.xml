@@ -11,6 +11,11 @@
     <string name="settings_language_title">App Language</string>
     <string name="settings_language_automatic">Automatic (device language)</string>
     <string name="settings_language_hint">Changes the app and the games’ text.</string>
+    <string name="section_offline_games">Screen games offline</string>
+    <string name="settings_offline_hint">Each screen game keeps a copy on this device, so it plays without internet. The app updates the copies whenever it’s online.</string>
+    <string name="settings_offline_version_updated">Version %1$s · updated %2$s</string>
+    <string name="settings_offline_downloaded">Update downloaded to this device</string>
+    <string name="settings_offline_bundled">The copy that came with the app</string>
     <string name="section_about">About</string>
     <string name="app_name">GameBox</string>
     <string name="settings_version_format">Version %1$s</string>

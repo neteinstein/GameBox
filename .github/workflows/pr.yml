@@ -41,6 +41,10 @@ jobs:
       - name: Check the game catalog is up to date
         run: python3 scripts/extract_games.py --check
 
+      # The screen games' offline copies must match their offline.json (docs/offline-games.md).
+      - name: Check the bundled game copies
+        run: python3 scripts/bundle_games.py --check
+
       # Stdlib only: the Play client's google-auth import is lazy, so the fakes need no install.
       - name: Test the Google Play upload script
         working-directory: .github/scripts

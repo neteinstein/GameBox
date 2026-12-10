@@ -33,6 +33,6 @@ Passa o telemóvel ou juntem-se à volta de um tablet para os jogos educativos e
 • Português e inglês, a trocar nas Definições
 • Sem conta, sem registo e sem anúncios
 
-Os jogos presenciais funcionam offline. Os jogos de ecrã e as ilustrações dos jogos são carregados da internet.
+Todos os jogos funcionam offline: os jogos de ecrã guardam uma cópia no dispositivo e atualizam-se sozinhos quando há internet. Só as ilustrações dos jogos precisam de internet.
 
 Todos os jogos vêm de pedrovicente.pt, de Pedro Vicente.

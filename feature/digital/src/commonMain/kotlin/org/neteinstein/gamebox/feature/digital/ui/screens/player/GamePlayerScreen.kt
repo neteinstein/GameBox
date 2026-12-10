@@ -55,6 +55,7 @@ import org.neteinstein.gamebox.feature.digital.resources.open_in_new_tab
 import org.neteinstein.gamebox.feature.digital.resources.retry
 import org.neteinstein.gamebox.feature.digital.ui.components.GameIcon
 import org.neteinstein.gamebox.feature.digital.ui.components.digitalIconKey
+import org.neteinstein.gamebox.feature.digital.ui.components.rememberLocalGameCopy
 
 @Composable
 fun GamePlayerScreen(
@@ -91,6 +92,7 @@ fun GamePlayerContent(
         if (game != null && !state.error) {
             GameWebView(
                 url = game.playUrl,
+                localCopy = rememberLocalGameCopy(game.id, state.localCopy),
                 reloadKey = state.reloadKey,
                 labels = labels,
                 onLoadingChange = onLoadingChange,

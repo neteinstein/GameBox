@@ -12,7 +12,7 @@
     <string name="open_in_new_tab">Abrir num novo separador</string>
     <string name="loading_game">A preparar o jogo…</string>
     <string name="error_title">Não foi possível abrir o jogo</string>
-    <string name="error_body">Estes jogos funcionam online. Verifica a ligação e tenta outra vez.</string>
+    <string name="error_body">O jogo não abriu, nem online nem a partir da cópia neste dispositivo. Tenta outra vez.</string>
     <string name="retry">Tentar outra vez</string>
     <string name="not_found_title">Jogo não encontrado</string>
     <string name="credit">Jogos web de Pedro Vicente, de pedrovicente.pt/my-games</string>

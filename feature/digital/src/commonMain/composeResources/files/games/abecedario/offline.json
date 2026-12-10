@@ -1,0 +1,163 @@
+{
+  "version": "419236a6f9be2b44",
+  "files": [
+    {
+      "path": "assets/fredoka-hebrew-400-normal-CT3eDt6U.woff2",
+      "size": 5060,
+      "sha256": "be3b2f7beebe6b0b308067dcb8c42d60beeeb3fbdc3b8a1ee358ee2c40cc8369"
+    },
+    {
+      "path": "assets/fredoka-hebrew-400-normal-S03uWvSu.woff",
+      "size": 6480,
+      "sha256": "90ee854c7a3319c01966a6f12d1c84b40877acabd5fc5bc1a46f153fbc946d6b"
+    },
+    {
+      "path": "assets/fredoka-hebrew-500-normal-BtShCMVp.woff",
+      "size": 6484,
+      "sha256": "24c0d44145daf60736980cc1a8ece947ced95a9251d4cf57eeda7406c93ab95b"
+    },
+    {
+      "path": "assets/fredoka-hebrew-500-normal-DdMTjgiE.woff2",
+      "size": 5148,
+      "sha256": "e55736f8bb9eea2eb30d7f1526d630ee96bbd4065ca6c3c78193e8896a942f59"
+    },
+    {
+      "path": "assets/fredoka-hebrew-600-normal-BiVDObXj.woff",
+      "size": 6484,
+      "sha256": "532ac12b17b3cb3056366a89c605a96b8e77fbc5929d0c8b157f9db8fc89a55d"
+    },
+    {
+      "path": "assets/fredoka-hebrew-600-normal-CTBxhdlE.woff2",
+      "size": 5188,
+      "sha256": "7521b23981c7dc8a240d4cd1568e299bb2b591693b185e30fcb726fc118d6c6f"
+    },
+    {
+      "path": "assets/fredoka-hebrew-700-normal-DBqnFHCe.woff2",
+      "size": 5012,
+      "sha256": "8db0c34bbf298aad8c4ddfe6eda5769822c4e15f5633d189d7840af6a5aa4a6a"
+    },
+    {
+      "path": "assets/fredoka-hebrew-700-normal-DiqR04Vd.woff",
+      "size": 6476,
+      "sha256": "19c8ad6c644c4a08b7d7fdc271cb9f3f20afbbacbba6ca96c4c6bde3d15b1cd6"
+    },
+    {
+      "path": "assets/fredoka-latin-400-normal-17JuUzdy.woff2",
+      "size": 16076,
+      "sha256": "9cf74f703532ef61311d6c6dd32a582b6e410727f5fce1dbf5570cbe6b023c2f"
+    },
+    {
+      "path": "assets/fredoka-latin-400-normal-DbXSrOeS.woff",
+      "size": 20124,
+      "sha256": "fa766c68579a2b7345a706210be3077fc7c3c42846b7d9bfd0d112c8b7340aab"
+    },
+    {
+      "path": "assets/fredoka-latin-500-normal-B0JifZgm.woff2",
+      "size": 16248,
+      "sha256": "7d76e44a94b02894b384fc98c124ccf521d8460bf0e0bbe31c1b6b4be6099620"
+    },
+    {
+      "path": "assets/fredoka-latin-500-normal-BL692wg7.woff",
+      "size": 20180,
+      "sha256": "c8a60216450dfd3f29bac718c619848f2c17932d5ebe4770192d086c063200a3"
+    },
+    {
+      "path": "assets/fredoka-latin-600-normal-C4zohCW5.woff2",
+      "size": 16468,
+      "sha256": "b62f2898de150f019961f4884a49f83dcd2ce74375be5e0992c594ebb8f30294"
+    },
+    {
+      "path": "assets/fredoka-latin-600-normal-CcrEjrB4.woff",
+      "size": 20380,
+      "sha256": "ca6f7ba0a393960b2a3036754726529ddd19b8a20be3faeb8cfabad3882b888a"
+    },
+    {
+      "path": "assets/fredoka-latin-700-normal-BOIZVyIN.woff2",
+      "size": 15900,
+      "sha256": "ee61b48acab42fcfee4e1c398b03bbae7e09d1be8471779c440a97dc85118c16"
+    },
+    {
+      "path": "assets/fredoka-latin-700-normal-C8FeHd3X.woff",
+      "size": 19812,
+      "sha256": "931dcf080063f94fcf3db314e09a0fa3238fe612cc1ccb6d0af1c2e68ac13b62"
+    },
+    {
+      "path": "assets/fredoka-latin-ext-400-normal-Cc3DdpKI.woff",
+      "size": 3448,
+      "sha256": "9a3a752121a175ca95dc4ce41596c3a0bd8414d4f156ae1bf9efce7b1b0a8014"
+    },
+    {
+      "path": "assets/fredoka-latin-ext-400-normal-h-azoVru.woff2",
+      "size": 2628,
+      "sha256": "fe97fe966d090d46c2bf2fe89faee6ac64d6f4b0a3a9cc3b74df38e3266b3399"
+    },
+    {
+      "path": "assets/fredoka-latin-ext-500-normal-0PZPWlWP.woff2",
+      "size": 2712,
+      "sha256": "e3f138324656a6bf1b5b2eff22f86aa5a7b82f49e957aa1fd5e8218182781d29"
+    },
+    {
+      "path": "assets/fredoka-latin-ext-500-normal-CA82fdYH.woff",
+      "size": 3480,
+      "sha256": "964655bc506dd85189c6fe9bbeecb2418fdfd2b725b81d43ac875a71a7679d68"
+    },
+    {
+      "path": "assets/fredoka-latin-ext-600-normal-BExgZzUO.woff",
+      "size": 3476,
+      "sha256": "26bbbb61e9b44b6ffb2eea54c7b4fa9bad3871574e3d02234bd17e41c50fb52a"
+    },
+    {
+      "path": "assets/fredoka-latin-ext-600-normal-GoyidTAB.woff2",
+      "size": 2692,
+      "sha256": "d7d22ddf9d13a2b8db2a77c4eb14f8d5b12832451540393d6091b2e67c6189c3"
+    },
+    {
+      "path": "assets/fredoka-latin-ext-700-normal--a2O67AJ.woff2",
+      "size": 2676,
+      "sha256": "e5272989e860007c4dbb922c687aeea68d74ac0f4bcc6c052f1c21cffaec637d"
+    },
+    {
+      "path": "assets/fredoka-latin-ext-700-normal-DBnuyHy7.woff",
+      "size": 3468,
+      "sha256": "87fb124a2e5eab712ac44c319e1da2038235d630d69adaa9f852e4be79173dc6"
+    },
+    {
+      "path": "assets/index-CF-P9hDo.js",
+      "size": 110089,
+      "sha256": "caf916de82e3b364ddaa96c808bcdc69e88b6e4e5c3460031ead75756cd7f462"
+    },
+    {
+      "path": "assets/index-DZ3K28-A.css",
+      "size": 32766,
+      "sha256": "cf930ef0cf2e93b1b745663167c811f94d70c715e0c3e8cbde875ab2698e72c1"
+    },
+    {
+      "path": "favicon.svg",
+      "size": 741,
+      "sha256": "8e32f8801df0a47509aa1e42cc91a6a5e2bcd36e4d33a19a7004f81e7553cef5"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "size": 12082,
+      "sha256": "c67ca75372e26a3d8d8a16e9a49d1aa6e62c4f965bfd1e219f60e657bdc4f422"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "size": 37523,
+      "sha256": "981cfa6ba2d1c105a018c3892a9776c399251e8e483a5357b3f1d5d0b42ec756"
+    },
+    {
+      "path": "index.html",
+      "size": 1173,
+      "sha256": "624d3d53119fffc333a5f35b7cab19390714f63715dcb8adb8f3e919027c6a8d"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "size": 574,
+      "sha256": "94feafaa5d0ecd012ac49c5a35654e2b575342a33e25dd08c27d3e7b869df405"
+    }
+  ],
+  "label": "1.0.0 (6f1c951)",
+  "updated": "2026-12-10T11:54:37Z",
+  "source": "neteinstein/Abecedario@6f1c951"
+}

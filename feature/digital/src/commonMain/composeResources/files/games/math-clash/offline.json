@@ -1,0 +1,98 @@
+{
+  "version": "6b8a3880c66306ef",
+  "files": [
+    {
+      "path": "assets/fredoka-latin-400-normal-17JuUzdy.woff2",
+      "size": 16076,
+      "sha256": "9cf74f703532ef61311d6c6dd32a582b6e410727f5fce1dbf5570cbe6b023c2f"
+    },
+    {
+      "path": "assets/fredoka-latin-400-normal-DbXSrOeS.woff",
+      "size": 20124,
+      "sha256": "fa766c68579a2b7345a706210be3077fc7c3c42846b7d9bfd0d112c8b7340aab"
+    },
+    {
+      "path": "assets/fredoka-latin-500-normal-B0JifZgm.woff2",
+      "size": 16248,
+      "sha256": "7d76e44a94b02894b384fc98c124ccf521d8460bf0e0bbe31c1b6b4be6099620"
+    },
+    {
+      "path": "assets/fredoka-latin-500-normal-BL692wg7.woff",
+      "size": 20180,
+      "sha256": "c8a60216450dfd3f29bac718c619848f2c17932d5ebe4770192d086c063200a3"
+    },
+    {
+      "path": "assets/fredoka-latin-600-normal-C4zohCW5.woff2",
+      "size": 16468,
+      "sha256": "b62f2898de150f019961f4884a49f83dcd2ce74375be5e0992c594ebb8f30294"
+    },
+    {
+      "path": "assets/fredoka-latin-600-normal-CcrEjrB4.woff",
+      "size": 20380,
+      "sha256": "ca6f7ba0a393960b2a3036754726529ddd19b8a20be3faeb8cfabad3882b888a"
+    },
+    {
+      "path": "assets/fredoka-latin-700-normal-BOIZVyIN.woff2",
+      "size": 15900,
+      "sha256": "ee61b48acab42fcfee4e1c398b03bbae7e09d1be8471779c440a97dc85118c16"
+    },
+    {
+      "path": "assets/fredoka-latin-700-normal-C8FeHd3X.woff",
+      "size": 19812,
+      "sha256": "931dcf080063f94fcf3db314e09a0fa3238fe612cc1ccb6d0af1c2e68ac13b62"
+    },
+    {
+      "path": "assets/index-DM8co1Ds.css",
+      "size": 23309,
+      "sha256": "fead52a831ac64e0e761b83483f083d14b95d80481c3669399d0bbbbabe3afd0"
+    },
+    {
+      "path": "assets/index-mQtcGO3_.js",
+      "size": 80266,
+      "sha256": "d3f021b565a020e4adae28a505a03debaa37fb4fe2b27bc81e469e56f719691c"
+    },
+    {
+      "path": "assets/web-BSVIjnRE.js",
+      "size": 844,
+      "sha256": "81d77c853db6610a31f112192b254f73819f65829c4969678fdab8c59bd2d755"
+    },
+    {
+      "path": "favicon.svg",
+      "size": 1094,
+      "sha256": "b3520f27ecae31916ebc5be16cf13f03eceb0e5d774a0f0f2889dfa4c3f0061d"
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "size": 5234,
+      "sha256": "db045638655b9e6a7c6c0fdbdb24c1779ab13ec97d0532d686a0e1c0c76e2e3d"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "size": 8176,
+      "sha256": "923f2316c772347343314e01d34ba8db1f88c7a1cee99cea454b5f60dcdfa252"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "size": 23032,
+      "sha256": "c949cb49cb544b60f4ce890cb41dcac22c2d1edcf16df860bd8f824f86065535"
+    },
+    {
+      "path": "icons/maskable-512.png",
+      "size": 14374,
+      "sha256": "d5ba316a634ed1602d5bf3ed842a603346d0e860450b3116c57b48231a89b982"
+    },
+    {
+      "path": "index.html",
+      "size": 1194,
+      "sha256": "458c403f0f3320b9c0900f624c6804fad3795e1f9070a4463d2ae9c6301b4d50"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "size": 682,
+      "sha256": "9edfa6b912442dbf50b846dcd36bd5138f8c4b3b1018283ac34beaf4679e077b"
+    }
+  ],
+  "label": "1.0.0 (46c1db2)",
+  "updated": "2026-11-26T14:34:13Z",
+  "source": "neteinstein/MathClash@46c1db2"
+}

@@ -1,0 +1,48 @@
+{
+  "version": "ededd2c09e00f80f",
+  "files": [
+    {
+      "path": "assets/fredoka-latin-wght-normal-DM6njrJ3.woff2",
+      "size": 29732,
+      "sha256": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+    },
+    {
+      "path": "assets/index-Blo8_U7e.css",
+      "size": 30418,
+      "sha256": "bd5e4dc166085ad0ec44250c94ba8d198196a4b947606ce8e3b388320abde072"
+    },
+    {
+      "path": "assets/index-DRCxLJoy.js",
+      "size": 55771,
+      "sha256": "d7462afc9bf340501046980d1086d0a5a0538e9088ed37acf0180bfbd9f6b0e8"
+    },
+    {
+      "path": "icon-192.png",
+      "size": 20151,
+      "sha256": "3730b6db86a2acc891984d2eb2408eb4508f09fd84789ebd89d4079ffc1b933d"
+    },
+    {
+      "path": "icon-512.png",
+      "size": 109471,
+      "sha256": "e7189a927bc02146df74a1011ad2dea47a5c9bfd1677551d1e3cf4191ad4ada9"
+    },
+    {
+      "path": "icon.svg",
+      "size": 847,
+      "sha256": "82ea345d03ae2828413f0edeb245a8a52a5e357b9dc547540059a74effe8039c"
+    },
+    {
+      "path": "index.html",
+      "size": 1123,
+      "sha256": "0d6040942f879bfea4403cdc1a606a99b4e00e96417d3731855710deafa0a7fe"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "size": 556,
+      "sha256": "2b83bc24b6a38c20f4f243255b65c64195fd8a0eda396a64249fe081e0854b7c"
+    }
+  ],
+  "label": "1.0.0 (61b7064)",
+  "updated": "2026-11-26T14:34:11Z",
+  "source": "neteinstein/MemoryClash@61b7064"
+}

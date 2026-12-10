@@ -33,6 +33,6 @@ Pass the phone or gather round a tablet for the educational games and the Hallow
 • English and Portuguese, switchable in Settings
 • No account, no sign-in and no ads
 
-The in-person games work offline. The screen games and the game illustrations load from the internet.
+Every game works offline: the screen games keep a copy on your device and update themselves when you're online. Only the game illustrations need the internet.
 
 Every game comes from pedrovicente.pt, by Pedro Vicente.

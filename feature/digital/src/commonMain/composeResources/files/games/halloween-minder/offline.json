@@ -1,0 +1,253 @@
+{
+  "version": "30373325bb2a7379",
+  "files": [
+    {
+      "path": "assets/ar-L4TTuY9r.js",
+      "size": 21767,
+      "sha256": "4785ddfc84233bb0fbfe34d56422c00349fd2fd8a0f722860e49380e57dbde2a"
+    },
+    {
+      "path": "assets/baloo-2-devanagari-DRiNIwWn.woff2",
+      "size": 115276,
+      "sha256": "553cb078f5c5ea1c80a013ca273ba33ff4fd089c91fe99d3c0e84cd4e15914ee"
+    },
+    {
+      "path": "assets/baloo-2-latin-8NeBJN4T.woff2",
+      "size": 33056,
+      "sha256": "2e9420db49d01d76a7b8a38ef22ec9c45305d9f15fafa370389b7bf467658fc3"
+    },
+    {
+      "path": "assets/baloo-2-latin-ext-DUaYuglO.woff2",
+      "size": 27520,
+      "sha256": "77f82a2cdec619cea53db60cf87ff74a195304e589617fbb3bbdf5c566669ee1"
+    },
+    {
+      "path": "assets/baloo-2-vietnamese-DxkP8TlE.woff2",
+      "size": 9772,
+      "sha256": "c802450781f0420d12d7655dcd3d4ee30130f444e4dd6ba6d039686b69d0798e"
+    },
+    {
+      "path": "assets/baloo-bhaijaan-2-arabic-18bIKDad.woff2",
+      "size": 38588,
+      "sha256": "ddfc8d7ce4a727b666b57681c4394688814573e601946bfa49f9abc10ee0ffce"
+    },
+    {
+      "path": "assets/baloo-bhaijaan-2-latin-Dkd8ku8O.woff2",
+      "size": 34704,
+      "sha256": "9716a70e65cec6997acad8a854cf3510169faa76884d70f7c6f043b722c9e0cc"
+    },
+    {
+      "path": "assets/creepster-latin-BsNY5myO.woff2",
+      "size": 28132,
+      "sha256": "6afd8405a83ad5351f23dd72e18491353acde2caf91b5aac0023942deb6cbe3a"
+    },
+    {
+      "path": "assets/es-C4EXkxUS.js",
+      "size": 17324,
+      "sha256": "b37eb44fbf8c69d01ff6173631d16d92e159c90d1cf78ee6e905168623acaa2c"
+    },
+    {
+      "path": "assets/fr-BaXaGSZe.js",
+      "size": 18504,
+      "sha256": "1fdebedf783373b171fa216d2847ba35e2bb2f68006120b5ad12d705b5073392"
+    },
+    {
+      "path": "assets/fredoka-latin-DOQG_Jwn.woff2",
+      "size": 29704,
+      "sha256": "27d49d7c8362279bf81267c615481f4be9548d7568d58889aeb1a6395dd6c070"
+    },
+    {
+      "path": "assets/fredoka-latin-ext-tYNUQHO6.woff2",
+      "size": 4564,
+      "sha256": "337681f6b85d3ea22d9dd48c593d32a3a2588755a76ad9e3a4c64d014db51db1"
+    },
+    {
+      "path": "assets/hi-DJuMvVCC.js",
+      "size": 31563,
+      "sha256": "5456380dd80d505f1da6b9bf14b6a0ab81b895f9f9b109b88447e16b38addfa7"
+    },
+    {
+      "path": "assets/index-CEqsY3ir.css",
+      "size": 30105,
+      "sha256": "f12965fa1605e8682da553827635be2d8e90797811106b4407c8cf165ede611d"
+    },
+    {
+      "path": "assets/index-DDwhkR-1.js",
+      "size": 232953,
+      "sha256": "6a585cdc14e6dd6d813c19f205f46b86372eff11e973eceb706781e751edb3b9"
+    },
+    {
+      "path": "assets/jsQR-BdO4AVL1.js",
+      "size": 129986,
+      "sha256": "11d2a4c350b2b8d3593e271be391e1c6e962923a159f669ca7f56b6ca62336f5"
+    },
+    {
+      "path": "assets/pt-BR-D1MnL0sB.js",
+      "size": 16789,
+      "sha256": "a51ad35b2243030d87b5a248fdb05deb1a67fec868ec487d86cc0092e3b7bba5"
+    },
+    {
+      "path": "assets/pt-PT-CeOPG1bJ.js",
+      "size": 16885,
+      "sha256": "419c913d90fdd1acc10b525d3f57c0b2d98f2e326f87a9c76e238291648b556d"
+    },
+    {
+      "path": "assets/qrcode-DG9RbAiA.js",
+      "size": 20640,
+      "sha256": "576c34492214f4f7290c8b66b2b33d4c0dc616efb833d3551d743044fb1eb1b0"
+    },
+    {
+      "path": "assets/ro-DTKCrwqn.js",
+      "size": 17436,
+      "sha256": "cf3d8f96f331007e76ab02c39fcede1442fe22becfcadd7f30f454a8c2d5516c"
+    },
+    {
+      "path": "assets/vi-DrSBBbNC.js",
+      "size": 19396,
+      "sha256": "8dd5e77636380c0b099f70e41bb2d6bfbe7786b3eab2852cce1d4c0343749de5"
+    },
+    {
+      "path": "assets/web-0hv6ZekG.js",
+      "size": 894,
+      "sha256": "2c047334eaf52a281ee91f388bfac46cda4f46f3aaea926e5df5e1f3b2a37cbf"
+    },
+    {
+      "path": "assets/web-C7FexbJ3.js",
+      "size": 365,
+      "sha256": "1bdeaec3ab4726146e218fced8718abf280c653dee96c8dd102822f459e444ac"
+    },
+    {
+      "path": "favicon.ico",
+      "size": 6865,
+      "sha256": "fb6d198f2969555a74430f3bf4e8c4695e7b07321681cfda0b9b0d9f96729a2e"
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "size": 20759,
+      "sha256": "c35b1aa929c29297456d1eee2528c5f248e868c2ff27615ff71cc10138c5cbf7"
+    },
+    {
+      "path": "icons/favicon-16.png",
+      "size": 771,
+      "sha256": "a4ba6da0d51c10d801866e0e9170ad095bcde9ffc7964237b2aabb5212a8ee00"
+    },
+    {
+      "path": "icons/favicon-32.png",
+      "size": 2135,
+      "sha256": "77f2574de5f28f3c3babc72b9785cb640728a67729d3013f7b9cc618a9eb9669"
+    },
+    {
+      "path": "icons/favicon-96.png",
+      "size": 9347,
+      "sha256": "0734d6c32a423a8fafa947a65b7e55e0299af61cbead50fb691e634ed1c14b27"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "size": 22949,
+      "sha256": "b058d628377c93ff2d2cbba0dfd123adc6e3ee95d50afd2010e8ef4887826a91"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "size": 73581,
+      "sha256": "75eea78cdcea412a35a98405c6ad425c176e122845d9f11441f16dd7cb6dfeab"
+    },
+    {
+      "path": "icons/icon-maskable-512.png",
+      "size": 73760,
+      "sha256": "e86a042c160a1903b5f8cf00cdd64394c92e74156e7592e850f0c364f1a8e0d1"
+    },
+    {
+      "path": "icons/og-image.jpg",
+      "size": 119803,
+      "sha256": "9bf0ff67384b8c81f20aef0774b018c2bb5cd5680f804b1e1a27f6aa5005cb35"
+    },
+    {
+      "path": "index.html",
+      "size": 16431,
+      "sha256": "b1dd0abee24c744fadaae089ec6d9d5f0d7ffcd74da8439ae87e749160979dcf"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "size": 628,
+      "sha256": "5e4038b1b2ab8fae087e2a7aff989f5ff4dc9ced9564cdb50000169e5d99b251"
+    },
+    {
+      "path": "mindera-logo.png",
+      "size": 101020,
+      "sha256": "430c7d4f8f37c990bc64543ad3a43f5036f446dcbac7776f016fa3a5ca6d0927"
+    },
+    {
+      "path": "minders/boo.png",
+      "size": 21785,
+      "sha256": "ac431e1d9423e3d06ac9d9d3953c6bb3b95b0b96a4c715bc6139b73f59875ce4"
+    },
+    {
+      "path": "minders/bow.png",
+      "size": 34247,
+      "sha256": "0f39b718964ab95ce200edc6168052f200e3fc558b63e39fbd17072a520874ed"
+    },
+    {
+      "path": "minders/classic.png",
+      "size": 15069,
+      "sha256": "a73488a3f96cc6d66f554d6500cc66f3805149d070b1f9e769681cd696ffce47"
+    },
+    {
+      "path": "minders/cowboy.png",
+      "size": 17093,
+      "sha256": "e4fbd1fb716ebbb7437ecc4b95c04bb4d429f965a2a30b7add2a3315390a003a"
+    },
+    {
+      "path": "minders/doctor.png",
+      "size": 36669,
+      "sha256": "e57e0878fdd1186468f5f08d4d8dde311796e943223cf67d0ec21fc8dbbb1d67"
+    },
+    {
+      "path": "minders/franken.png",
+      "size": 13912,
+      "sha256": "a00d6fe10afa19b78e77c04f1876ca567d1076e0dbde1ee8d77713a9c8e59116"
+    },
+    {
+      "path": "minders/fuzzy.png",
+      "size": 19145,
+      "sha256": "1263ea26c0f5d4d94bb860284b566f2cf019e01ba6ad5f240acb5ae8b8e4d3d7"
+    },
+    {
+      "path": "minders/gamer.png",
+      "size": 27253,
+      "sha256": "88a8a21d1a2904ec27d5fcd01885c0ea38924711f7693242ae56d52667a2f0e1"
+    },
+    {
+      "path": "minders/party.png",
+      "size": 20524,
+      "sha256": "12c3fb835659b3a54445593eff2801e159dcca3cb5e1ac8a0eed8ec649357e8d"
+    },
+    {
+      "path": "minders/pumpkin.png",
+      "size": 27282,
+      "sha256": "6d10de487512fb0c53d10731294b419f9d8fbad993aad1ccf061dd7213ad752b"
+    },
+    {
+      "path": "minders/rocket.png",
+      "size": 17372,
+      "sha256": "954dd7b7244bd6f3f19ca89626d32d613149b83a6a6dcecfe0963ac0c4e450b1"
+    },
+    {
+      "path": "minders/scientist.png",
+      "size": 43990,
+      "sha256": "c94772b57f85ff203b8241061df68df648c2f44b50f43abc2be15f4a2beb3550"
+    },
+    {
+      "path": "minders/shadow.png",
+      "size": 8859,
+      "sha256": "ca56c8369b3eb53581b66f0b00219b40d715e326a6fe51ee8fc9e89df2af50ae"
+    },
+    {
+      "path": "minders/slime.png",
+      "size": 40606,
+      "sha256": "c20746c25aae530013e3218086d656bf731bb9a11dbd2cd07935d8df1a2e0004"
+    }
+  ],
+  "label": "1.0.0 (6991d20)",
+  "updated": "2026-11-02T21:42:34Z",
+  "source": "mindera/Halloween-Minder@6991d20"
+}
