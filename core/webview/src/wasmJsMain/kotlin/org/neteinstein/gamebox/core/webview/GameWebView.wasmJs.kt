@@ -81,8 +81,9 @@ actual fun GameWebView(
 
         val frame = document.createElement("iframe") as HTMLIFrameElement
         frame.setAttribute("style", FRAME_STYLE)
-        // screen-wake-lock keeps the screen on during a game; web-share and clipboard-write let Pensatempo share a room link.
-        frame.setAttribute("allow", "fullscreen; autoplay; gamepad; screen-wake-lock; web-share; clipboard-write")
+        // screen-wake-lock keeps the screen on during a game; web-share and clipboard-write let Pensatempo share a room link;
+        // microphone lets Abecedário hear the letter (speech recognition in a cross-origin frame needs it).
+        frame.setAttribute("allow", "fullscreen; autoplay; gamepad; screen-wake-lock; web-share; clipboard-write; microphone")
         frame.setAttribute("title", url)
         frame.addEventListener("load", { _: Event -> loading(false) })
         frame.src = url

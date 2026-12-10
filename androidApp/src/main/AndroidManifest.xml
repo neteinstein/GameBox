@@ -4,6 +4,12 @@
 
     <!-- The digital games and the in-person illustrations load from the web. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Abecedário's "say the letter" mode listens through Android's speech recognizer (core/webview
+         WebSpeechBridge). Asked when the game asks for the microphone, before a game that listens. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- WebView needs it (a normal permission, never prompted) to capture audio for a page's
+         getUserMedia, which Abecedário uses to ask for the microphone before a game. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
     <application
         android:name=".GameBoxApplication"
@@ -37,6 +43,13 @@
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.BROWSABLE" />
             <data android:scheme="https" />
+        </intent>
+        <!-- The speech recognizer and text-to-speech engine the web games' voice uses (API 30+). -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
     </queries>
 </manifest>

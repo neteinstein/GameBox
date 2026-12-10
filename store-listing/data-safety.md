@@ -12,7 +12,11 @@ What the app actually does (verify before each submission):
   multiplatform-settings (SharedPreferences). Android backup/transfer includes them
   (`androidApp/src/main/res/xml/data_extraction_rules.xml`): that is Android's own backup, not the
   developer collecting data.
-- **Permissions:** `INTERNET` only (`androidApp/src/main/AndroidManifest.xml`).
+- **Permissions** (`androidApp/src/main/AndroidManifest.xml`): `INTERNET`, and `RECORD_AUDIO` for
+  Abecedário's "say the letter" mode. The game asks for the microphone when a game in that
+  mode starts, and doesn't start without it. The audio goes to the device's own speech-recognition service (`SpeechRecognizer`,
+  usually Google's), which turns it into text for the game. The app doesn't record, store or
+  send it anywhere else (`core/webview/.../WebSpeechBridge.kt`).
 - **SDKs:** no analytics, crash reporting, ads or Firebase. Network code is Ktor + Coil for images
   (`gradle/libs.versions.toml`).
 - **Network:** illustrations from `www.pedrovicente.pt`; digital games in a WebView from
@@ -30,7 +34,8 @@ What the app actually does (verify before each submission):
 | App activity / app interactions | No | No | No analytics. |
 | App info and performance (crash logs, diagnostics) | No | No | No crash-reporting SDK. |
 | Device or other IDs | No | No | No advertising ID; no `AD_ID` permission. |
-| Photos, files, contacts, messages, calendar, audio | No | No | Never accessed. |
+| Photos, files, contacts, messages, calendar | No | No | Never accessed. |
+| Audio (voice or sound recordings) | No | No | Only while Abecedário listens for a letter. The app passes it straight to the system speech recognizer and never keeps or sends it itself. That recognizer may process it online under its own policy: before each submission, check Google's current guidance on whether that counts as collected by the app. |
 | Financial info, health and fitness | No | No | Not applicable. |
 
 **Security practices**
