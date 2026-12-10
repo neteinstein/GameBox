@@ -33,9 +33,16 @@ import androidx.core.view.WindowInsetsControllerCompat
 
 actual val drawsOwnChrome: Boolean = false
 
-private class ReloadState(
-    var key: Int,
-)
+private class PageState(
+    var reloadKey: Int,
+) {
+    /** True once the live site failed to load: the game's address is then answered from the copy. */
+    @Volatile
+    var fromCopy = false
+
+    /** True between a failed live load and the start of the copy's load, so the loader stays up. */
+    var switching = false
+}
 
 /** Everyone waiting for the answer to the microphone permission prompt. */
 private class MicrophoneRequest {
@@ -46,6 +53,7 @@ private class MicrophoneRequest {
 @Composable
 actual fun GameWebView(
     url: String,
+    localCopy: LocalGameCopy?,
     reloadKey: Int,
     labels: GameWebViewLabels,
     onLoadingChange: (Boolean) -> Unit,
@@ -55,7 +63,8 @@ actual fun GameWebView(
 ) {
     val loading by rememberUpdatedState(onLoadingChange)
     val error by rememberUpdatedState(onError)
-    val reload = remember { ReloadState(reloadKey) }
+    val page = remember { PageState(reloadKey) }
+    val copyServer = remember(url, localCopy) { localCopy?.let { LocalCopyServer(url, it) } }
     val context = LocalContext.current
     val microphone = remember { MicrophoneRequest() }
     val permission =
@@ -95,22 +104,30 @@ actual fun GameWebView(
                             view: WebView,
                             url: String?,
                             favicon: Bitmap?,
-                        ) = loading(true)
+                        ) {
+                            page.switching = false
+                            loading(true)
+                        }
 
                         override fun onPageFinished(
                             view: WebView,
                             url: String?,
-                        ) = loading(false)
+                        ) {
+                            // The failed live page finishing must not reveal it: the copy loads next.
+                            if (!page.switching) loading(false)
+                        }
+
+                        override fun shouldInterceptRequest(
+                            view: WebView,
+                            request: WebResourceRequest,
+                        ): WebResourceResponse? = if (page.fromCopy) copyServer?.respond(request) else null
 
                         override fun onReceivedError(
                             view: WebView,
                             request: WebResourceRequest,
                             err: WebResourceError,
                         ) {
-                            if (request.isForMainFrame) {
-                                loading(false)
-                                error()
-                            }
+                            if (request.isForMainFrame) mainFrameFailed(view)
                         }
 
                         override fun onReceivedHttpError(
@@ -118,23 +135,39 @@ actual fun GameWebView(
                             request: WebResourceRequest,
                             errorResponse: WebResourceResponse,
                         ) {
-                            if (request.isForMainFrame && errorResponse.statusCode >= 400) {
+                            if (request.isForMainFrame && errorResponse.statusCode >= 400) mainFrameFailed(view)
+                        }
+
+                        /** Offline or the site is down: play the copy on the device, else show the error. */
+                        private fun mainFrameFailed(view: WebView) {
+                            if (!page.fromCopy && copyServer != null) {
+                                page.fromCopy = true
+                                page.switching = true
+                                LocalCopyServer.active = copyServer
+                                view.post { view.loadUrl(url) }
+                            } else {
+                                page.switching = false
                                 loading(false)
                                 error()
                             }
                         }
                     }
+                if (copyServer != null) LocalCopyServer.installServiceWorkerClient()
                 speech.install(this, url)
                 loadUrl(url)
             }
         },
         update = { view ->
-            if (reload.key != reloadKey) {
-                reload.key = reloadKey
+            if (page.reloadKey != reloadKey) {
+                // "Try again" tries the live site first again.
+                page.reloadKey = reloadKey
+                page.fromCopy = false
+                if (LocalCopyServer.active === copyServer) LocalCopyServer.active = null
                 view.loadUrl(url)
             }
         },
         onRelease = { view ->
+            if (LocalCopyServer.active === copyServer) LocalCopyServer.active = null
             speech.release()
             view.stopLoading()
             view.destroy()

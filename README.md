@@ -8,7 +8,7 @@
 **Game night, sorted.** One box, two big choices:
 
 - 🎈 **In person**: 326 party games for the room you're in, from [pedrovicente.pt/games](https://www.pedrovicente.pt/games). Search, filter by place, age, group size or materials, roll a 🎲 "surprise me", and tick off materials as you gather them. Works offline.
-- 🎮 **Digital**: educational web games to play together on one screen: Abecedário, MathClash, Memory Clash and Pensatempo, plus Halloween Minder. From [pedrovicente.pt/my-games](https://www.pedrovicente.pt/my-games).
+- 🎮 **Digital**: educational web games to play together on one screen: Abecedário, MathClash, Memory Clash and Pensatempo, plus Halloween Minder. From [pedrovicente.pt/my-games](https://www.pedrovicente.pt/my-games). Online they open live; offline they play from a copy on the device, which the app keeps up to date by itself ([how](docs/offline-games.md)).
 
 It runs on Android, iOS and the web ([gamebox-72s.pages.dev](https://gamebox-72s.pages.dev), an installable PWA), in English and Portuguese, in light and dark themes.
 

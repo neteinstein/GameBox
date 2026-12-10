@@ -12,7 +12,7 @@
     <string name="open_in_new_tab">Open in new tab</string>
     <string name="loading_game">Warming up the game…</string>
     <string name="error_title">Can’t reach the game</string>
-    <string name="error_body">These games run online. Check your connection and try again.</string>
+    <string name="error_body">The game didn’t open, online or from its copy on this device. Try again.</string>
     <string name="retry">Try again</string>
     <string name="not_found_title">Game not found</string>
     <string name="credit">Web games by Pedro Vicente, from pedrovicente.pt/my-games</string>

@@ -1,6 +1,8 @@
 package org.neteinstein.gamebox.app.di
 
 import com.russhwolf.settings.Settings
+import io.ktor.client.HttpClient
+import io.ktor.client.plugins.HttpTimeout
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
@@ -8,12 +10,18 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 import org.neteinstein.gamebox.app.AppViewModel
 import org.neteinstein.gamebox.app.data.AppLanguageProvider
+import org.neteinstein.gamebox.app.data.OfflineGamesProviderImpl
 import org.neteinstein.gamebox.app.data.PlayCountsProviderImpl
+import org.neteinstein.gamebox.app.data.offlineGameStorage
 import org.neteinstein.gamebox.core.model.LanguageProvider
 import org.neteinstein.gamebox.feature.digital.data.DigitalGameRepositoryImpl
+import org.neteinstein.gamebox.feature.digital.data.OfflineGameRepositoryImpl
 import org.neteinstein.gamebox.feature.digital.domain.DigitalGameRepository
 import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGameUseCase
 import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGamesUseCase
+import org.neteinstein.gamebox.feature.digital.domain.GetLocalGameCopyUseCase
+import org.neteinstein.gamebox.feature.digital.domain.KeepOfflineGamesFreshUseCase
+import org.neteinstein.gamebox.feature.digital.domain.OfflineGameRepository
 import org.neteinstein.gamebox.feature.digital.ui.screens.list.DigitalGamesViewModel
 import org.neteinstein.gamebox.feature.digital.ui.screens.player.GamePlayerViewModel
 import org.neteinstein.gamebox.feature.home.domain.GetPlayCountsUseCase
@@ -33,7 +41,9 @@ import org.neteinstein.gamebox.feature.inperson.ui.screens.home.InPersonHomeView
 import org.neteinstein.gamebox.feature.inperson.ui.screens.list.GameListViewModel
 import org.neteinstein.gamebox.feature.settings.data.SettingsLanguageRepository
 import org.neteinstein.gamebox.feature.settings.data.SettingsThemeRepository
+import org.neteinstein.gamebox.feature.settings.domain.GetOfflineGamesUseCase
 import org.neteinstein.gamebox.feature.settings.domain.LanguageRepository
+import org.neteinstein.gamebox.feature.settings.domain.OfflineGamesProvider
 import org.neteinstein.gamebox.feature.settings.domain.ThemeRepository
 import org.neteinstein.gamebox.feature.settings.ui.screens.SettingsViewModel
 
@@ -46,6 +56,9 @@ val appModule =
         // Platform services
         single<Settings> { Settings() }
         single<LanguageProvider> { AppLanguageProvider(get()) }
+        // The engine is the platform's (composeApp's OkHttp, Darwin or JS dependency). Only the request
+        // timeout: every engine supports it.
+        single<HttpClient> { HttpClient { install(HttpTimeout) { requestTimeoutMillis = 30_000 } } }
 
         // App shell
         viewModelOf(::AppViewModel)
@@ -53,6 +66,8 @@ val appModule =
         // Settings
         singleOf(::SettingsThemeRepository) bind ThemeRepository::class
         singleOf(::SettingsLanguageRepository) bind LanguageRepository::class
+        singleOf(::OfflineGamesProviderImpl) bind OfflineGamesProvider::class
+        factoryOf(::GetOfflineGamesUseCase)
         viewModelOf(::SettingsViewModel)
 
         // Home
@@ -76,6 +91,11 @@ val appModule =
         singleOf(::DigitalGameRepositoryImpl) bind DigitalGameRepository::class
         factoryOf(::GetDigitalGamesUseCase)
         factoryOf(::GetDigitalGameUseCase)
+        // Offline copies: storage is resolved on first use (Android needs the context by then).
+        single<OfflineGameRepository> { OfflineGameRepositoryImpl(lazy { offlineGameStorage() }, get()) }
+        factoryOf(::GetLocalGameCopyUseCase)
+        // A single: it remembers when it last reached the games' sites.
+        single { KeepOfflineGamesFreshUseCase(get(), get()) }
         viewModelOf(::DigitalGamesViewModel)
         viewModelOf(::GamePlayerViewModel)
     }

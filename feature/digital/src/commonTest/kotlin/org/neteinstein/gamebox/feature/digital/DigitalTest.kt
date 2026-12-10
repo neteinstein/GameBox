@@ -11,6 +11,7 @@ import org.neteinstein.gamebox.core.model.DigitalSection
 import org.neteinstein.gamebox.feature.digital.data.DigitalGameRepositoryImpl
 import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGameUseCase
 import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGamesUseCase
+import org.neteinstein.gamebox.feature.digital.domain.GetLocalGameCopyUseCase
 import org.neteinstein.gamebox.feature.digital.ui.screens.list.DigitalGamesViewModel
 import org.neteinstein.gamebox.feature.digital.ui.screens.player.GamePlayerViewModel
 import kotlin.test.AfterTest
@@ -26,6 +27,7 @@ import kotlin.test.assertTrue
 class DigitalTest {
     private var language = AppLanguage.EN
     private val repo = DigitalGameRepositoryImpl { language }
+    private val localCopy = GetLocalGameCopyUseCase(FakeOfflineGames())
 
     @BeforeTest
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -111,7 +113,7 @@ class DigitalTest {
     @Test
     fun playerTracksLoadingErrorAndRetry() =
         runTest {
-            val vm = GamePlayerViewModel("pensatempo", GetDigitalGameUseCase(repo))
+            val vm = GamePlayerViewModel("pensatempo", GetDigitalGameUseCase(repo), localCopy)
             assertEquals(
                 "Pensatempo",
                 vm.state.value.game
@@ -133,6 +135,15 @@ class DigitalTest {
     @Test
     fun playerReportsAnUnknownGame() =
         runTest {
-            assertTrue(GamePlayerViewModel("nope", GetDigitalGameUseCase(repo)).state.value.notFound)
+            val state = GamePlayerViewModel("nope", GetDigitalGameUseCase(repo), localCopy).state.value
+            assertTrue(state.notFound)
+            assertNull(state.localCopy)
+        }
+
+    @Test
+    fun playerHasTheGamesCopyOnTheDeviceForOffline() =
+        runTest {
+            val copy = GamePlayerViewModel("math-clash", GetDigitalGameUseCase(repo), localCopy).state.value.localCopy
+            assertEquals("math-clash:index.html", copy?.read("index.html")?.decodeToString())
         }
 }

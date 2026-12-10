@@ -11,6 +11,11 @@
     <string name="settings_language_title">Idioma da app</string>
     <string name="settings_language_automatic">Automático (idioma do dispositivo)</string>
     <string name="settings_language_hint">Muda a app e o texto dos jogos.</string>
+    <string name="section_offline_games">Jogos de ecrã offline</string>
+    <string name="settings_offline_hint">Cada jogo de ecrã guarda uma cópia neste dispositivo, para se jogar sem internet. A app atualiza as cópias sempre que está online.</string>
+    <string name="settings_offline_version_updated">Versão %1$s · atualizada a %2$s</string>
+    <string name="settings_offline_downloaded">Atualização descarregada para este dispositivo</string>
+    <string name="settings_offline_bundled">A cópia que veio com a app</string>
     <string name="section_about">Sobre</string>
     <string name="app_name">GameBox</string>
     <string name="settings_version_format">Versão %1$s</string>

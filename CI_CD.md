@@ -58,7 +58,7 @@ One-time setup (already done for the project itself; `cf pages create --name gam
 1. Cloudflare dashboard → My Profile → API Tokens → Create token → *Custom*, permission **Account → Cloudflare Pages → Edit**, scoped to your account.
 2. GitHub → Settings → Secrets and variables → Actions: add `CLOUDFLARE_API_TOKEN` (that token) and `CLOUDFLARE_ACCOUNT_ID` (the dashboard's account ID).
 
-The site is a PWA: the service worker precaches the build (`precache.json` is written by `webApp/build.gradle.kts`), so it opens offline once installed. The digital games themselves need the network.
+The site is a PWA: the service worker precaches the build (`precache.json` is written by `webApp/build.gradle.kts`), so it opens offline once installed. The digital games' copies (`composeResources/…/files/games/`) are part of the build, so they play offline too; they update with each deploy (see `docs/offline-games.md`).
 
 ## Secrets and variables
 

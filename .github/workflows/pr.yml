@@ -41,6 +41,10 @@ jobs:
       - name: Check the game catalog is up to date
         run: python3 scripts/extract_games.py --check
 
+      # The screen games' offline copies must match their offline.json (docs/offline-games.md).
+      - name: Check the bundled game copies
+        run: python3 scripts/bundle_games.py --check
+
       # Stdlib only: the Play client's google-auth import is lazy, so the fakes need no install.
       - name: Test the Google Play upload script
         working-directory: .github/scripts
@@ -204,6 +208,11 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
+
+      # The Build iOS job is off (no macOS runner), so at least type-check the iOS sources here:
+      # Kotlin compiles Apple klibs on Linux. Nothing is linked or run.
+      - name: Compile the iOS sources (klibs, on Linux)
+        run: ./scripts/gradle-retry.sh :composeApp:compileKotlinIosSimulatorArm64 -Pkotlin.native.enableKlibsCrossCompilation=true
 
       - name: Build wasmJs production distribution
         run: ./scripts/gradle-retry.sh :webApp:wasmJsBrowserDistribution

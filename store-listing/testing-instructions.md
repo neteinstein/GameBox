@@ -10,7 +10,7 @@ build.
 account, no paywall and no region lock. Optional note for the reviewer:
 
 > GameBox has no account. The Home screen has two choices: "Party games" (326 in-person games,
-> bundled, work offline) and "Screen games" (four web games that need an internet connection).
+> bundled, work offline) and "Screen games" (web games that open online and also play offline, from a copy in the app).
 > The gear at the top right opens Settings: theme (System/Light/Dark), app language
 > (Automatic/English/Português) and About.
 
@@ -35,7 +35,9 @@ Settings and spot-check again.
 
 **Digital**
 - [ ] The four games are listed; each "Play" opens it full screen in the app.
-- [ ] Offline, the error state shows and "Try again" works once back online.
+- [ ] With airplane mode on, every game still opens and plays (from its copy on the device).
+- [ ] Settings → "Screen games offline" lists each game's version and date; after a game update
+      (and the app opened online), it says "Update downloaded to this device".
 - [ ] Back (gesture or button) leaves the game.
 
 **Settings**

@@ -57,6 +57,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.neteinstein.gamebox.core.designsystem.theme.GameBoxTheme
 import org.neteinstein.gamebox.core.model.AppLanguage
 import org.neteinstein.gamebox.core.model.ThemeMode
+import org.neteinstein.gamebox.feature.settings.domain.OfflineGame
 import org.neteinstein.gamebox.feature.settings.resources.Res
 import org.neteinstein.gamebox.feature.settings.resources.app_name
 import org.neteinstein.gamebox.feature.settings.resources.cd_back
@@ -64,12 +65,17 @@ import org.neteinstein.gamebox.feature.settings.resources.pedro_vicente_name
 import org.neteinstein.gamebox.feature.settings.resources.pedrovicente_site
 import org.neteinstein.gamebox.feature.settings.resources.section_about
 import org.neteinstein.gamebox.feature.settings.resources.section_app_preferences
+import org.neteinstein.gamebox.feature.settings.resources.section_offline_games
 import org.neteinstein.gamebox.feature.settings.resources.settings_about_description
 import org.neteinstein.gamebox.feature.settings.resources.settings_about_source
 import org.neteinstein.gamebox.feature.settings.resources.settings_footer
 import org.neteinstein.gamebox.feature.settings.resources.settings_language_automatic
 import org.neteinstein.gamebox.feature.settings.resources.settings_language_hint
 import org.neteinstein.gamebox.feature.settings.resources.settings_language_title
+import org.neteinstein.gamebox.feature.settings.resources.settings_offline_bundled
+import org.neteinstein.gamebox.feature.settings.resources.settings_offline_downloaded
+import org.neteinstein.gamebox.feature.settings.resources.settings_offline_hint
+import org.neteinstein.gamebox.feature.settings.resources.settings_offline_version_updated
 import org.neteinstein.gamebox.feature.settings.resources.settings_theme_dark
 import org.neteinstein.gamebox.feature.settings.resources.settings_theme_light
 import org.neteinstein.gamebox.feature.settings.resources.settings_theme_subtitle
@@ -136,6 +142,13 @@ fun SettingsContent(
                     ThemeModeSelector(selected = state.themeMode, onThemeModeSelect = onThemeModeSelect)
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     LanguagePicker(selected = state.language, onLanguageSelect = onLanguageSelect)
+                }
+
+                if (state.offlineGames.isNotEmpty()) {
+                    Spacer(Modifier.height(24.dp))
+
+                    SectionTitle(stringResource(Res.string.section_offline_games))
+                    SettingsCard { OfflineGamesSection(state.offlineGames) }
                 }
 
                 Spacer(Modifier.height(24.dp))
@@ -275,6 +288,49 @@ private fun LanguagePicker(
     }
 }
 
+/** Each screen game's copy on the device: its version, when it was published, and where it came from. */
+@Composable
+private fun OfflineGamesSection(games: List<OfflineGame>) {
+    Column(Modifier.padding(vertical = 8.dp)) {
+        Text(
+            text = stringResource(Res.string.settings_offline_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        )
+        games.forEach { game ->
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Text(
+                    text = game.title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                val updatedOn = game.updatedOn
+                Text(
+                    text =
+                        if (updatedOn != null) {
+                            stringResource(Res.string.settings_offline_version_updated, game.version, updatedOn)
+                        } else {
+                            stringResource(Res.string.settings_version_format, game.version)
+                        },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    text =
+                        stringResource(
+                            if (game.downloaded) Res.string.settings_offline_downloaded else Res.string.settings_offline_bundled,
+                        ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun AboutSection(versionName: String) {
     val linkStyles = linkStyles()
@@ -346,6 +402,19 @@ private fun linked(
 @Composable
 private fun SettingsPreview() {
     GameBoxTheme {
-        SettingsContent(SettingsUiState(ThemeMode.DARK, AppLanguage.PT), "1.0.0", {}, {}, {})
+        SettingsContent(
+            SettingsUiState(
+                ThemeMode.DARK,
+                AppLanguage.PT,
+                listOf(
+                    OfflineGame("MathClash", "1.4.0 (46c1db2)", "2026-12-10", downloaded = true),
+                    OfflineGame("Halloween Minder", "30373325bb2a7379", null, downloaded = false),
+                ),
+            ),
+            "1.0.0",
+            {},
+            {},
+            {},
+        )
     }
 }

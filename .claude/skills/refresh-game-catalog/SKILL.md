@@ -47,12 +47,16 @@ For a new game:
 1. Download its icon from the page's `/_astro/<name>-icon.*.webp` into `feature/digital/src/commonMain/composeResources/drawable/icon_<key>.webp`.
 2. Map the key in `ui/components/GameIcon.kt`.
 3. Add it to the expected ids in `DigitalTest`.
+4. Bundle its offline copy: `python3 scripts/bundle_games.py fetch <id>` if the game publishes `offline.json`, otherwise build it and `python3 scripts/bundle_games.py import <id> <its dist/>` (see `docs/offline-games.md`).
+
+To refresh the offline copies of existing games (optional: the app also updates them by itself), run `python3 scripts/bundle_games.py fetch`.
 
 Games under "In Concept" have no web build, so leave them out.
 
 ## 4. Verify
 
 ```bash
+python3 scripts/bundle_games.py --check
 ./gradlew testAndroidHostTest ktlintCheck
 ```
 
