@@ -13,8 +13,8 @@ What the app actually does (verify before each submission):
   (`androidApp/src/main/res/xml/data_extraction_rules.xml`): that is Android's own backup, not the
   developer collecting data.
 - **Permissions** (`androidApp/src/main/AndroidManifest.xml`): `INTERNET`, and `RECORD_AUDIO` for
-  Abecedário's "say the letter" mode. The microphone is asked for the first time that mode
-  listens. The audio goes to the device's own speech-recognition service (`SpeechRecognizer`,
+  Abecedário's "say the letter" mode. The game asks for the microphone when a game in that
+  mode starts, and doesn't start without it. The audio goes to the device's own speech-recognition service (`SpeechRecognizer`,
   usually Google's), which turns it into text for the game. The app doesn't record, store or
   send it anywhere else (`core/webview/.../WebSpeechBridge.kt`).
 - **SDKs:** no analytics, crash reporting, ads or Firebase. Network code is Ktor + Coil for images

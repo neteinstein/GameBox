@@ -22,8 +22,8 @@ system settings. The developer never receives them.
 Abecedário reads letters aloud and, in its "say the letter" mode, listens for the letter the
 child says. In the apps this uses your device's own text-to-speech and speech-recognition
 services (on Android, the system speech recognizer, usually Google's; on iOS, Apple's), and in
-the web version your browser's. GameBox asks for the microphone only the first time that mode
-listens. It doesn't record, store or send the audio: the device's speech service turns it into
+the web version your browser's. The game asks for the microphone when you start a game that
+listens, and doesn't start without it. It doesn't record, store or send the audio: the device's speech service turns it into
 text for the game, under that service's own privacy policy. You can turn the permission off at
 any time in your system settings, and a grown-up can then check the answer instead.
 

@@ -8,6 +8,8 @@ import android.content.ContextWrapper
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.view.ViewGroup
+import android.webkit.PermissionRequest
+import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -35,10 +37,10 @@ private class ReloadState(
     var key: Int,
 )
 
-/** Who waits for the answer to the microphone permission prompt. */
-private class MicrophoneRequest(
-    var onResult: ((Boolean) -> Unit)? = null,
-)
+/** Everyone waiting for the answer to the microphone permission prompt. */
+private class MicrophoneRequest {
+    val waiting = mutableListOf<(Boolean) -> Unit>()
+}
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -58,16 +60,17 @@ actual fun GameWebView(
     val microphone = remember { MicrophoneRequest() }
     val permission =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            microphone.onResult?.invoke(granted)
-            microphone.onResult = null
+            val answer = microphone.waiting.toList()
+            microphone.waiting.clear()
+            answer.forEach { it(granted) }
         }
     val askForMicrophone by rememberUpdatedState { onResult: (Boolean) -> Unit ->
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
             onResult(true)
         } else {
-            // A second ask while the prompt is up only takes over the answer: the latest listen is the one that counts.
-            val asking = microphone.onResult != null
-            microphone.onResult = onResult
+            // One system prompt at a time: a second ask while it is up waits for the same answer.
+            val asking = microphone.waiting.isNotEmpty()
+            microphone.waiting += onResult
             if (!asking) permission.launch(Manifest.permission.RECORD_AUDIO)
         }
     }
@@ -85,6 +88,7 @@ actual fun GameWebView(
                 settings.loadWithOverviewMode = true
                 settings.useWideViewPort = true
                 overScrollMode = WebView.OVER_SCROLL_NEVER
+                webChromeClient = MicrophoneChromeClient(url) { askForMicrophone(it) }
                 webViewClient =
                     object : WebViewClient() {
                         override fun onPageStarted(
@@ -136,6 +140,38 @@ actual fun GameWebView(
             view.destroy()
         },
     )
+}
+
+/**
+ * Answers the game's own microphone request (getUserMedia: Abecedário asks before a game that
+ * listens and won't start without it) with Android's permission prompt. WebView denies every such
+ * request unless the app grants it. Only the game's origin and only the microphone are granted.
+ */
+private class MicrophoneChromeClient(
+    url: String,
+    private val askForMicrophone: (onResult: (Boolean) -> Unit) -> Unit,
+) : WebChromeClient() {
+    private val gameOrigin = originOf(url)
+    private val pending = mutableSetOf<PermissionRequest>()
+
+    override fun onPermissionRequest(request: PermissionRequest) {
+        val microphoneOnly = request.resources.all { it == PermissionRequest.RESOURCE_AUDIO_CAPTURE }
+        if (!microphoneOnly || gameOrigin == null || originOf(request.origin.toString()) != gameOrigin) {
+            request.deny()
+            return
+        }
+        pending += request
+        askForMicrophone { granted ->
+            // The page may have gone (or cancelled) while the system prompt was up.
+            if (pending.remove(request)) {
+                if (granted) request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) else request.deny()
+            }
+        }
+    }
+
+    override fun onPermissionRequestCanceled(request: PermissionRequest) {
+        pending.remove(request)
+    }
 }
 
 @Composable
