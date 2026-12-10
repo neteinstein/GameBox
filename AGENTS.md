@@ -123,7 +123,7 @@ To check UI changes without a device, use the skill `.claude/skills/check-web-ui
   - anything iOS (Kotlin/Native Apple targets and Xcode need macOS)
   - running the Android app (no emulator)
 
-  The **CI on the PR is the real build signal**. The `Build iOS` job is disabled for now (`if: false` in `.github/workflows/pr.yml`), so iOS isn't built anywhere. Say this in the PR's "Not run, and why".
+  The **CI on the PR is the real build signal**. The `Build iOS` job is disabled for now (`if: false` in `.github/workflows/pr.yml`), so iOS isn't linked or run anywhere; the Compile Web job only type-checks the iOS sources (`:composeApp:compileKotlinIosSimulatorArm64` with `-Pkotlin.native.enableKlibsCrossCompilation=true`, on Linux). Say this in the PR's "Not run, and why".
 
 ## Gotchas
 

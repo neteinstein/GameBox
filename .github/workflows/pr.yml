@@ -209,17 +209,10 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: TEMP upgrade the wasm npm lock and print the diff
-        run: |
-          ./scripts/gradle-retry.sh kotlinWasmUpgradePackageLock
-          echo "=====LOCKDIFF-BEGIN====="
-          git diff kotlin-js-store/ | base64 -w0
-          echo
-          echo "=====LOCKDIFF-END====="
-
-      - name: TEMP compile the iOS sources on Linux (klib cross-compilation)
-        continue-on-error: true
-        run: ./scripts/gradle-retry.sh :core:webview:compileKotlinIosSimulatorArm64 :composeApp:compileKotlinIosSimulatorArm64 -Pkotlin.native.enableKlibsCrossCompilation=true
+      # The Build iOS job is off (no macOS runner), so at least type-check the iOS sources here:
+      # Kotlin compiles Apple klibs on Linux. Nothing is linked or run.
+      - name: Compile the iOS sources (klibs, on Linux)
+        run: ./scripts/gradle-retry.sh :composeApp:compileKotlinIosSimulatorArm64 -Pkotlin.native.enableKlibsCrossCompilation=true
 
       - name: Build wasmJs production distribution
         run: ./scripts/gradle-retry.sh :webApp:wasmJsBrowserDistribution
