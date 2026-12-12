@@ -8,13 +8,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.neteinstein.gamebox.core.model.DigitalGame
-import org.neteinstein.gamebox.core.model.DigitalSection
 import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGamesUseCase
 
 data class DigitalGamesUiState(
     val loading: Boolean = true,
-    /** Games grouped by section, in [DigitalSection] order; empty sections are left out. */
-    val sections: List<Pair<DigitalSection, List<DigitalGame>>> = emptyList(),
+    /** Games grouped by minimum age, youngest first; each group alphabetical by title. */
+    val ageGroups: List<Pair<Int, List<DigitalGame>>> = emptyList(),
 )
 
 class DigitalGamesViewModel(
@@ -26,8 +25,12 @@ class DigitalGamesViewModel(
     init {
         viewModelScope.launch {
             val games = getGames()
-            val sections = DigitalSection.entries.map { s -> s to games.filter { it.section == s } }.filter { it.second.isNotEmpty() }
-            _state.update { it.copy(loading = false, sections = sections) }
+            val ageGroups =
+                games
+                    .sortedWith(compareBy({ it.minAge }, { it.title.lowercase() }))
+                    .groupBy { it.minAge }
+                    .toList()
+            _state.update { it.copy(loading = false, ageGroups = ageGroups) }
         }
     }
 }

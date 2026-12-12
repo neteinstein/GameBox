@@ -3,8 +3,9 @@
     <string name="digital_eyebrow">Digital</string>
     <string name="digital_title">Learn and play on one screen</string>
     <string name="digital_subtitle">Pass the phone or gather round a tablet</string>
-    <string name="section_education">Educational Games</string>
-    <string name="section_festive">Festivity Games</string>
+    <string name="section_from_age">From age %1$d</string>
+    <string name="age_from">Ages %1$d+</string>
+    <string name="age_range">Ages %1$d–%2$d</string>
     <string name="players_range">%1$d–%2$d players · one device</string>
     <string name="play">Play</string>
     <string name="back">Back</string>

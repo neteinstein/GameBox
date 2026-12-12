@@ -36,27 +36,46 @@ class DigitalTest {
     fun tearDown() = Dispatchers.resetMain()
 
     @Test
-    fun catalogHasTheFourEducationGamesAndHalloweenMinder() =
-        runTest {
-            val games = repo.games()
-            assertEquals(listOf("abecedario", "math-clash", "memory-clash", "pensatempo", "halloween-minder"), games.map { it.id })
-            assertEquals(4, games.count { it.section == DigitalSection.EDUCATION })
-            assertEquals(DigitalSection.FESTIVE, games.last().section)
-            assertTrue(games.all { it.playUrl.startsWith("https://") && it.playUrl.endsWith("/") })
-        }
-
-    @Test
-    fun eachSectionIsSortedAlphabeticallyInBothLanguages() =
+    fun catalogListsTheGamesByAgeThenAlphabetically() =
         runTest {
             for (lang in AppLanguage.entries) {
                 language = lang
                 val games = repo.games()
-                assertEquals(games.sortedBy { it.section }, games, "sections stay grouped in DigitalSection order")
-                games.groupBy { it.section }.values.forEach { section ->
-                    val titles = section.map { it.title.lowercase() }
-                    assertEquals(titles.sorted(), titles, "$lang ${section.first().section}")
-                }
+                assertEquals(
+                    listOf("memory-clash", "halloween-minder", "abecedario", "math-clash", "desvio-fatal", "pensatempo"),
+                    games.map { it.id },
+                    "$lang",
+                )
+                assertTrue(games.all { it.playUrl.startsWith("https://") && it.playUrl.endsWith("/") })
             }
+        }
+
+    @Test
+    fun eachGameHasTheAgesItIsFor() =
+        runTest {
+            val ages = repo.games().associate { it.id to (it.minAge to it.maxAge) }
+            assertEquals(
+                mapOf(
+                    "abecedario" to (5 to 6),
+                    "math-clash" to (5 to 99),
+                    "memory-clash" to (3 to 99),
+                    "pensatempo" to (7 to 99),
+                    "halloween-minder" to (4 to 99),
+                    "desvio-fatal" to (6 to 99),
+                ),
+                ages,
+            )
+        }
+
+    @Test
+    fun desvioFatalIsForTwoToSevenPlayersOnItsOwnDomain() =
+        runTest {
+            val game = repo.game("desvio-fatal")!!
+            assertEquals("Desvio Fatal", game.title)
+            assertEquals("https://desviofatal.pedrovicente.pt/", game.playUrl)
+            assertEquals(2, game.minPlayers)
+            assertEquals(7, game.maxPlayers)
+            assertEquals("desvio_fatal", game.iconKey)
         }
 
     @Test
@@ -96,17 +115,18 @@ class DigitalTest {
     fun unknownGameIsNull() = runTest { assertNull(GetDigitalGameUseCase(repo)("nope")) }
 
     @Test
-    fun listViewModelGroupsBySectionInOrder() =
+    fun listViewModelGroupsByMinimumAgeThenAlphabetically() =
         runTest {
             val vm = DigitalGamesViewModel(GetDigitalGamesUseCase(repo))
             val s = vm.state.value
             assertFalse(s.loading)
-            assertEquals(listOf(DigitalSection.EDUCATION, DigitalSection.FESTIVE), s.sections.map { it.first })
+            assertEquals(listOf(3, 4, 5, 6, 7), s.ageGroups.map { it.first })
             assertEquals(
-                4,
-                s.sections
-                    .first()
-                    .second.size,
+                listOf("Abecedário", "MathClash"),
+                s.ageGroups
+                    .single { it.first == 5 }
+                    .second
+                    .map { it.title },
             )
         }
 

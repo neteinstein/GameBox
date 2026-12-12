@@ -4,7 +4,7 @@ Guidance for coding agents (and humans) working in this repository. Read it befo
 
 GameBox is one app with two big choices:
 - **In person:** 326 physical party games from <https://www.pedrovicente.pt/games> (all except the "Bachelor parties" category), rendered natively (searchable, filterable, offline).
-- **Digital:** the browser games from <https://www.pedrovicente.pt/my-games> (Abecedário, MathClash, Memory Clash, Pensatempo, plus Halloween Minder), played inside the app's web view. Offline they play from a copy on the device, which the app updates by itself ([docs/offline-games.md](docs/offline-games.md)).
+- **Digital:** the browser games from <https://www.pedrovicente.pt/my-games> (Abecedário, Desvio Fatal, MathClash, Memory Clash, Pensatempo, plus Halloween Minder), listed by age and then alphabetically, played inside the app's web view. Offline they play from a copy on the device, which the app updates by itself ([docs/offline-games.md](docs/offline-games.md)).
 
 It ships on Android, iOS and the web (a wasm PWA), in English and Portuguese.
 

@@ -20,7 +20,7 @@ What the app actually does (verify before each submission):
 - **SDKs:** no analytics, crash reporting, ads or Firebase. Network code is Ktor + Coil for images
   (`gradle/libs.versions.toml`).
 - **Network:** illustrations from `www.pedrovicente.pt`; digital games in a WebView from
-  `abecedario.pedrovicente.pt`, `mathclash.pedrovicente.pt`, `memoryclash.pedrovicente.pt`,
+  `abecedario.pedrovicente.pt`, `desviofatal.pedrovicente.pt`, `mathclash.pedrovicente.pt`, `memoryclash.pedrovicente.pt`,
   `pensatempo.pedrovicente.pt` and `mindera.github.io`.
 
 ## Suggested answers

@@ -10,6 +10,7 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.neteinstein.gamebox.feature.digital.resources.Res
 import org.neteinstein.gamebox.feature.digital.resources.icon_abecedario
+import org.neteinstein.gamebox.feature.digital.resources.icon_desvio_fatal
 import org.neteinstein.gamebox.feature.digital.resources.icon_halloween_minder
 import org.neteinstein.gamebox.feature.digital.resources.icon_math_clash
 import org.neteinstein.gamebox.feature.digital.resources.icon_memory_clash
@@ -18,6 +19,7 @@ import org.neteinstein.gamebox.feature.digital.resources.icon_pensatempo
 private fun iconFor(key: String): DrawableResource =
     when (key) {
         "abecedario" -> Res.drawable.icon_abecedario
+        "desvio_fatal" -> Res.drawable.icon_desvio_fatal
         "math_clash" -> Res.drawable.icon_math_clash
         "memory_clash" -> Res.drawable.icon_memory_clash
         "pensatempo" -> Res.drawable.icon_pensatempo

@@ -13,7 +13,11 @@ import org.neteinstein.gamebox.core.model.DigitalSection
  * (https://abecedario.pedrovicente.pt/), and the English one translates it. Replace both with the
  * my-games copy once the game is listed there.
  *
- * [games] lists each section alphabetically by title, whatever the order of [entries].
+ * Desvio Fatal isn't on my-games yet either. Its descriptions follow the game's own page
+ * (https://desviofatal.pedrovicente.pt/) and README; replace them with the my-games copy once it's listed.
+ *
+ * The ages were given by the games' author. [games] lists the games from the youngest minimum age
+ * up and, within the same minimum age, alphabetically by title, whatever the order of [entries].
  */
 internal object DigitalGameCatalog {
     private class Entry(
@@ -24,6 +28,8 @@ internal object DigitalGameCatalog {
         val minPlayers: Int?,
         val maxPlayers: Int?,
         val iconKey: String,
+        val minAge: Int,
+        val maxAge: Int,
         val description: Map<AppLanguage, String>,
     )
 
@@ -37,6 +43,8 @@ internal object DigitalGameCatalog {
                 minPlayers = 1,
                 maxPlayers = 2,
                 iconKey = "abecedario",
+                minAge = 5,
+                maxAge = 6,
                 description =
                     mapOf(
                         AppLanguage.EN to
@@ -55,6 +63,8 @@ internal object DigitalGameCatalog {
                 minPlayers = 2,
                 maxPlayers = 4,
                 iconKey = "math_clash",
+                minAge = 5,
+                maxAge = 99,
                 description =
                     mapOf(
                         AppLanguage.EN to
@@ -74,6 +84,8 @@ internal object DigitalGameCatalog {
                 minPlayers = 2,
                 maxPlayers = 4,
                 iconKey = "memory_clash",
+                minAge = 3,
+                maxAge = 99,
                 description =
                     mapOf(
                         AppLanguage.EN to
@@ -92,6 +104,8 @@ internal object DigitalGameCatalog {
                 minPlayers = 2,
                 maxPlayers = 10,
                 iconKey = "pensatempo",
+                minAge = 7,
+                maxAge = 99,
                 description =
                     mapOf(
                         AppLanguage.EN to
@@ -105,6 +119,28 @@ internal object DigitalGameCatalog {
                     ),
             ),
             Entry(
+                id = "desvio-fatal",
+                title = "Desvio Fatal",
+                playUrl = "https://desviofatal.pedrovicente.pt/",
+                section = DigitalSection.EDUCATION,
+                minPlayers = 2,
+                maxPlayers = 7,
+                iconKey = "desvio_fatal",
+                minAge = 6,
+                maxAge = 99,
+                description =
+                    mapOf(
+                        AppLanguage.EN to
+                            "A virtual board game in 3D and first person, in the labyrinth of the Minotaur: 2 to 7 heroes roll the " +
+                            "die and race to the centre on one device. Answer school questions on history, science and philosophy " +
+                            "to earn the powers of the gods.",
+                        AppLanguage.PT to
+                            "Um jogo de tabuleiro virtual em 3D e na primeira pessoa, no labirinto do Minotauro: 2 a 7 heróis " +
+                            "lançam o dado e correm até ao centro no mesmo dispositivo. Responde a perguntas da escola de história, " +
+                            "ciências e filosofia para ganhar os poderes dos deuses.",
+                    ),
+            ),
+            Entry(
                 id = "halloween-minder",
                 title = "Halloween Minder",
                 playUrl = "https://mindera.github.io/Halloween-Minder/",
@@ -112,6 +148,8 @@ internal object DigitalGameCatalog {
                 minPlayers = null,
                 maxPlayers = null,
                 iconKey = "halloween_minder",
+                minAge = 4,
+                maxAge = 99,
                 description =
                     mapOf(
                         AppLanguage.EN to
@@ -136,6 +174,8 @@ internal object DigitalGameCatalog {
                     minPlayers = e.minPlayers,
                     maxPlayers = e.maxPlayers,
                     iconKey = e.iconKey,
+                    minAge = e.minAge,
+                    maxAge = e.maxAge,
                 )
-            }.sortedWith(compareBy({ it.section }, { it.title.lowercase() }))
+            }.sortedWith(compareBy({ it.minAge }, { it.title.lowercase() }))
 }

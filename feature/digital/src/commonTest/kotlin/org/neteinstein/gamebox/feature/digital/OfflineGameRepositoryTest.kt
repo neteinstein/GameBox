@@ -28,7 +28,7 @@ class OfflineGameRepositoryTest {
     private val fs = FakeFileSystem()
     private val root = "/data/offline-games".toPath()
     private val game =
-        DigitalGame("math-clash", "MathClash", "", "https://mathclash.example/", DigitalSection.EDUCATION, 2, 4, "math_clash")
+        DigitalGame("math-clash", "MathClash", "", "https://mathclash.example/", DigitalSection.EDUCATION, 2, 4, "math_clash", 5, 99)
 
     /** What the game's site serves, by path; offline.json included. */
     private val site = mutableMapOf<String, ByteArray>()

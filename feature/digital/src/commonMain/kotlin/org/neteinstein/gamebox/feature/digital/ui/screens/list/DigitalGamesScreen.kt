@@ -33,8 +33,7 @@ import org.neteinstein.gamebox.feature.digital.resources.credit
 import org.neteinstein.gamebox.feature.digital.resources.digital_eyebrow
 import org.neteinstein.gamebox.feature.digital.resources.digital_subtitle
 import org.neteinstein.gamebox.feature.digital.resources.digital_title
-import org.neteinstein.gamebox.feature.digital.resources.section_education
-import org.neteinstein.gamebox.feature.digital.resources.section_festive
+import org.neteinstein.gamebox.feature.digital.resources.section_from_age
 import org.neteinstein.gamebox.feature.digital.ui.components.DigitalGameCard
 import org.neteinstein.gamebox.feature.digital.ui.components.UniformCardGrid
 import org.neteinstein.gamebox.feature.digital.ui.components.fullSpan
@@ -83,12 +82,10 @@ fun DigitalGamesContent(
                 modifier = Modifier.fullSpan().fullBleed(GridPadding).sharedBoundsIfAvailable(DIGITAL_WORLD_KEY),
             )
             var index = 0
-            state.sections.forEach { (section, games) ->
-                key("section-$section") {
+            state.ageGroups.forEach { (minAge, games) ->
+                key("age-$minAge") {
                     Text(
-                        stringResource(
-                            if (section == DigitalSection.EDUCATION) Res.string.section_education else Res.string.section_festive,
-                        ),
+                        stringResource(Res.string.section_from_age, minAge),
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.fullSpan().padding(top = 8.dp),
                     )
@@ -123,9 +120,9 @@ private fun DigitalGamesPreview() {
             state =
                 DigitalGamesUiState(
                     loading = false,
-                    sections =
+                    ageGroups =
                         listOf(
-                            DigitalSection.EDUCATION to
+                            5 to
                                 listOf(
                                     DigitalGame(
                                         "math-clash",
@@ -136,6 +133,8 @@ private fun DigitalGamesPreview() {
                                         2,
                                         4,
                                         "math_clash",
+                                        5,
+                                        99,
                                     ),
                                 ),
                         ),

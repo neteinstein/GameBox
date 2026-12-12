@@ -79,6 +79,6 @@ class AppModuleTest {
                 }
             val provider = PlayCountsProviderImpl(inPerson, DigitalGameRepositoryImpl { AppLanguage.EN })
             assertEquals(326, provider.inPersonCount())
-            assertEquals(5, provider.digitalCount())
+            assertEquals(6, provider.digitalCount())
         }
 }

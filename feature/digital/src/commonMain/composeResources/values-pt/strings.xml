@@ -3,8 +3,9 @@
     <string name="digital_eyebrow">Digital</string>
     <string name="digital_title">Aprender e jogar num só ecrã</string>
     <string name="digital_subtitle">Passa o telemóvel ou juntem-se à volta de um tablet</string>
-    <string name="section_education">Jogos educativos</string>
-    <string name="section_festive">Jogos festivos</string>
+    <string name="section_from_age">A partir dos %1$d anos</string>
+    <string name="age_from">%1$d+ anos</string>
+    <string name="age_range">%1$d–%2$d anos</string>
     <string name="players_range">%1$d–%2$d jogadores · um dispositivo</string>
     <string name="play">Jogar</string>
     <string name="back">Voltar</string>
