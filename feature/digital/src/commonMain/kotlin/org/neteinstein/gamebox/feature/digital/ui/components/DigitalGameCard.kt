@@ -29,6 +29,8 @@ import org.neteinstein.gamebox.core.designsystem.theme.GameBoxTheme
 import org.neteinstein.gamebox.core.designsystem.theme.World
 import org.neteinstein.gamebox.core.model.DigitalGame
 import org.neteinstein.gamebox.feature.digital.resources.Res
+import org.neteinstein.gamebox.feature.digital.resources.age_from
+import org.neteinstein.gamebox.feature.digital.resources.age_range
 import org.neteinstein.gamebox.feature.digital.resources.play
 import org.neteinstein.gamebox.feature.digital.resources.players_range
 
@@ -53,6 +55,14 @@ fun DigitalGameCard(
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(game.title, style = MaterialTheme.typography.headlineSmall)
+                    StatPill(
+                        "🎂",
+                        if (game.maxAge >= DigitalGame.NO_MAX_AGE) {
+                            stringResource(Res.string.age_from, game.minAge)
+                        } else {
+                            stringResource(Res.string.age_range, game.minAge, game.maxAge)
+                        },
+                    )
                     val min = game.minPlayers
                     val max = game.maxPlayers
                     if (min != null && max != null) {

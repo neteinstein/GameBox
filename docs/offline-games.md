@@ -67,7 +67,7 @@ before the deploy, on the folder that gets deployed:
   run: node scripts/offline-manifest.mjs dist
 ```
 
-Pensatempo, MathClash, Memory Clash and Abecedário publish it. Halloween Minder (Mindera's
+Pensatempo, MathClash, Memory Clash, Abecedário and Desvio Fatal publish it. Halloween Minder (Mindera's
 repository) doesn't yet; until it does, its copy updates only with GameBox releases.
 
 ## Refreshing the bundled copies

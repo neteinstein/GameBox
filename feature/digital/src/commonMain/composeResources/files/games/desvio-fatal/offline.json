@@ -1,0 +1,88 @@
+{
+  "version": "327c389899144d90",
+  "files": [
+    {
+      "path": "css/style.css",
+      "size": 19427,
+      "sha256": "d8d40247e3a5c60a23f5b2af88ee31631355d519bad092fefd09fd984a981739"
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "size": 37591,
+      "sha256": "ddf699b223f6f004354f885a885aa69c22333ea58e3b11fe05878ca37e585b40"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "size": 42256,
+      "sha256": "b5abe25edd1a4b337974c6b2d1f5dd8a1582dd2eccb12909803441659baa82ce"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "size": 241114,
+      "sha256": "490b26b85994e8b7fdbead7293822e410151b8e7e8e6b758911c723b5c5b152b"
+    },
+    {
+      "path": "icons/icon.svg",
+      "size": 1215,
+      "sha256": "5412ddfa9851115397a73bda855199ffdd1fe105584934f7b57c3b1d556535a6"
+    },
+    {
+      "path": "index.html",
+      "size": 3098,
+      "sha256": "e3c4831cffdca6b1067f3921babba261e91efdcf549a171eb9078c2d806887c2"
+    },
+    {
+      "path": "js/audio.js",
+      "size": 12031,
+      "sha256": "8879f71788e07ac23a32741a8af800e7eba5db9ab2a47d8ae923ed4bdfb5ee8c"
+    },
+    {
+      "path": "js/characters.js",
+      "size": 4757,
+      "sha256": "33fadbf7df22a51decea7f9f1868007bda543ba6c4258a273dacc56c33bbaade"
+    },
+    {
+      "path": "js/game.js",
+      "size": 6373,
+      "sha256": "c4015a1a7faf74f32b889258b1d2b2165f0c2a8ce7b42318a8f090051059d9a1"
+    },
+    {
+      "path": "js/main.js",
+      "size": 37731,
+      "sha256": "1144f78a7112fb2dc41cd883fde702ab33058757fa9bdbf5a5d562e7273b4c66"
+    },
+    {
+      "path": "js/maze.js",
+      "size": 8380,
+      "sha256": "f8859fb0c2e0d85d2f6e96f54ebc6eee2df39740d3fd49de531e440e8d4280de"
+    },
+    {
+      "path": "js/pieces.js",
+      "size": 10240,
+      "sha256": "72f08f5c1a7af8551bf88ff1dda3b44066bdb3d9da9b42f9f2d5f7bba1a920d3"
+    },
+    {
+      "path": "js/questions.js",
+      "size": 33691,
+      "sha256": "1a6ad7b98e7617d3cbebd0f6a87b752a47d27f9a121ea9c7a98fdcdffcf84ca4"
+    },
+    {
+      "path": "js/textures.js",
+      "size": 4650,
+      "sha256": "e8ae8cd1ac2dcb835804c092af37b3aefe67aa3fd2be1daf4772ab879078b9c1"
+    },
+    {
+      "path": "js/vendor/three.module.js",
+      "size": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "path": "js/world.js",
+      "size": 13187,
+      "sha256": "e2a1b1afddc406e3116e81dd699e9c65bdb3a7097d591278bce1e74525e8c19c"
+    }
+  ],
+  "label": "(44fdbff)",
+  "updated": "2026-12-12T14:49:25Z",
+  "source": "neteinstein/DesvioFatal@44fdbff"
+}

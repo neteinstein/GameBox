@@ -33,9 +33,9 @@ The 326 in-person games are bundled in the app and work offline. The digital gam
 copy in the app too, so they also play offline. The app goes online only to:
 
 - **Load game illustrations** from `www.pedrovicente.pt`, the site the games come from.
-- **Run the digital games** (Abecedário, MathClash, Memory Clash, Pensatempo, Halloween Minder)
+- **Run the digital games** (Abecedário, Desvio Fatal, MathClash, Memory Clash, Pensatempo, Halloween Minder)
   inside the app's web view. They are web pages on their own sites
-  (`abecedario.pedrovicente.pt`, `mathclash.pedrovicente.pt`, `memoryclash.pedrovicente.pt`,
+  (`abecedario.pedrovicente.pt`, `desviofatal.pedrovicente.pt`, `mathclash.pedrovicente.pt`, `memoryclash.pedrovicente.pt`,
   `pensatempo.pedrovicente.pt` and `mindera.github.io`).
 - **Keep the digital games' offline copies up to date.** While the app is open, it checks those
   same sites for a newer version of each game and downloads it to the device. The copies stay on

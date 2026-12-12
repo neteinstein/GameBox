@@ -109,8 +109,8 @@ class AppStateTest {
     fun settingsListsTheVersionOfEachGamesCopy() =
         runTest {
             val listed = OfflineGamesProviderImpl(games, offline).offlineGames()
-            assertEquals(4, listed.size, "a game without a copy isn't listed")
-            assertEquals(OfflineGame("Abecedário", "1.0.0 (abecedario)", "2026-12-10", downloaded = false), listed.first())
+            assertEquals(5, listed.size, "a game without a copy isn't listed")
+            assertEquals(OfflineGame("Memory Clash", "1.0.0 (memory-clash)", "2026-12-10", downloaded = false), listed.first())
             assertEquals(true, listed.single { it.title == "Pensatempo" }.downloaded)
         }
 }
