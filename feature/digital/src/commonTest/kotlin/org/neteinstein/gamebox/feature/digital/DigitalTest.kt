@@ -12,6 +12,7 @@ import org.neteinstein.gamebox.feature.digital.data.DigitalGameRepositoryImpl
 import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGameUseCase
 import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGamesUseCase
 import org.neteinstein.gamebox.feature.digital.domain.GetLocalGameCopyUseCase
+import org.neteinstein.gamebox.feature.digital.domain.RefreshDigitalGamesUseCase
 import org.neteinstein.gamebox.feature.digital.ui.screens.list.DigitalGamesViewModel
 import org.neteinstein.gamebox.feature.digital.ui.screens.player.GamePlayerViewModel
 import kotlin.test.AfterTest
@@ -26,7 +27,9 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalCoroutinesApi::class)
 class DigitalTest {
     private var language = AppLanguage.EN
-    private val repo = DigitalGameRepositoryImpl { language }
+
+    // Offline with nothing cached: the bundled list.
+    private val repo = DigitalGameRepositoryImpl({ language }, { error("offline") }, MemoryCache())
     private val localCopy = GetLocalGameCopyUseCase(FakeOfflineGames())
 
     @BeforeTest
@@ -117,7 +120,7 @@ class DigitalTest {
     @Test
     fun listViewModelGroupsByMinimumAgeThenAlphabetically() =
         runTest {
-            val vm = DigitalGamesViewModel(GetDigitalGamesUseCase(repo))
+            val vm = DigitalGamesViewModel(GetDigitalGamesUseCase(repo), RefreshDigitalGamesUseCase(repo))
             val s = vm.state.value
             assertFalse(s.loading)
             assertEquals(listOf(3, 4, 5, 6, 7), s.ageGroups.map { it.first })

@@ -63,7 +63,8 @@ class GetLocalGameCopyUseCase(
 /**
  * Keeps the offline copies up to date while the app is in the foreground. Run it each time the
  * app comes to the foreground and cancel it when it goes to the background:
- * - it checks right away, unless a check reached the sites less than [interval] ago;
+ * - it checks right away, unless a check reached the sites less than [interval] ago, first
+ *   refreshing the list of games from pedrovicente.pt;
  * - while no site can be reached (offline), it tries again every [retryDelay], so the copies update
  *   soon after the connection returns, without waiting for the next app start.
  *
@@ -82,6 +83,8 @@ class KeepOfflineGamesFreshUseCase(
         while (true) {
             val last = lastChecked
             if (last != null && last.elapsedNow() < interval) return
+            // The list first, so a game just added on pedrovicente.pt gets its offline copy too.
+            games.refresh()
             when (offline.refresh(games.games())) {
                 RefreshOutcome.UNSUPPORTED -> {
                     return

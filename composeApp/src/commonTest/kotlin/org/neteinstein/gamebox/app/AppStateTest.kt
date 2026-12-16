@@ -15,6 +15,7 @@ import org.neteinstein.gamebox.core.model.AppLanguage
 import org.neteinstein.gamebox.core.model.DigitalGame
 import org.neteinstein.gamebox.core.model.ThemeMode
 import org.neteinstein.gamebox.feature.digital.data.DigitalGameRepositoryImpl
+import org.neteinstein.gamebox.feature.digital.data.SettingsDigitalCatalogCache
 import org.neteinstein.gamebox.feature.digital.domain.GameFiles
 import org.neteinstein.gamebox.feature.digital.domain.KeepOfflineGamesFreshUseCase
 import org.neteinstein.gamebox.feature.digital.domain.LocalCopyInfo
@@ -47,7 +48,7 @@ private class OfflineEverywhere : OfflineGameRepository {
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AppStateTest {
-    private val games = DigitalGameRepositoryImpl { AppLanguage.EN }
+    private val games = DigitalGameRepositoryImpl({ AppLanguage.EN }, { error("offline") }, SettingsDigitalCatalogCache(MapSettings()))
     private val offline = OfflineEverywhere()
 
     @BeforeTest

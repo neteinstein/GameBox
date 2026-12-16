@@ -57,6 +57,8 @@ kotlin {
             api(libs.okio)
             implementation(libs.ktor.client.core)
             implementation(libs.kotlinx.serialization.json)
+            implementation(libs.multiplatform.settings)
+            implementation(libs.coil.compose)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
@@ -64,6 +66,7 @@ kotlin {
             implementation(libs.turbine)
             implementation(libs.okio.fakefilesystem)
             implementation(libs.ktor.client.mock)
+            implementation(libs.multiplatform.settings.test)
         }
     }
 }

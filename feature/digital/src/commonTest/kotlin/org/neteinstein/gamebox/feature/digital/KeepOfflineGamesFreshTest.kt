@@ -1,5 +1,6 @@
 package org.neteinstein.gamebox.feature.digital
 
+import com.russhwolf.settings.MapSettings
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceTimeBy
@@ -7,6 +8,7 @@ import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
 import org.neteinstein.gamebox.core.model.AppLanguage
 import org.neteinstein.gamebox.feature.digital.data.DigitalGameRepositoryImpl
+import org.neteinstein.gamebox.feature.digital.data.SettingsDigitalCatalogCache
 import org.neteinstein.gamebox.feature.digital.domain.KeepOfflineGamesFreshUseCase
 import org.neteinstein.gamebox.feature.digital.domain.RefreshOutcome.CHECKED
 import org.neteinstein.gamebox.feature.digital.domain.RefreshOutcome.UNREACHABLE
@@ -18,7 +20,7 @@ import kotlin.time.Duration.Companion.minutes
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class KeepOfflineGamesFreshTest {
-    private val games = DigitalGameRepositoryImpl { AppLanguage.EN }
+    private val games = DigitalGameRepositoryImpl({ AppLanguage.EN }, { error("offline") }, SettingsDigitalCatalogCache(MapSettings()))
 
     @Test
     fun whileOfflineItTriesAgainEveryMinuteUntilASiteAnswers() =

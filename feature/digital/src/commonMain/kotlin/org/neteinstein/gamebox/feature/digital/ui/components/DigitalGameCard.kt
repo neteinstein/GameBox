@@ -48,6 +48,7 @@ fun DigitalGameCard(
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 GameIcon(
                     game.iconKey,
+                    game.iconUrl,
                     Modifier
                         .size(76.dp)
                         .shadow(14.dp, MaterialTheme.shapes.medium, ambientColor = colors.glow, spotColor = colors.glow)

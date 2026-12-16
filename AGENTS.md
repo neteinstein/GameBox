@@ -26,7 +26,7 @@ core/webview       expect/actual GameWebView: Android WebView, iOS WKWebView, we
                    game's LocalGameCopy when the live site can't load.
 feature/home       Landing screen (the two big choices).
 feature/inperson   In-person catalog: domain/ (repo interface, use cases), data/ (bundled JSON), ui/.
-feature/digital    Digital games: domain/, data/ (static catalog; offline copies: bundled in composeResources/files/games,
+feature/digital    Digital games: domain/, data/ (remote feed + cache + bundled fallback catalog; offline copies: bundled in composeResources/files/games,
                    downloaded with Ktor, kept with Okio), ui/ (list + player).
 feature/settings   Settings (gear on Home): theme, in-app language, About. domain/ + data/ own the persisted
                    theme and language preferences (multiplatform-settings).
@@ -79,7 +79,7 @@ The game content is **derived from pedrovicente.pt**, not written for this app. 
 | --- | --- | --- |
 | `docs/source/games.en.html` | Snapshot of <https://www.pedrovicente.pt/games>; each `<section aria-labelledby="<id>-title">` is a category, each `<article data-spotlight>` a game | `feature/inperson/src/commonMain/composeResources/files/games.en.json` |
 | `docs/source/games.pt.html` | Snapshot of <https://www.pedrovicente.pt/pt/games> (same ids/order) | `games.pt.json` |
-| `docs/source/my-games.en.html`, `my-games.pt.html` | Snapshot of <https://www.pedrovicente.pt/my-games>; the "Educational Games" and "Festivity Games" sections | `feature/digital/.../data/DigitalGameCatalog.kt` (copied by hand) |
+| `docs/source/my-games.en.html`, `my-games.pt.html` | Snapshot of <https://www.pedrovicente.pt/my-games>; the "Educational Games" and "Festivity Games" sections | `feature/digital/.../data/DigitalGameCatalog.kt` (copied by hand): only the bundled fallback; the live list comes from the feed (see "Digital games feed") |
 | Each digital game's own site (`<playUrl>offline.json`), or its built `dist/` | The game's files, for offline play | `feature/digital/src/commonMain/composeResources/files/games/<id>/` via `scripts/bundle_games.py` (checked by `--check` in CI). Never edit by hand. |
 
 Rules:
@@ -87,7 +87,14 @@ Rules:
 - Copy titles, rules, materials, descriptions and video links **verbatim**. Don't "clean up", shorten, translate, merge or invent games, rules or copy that aren't in the source. Typos and odd phrasing in the source stay as they are.
 - The only derived data is the filter `facets` (indoor/outdoor, min age, max players, pairs, needs materials), computed from the English card in `extract_games.py`.
 - To refresh the content, use the skill `.claude/skills/refresh-game-catalog`.
-- Illustrations aren't bundled. They load from `https://www.pedrovicente.pt/_astro/*.webp`, and fall back to an emoji placeholder offline. The web build needs CORS on those images, because Coil downloads them with `fetch()`. pedrovicente.pt doesn't send the header itself: a Cloudflare response-header Transform Rule on the `pedrovicente.pt` zone sets `Access-Control-Allow-Origin: *` for `/_astro/*`. If web images show only placeholders, check that rule first (DevTools shows "blocked by CORS policy"). The digital games' icons *are* bundled (`feature/digital/composeResources/drawable`).
+- Illustrations aren't bundled. They load from `https://www.pedrovicente.pt/_astro/*.webp`, and fall back to an emoji placeholder offline. The web build needs CORS on those images, because Coil downloads them with `fetch()`. pedrovicente.pt doesn't send the header itself: a Cloudflare response-header Transform Rule on the `pedrovicente.pt` zone sets `Access-Control-Allow-Origin: *` for `/_astro/*`. If web images show only placeholders, check that rule first (DevTools shows "blocked by CORS policy"). The digital games' icons are bundled (`feature/digital/composeResources/drawable`) as the offline fallback, and the feed's copies on `/_astro/` are drawn over them.
+- **Digital games feed:** the Digital tab's list comes from `https://www.pedrovicente.pt/gamebox/digital-games.json`, which neteinstein/neteinstein.org builds from its /my-games data (`src/pages/[showcase]/digital-games.json.ts`).
+  - A game is in the feed only when its listing in that repo's `src/data/apps.ts` has `showIn: { gamebox: '<section>' }` and a `web` link, so Bachelor Party Box and GameBox itself stay out. `<section>` is the app's own section, `education` or `festive`, independent of how /my-games groups games (by age). Player counts come from the listing's `players` field. `minAge` comes from the /my-games age section the game is in (`age-5`), and `maxAge` from the listing's `maxAge` (absent means "and up"). Releasing a new web game to the app means only opting it in there and deploying the site. No app release is needed.
+  - `DigitalGameRepositoryImpl` serves the newest good list: the feed fetched this run, else the last one cached (multiplatform-settings, `SettingsDigitalCatalogCache`), else the bundled `DigitalGameCatalog`. The list screen shows what it has first, then refreshes. A feed that is malformed, a newer `version`, or has no valid game never replaces a good list.
+  - The feed's section ids (`education`, `festive`) map to `DigitalSection` in `RemoteDigitalCatalog.kt`. A game in a section the app doesn't know is ignored, so a new section on the site needs an app release. Bump `SUPPORTED_FEED_VERSION` only together with the site's `GAMEBOX_FEED_VERSION`.
+  - `KeepOfflineGamesFreshUseCase` refreshes the list before the offline copies, so a game added on the site also gets its offline copy (from its own `offline.json`) without an app release.
+  - Icons load from the feed's `iconUrl` over the bundled icon. A game with no bundled icon shows a gamepad on the digital gradient until its icon loads.
+  - The web build fetches the feed cross-origin. The site's `public/_headers` sends `Access-Control-Allow-Origin: *` on it. If the web app keeps the bundled list, check that first.
 - **Reachability:** pedrovicente.pt and `*.github.io` were reachable from the cloud agent container when this repo was set up. Other sandboxes may block them. If yours does, work from the committed snapshots and say so in the PR.
 
 ## Build and verify

@@ -14,14 +14,19 @@ import org.neteinstein.gamebox.app.data.OfflineGamesProviderImpl
 import org.neteinstein.gamebox.app.data.PlayCountsProviderImpl
 import org.neteinstein.gamebox.app.data.offlineGameStorage
 import org.neteinstein.gamebox.core.model.LanguageProvider
+import org.neteinstein.gamebox.feature.digital.data.DigitalCatalogCache
+import org.neteinstein.gamebox.feature.digital.data.DigitalCatalogFetcher
 import org.neteinstein.gamebox.feature.digital.data.DigitalGameRepositoryImpl
+import org.neteinstein.gamebox.feature.digital.data.KtorDigitalCatalogFetcher
 import org.neteinstein.gamebox.feature.digital.data.OfflineGameRepositoryImpl
+import org.neteinstein.gamebox.feature.digital.data.SettingsDigitalCatalogCache
 import org.neteinstein.gamebox.feature.digital.domain.DigitalGameRepository
 import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGameUseCase
 import org.neteinstein.gamebox.feature.digital.domain.GetDigitalGamesUseCase
 import org.neteinstein.gamebox.feature.digital.domain.GetLocalGameCopyUseCase
 import org.neteinstein.gamebox.feature.digital.domain.KeepOfflineGamesFreshUseCase
 import org.neteinstein.gamebox.feature.digital.domain.OfflineGameRepository
+import org.neteinstein.gamebox.feature.digital.domain.RefreshDigitalGamesUseCase
 import org.neteinstein.gamebox.feature.digital.ui.screens.list.DigitalGamesViewModel
 import org.neteinstein.gamebox.feature.digital.ui.screens.player.GamePlayerViewModel
 import org.neteinstein.gamebox.feature.home.domain.GetPlayCountsUseCase
@@ -87,9 +92,12 @@ val appModule =
         viewModelOf(::GameListViewModel)
         viewModelOf(::GameDetailViewModel)
 
-        // Digital
+        // Digital: the list from pedrovicente.pt's feed, cached, with the bundled list as fallback.
+        single<DigitalCatalogFetcher> { KtorDigitalCatalogFetcher(get()) }
+        single<DigitalCatalogCache> { SettingsDigitalCatalogCache(get()) }
         singleOf(::DigitalGameRepositoryImpl) bind DigitalGameRepository::class
         factoryOf(::GetDigitalGamesUseCase)
+        factoryOf(::RefreshDigitalGamesUseCase)
         factoryOf(::GetDigitalGameUseCase)
         // Offline copies: storage is resolved on first use (Android needs the context by then).
         single<OfflineGameRepository> { OfflineGameRepositoryImpl(lazy { offlineGameStorage() }, get()) }
