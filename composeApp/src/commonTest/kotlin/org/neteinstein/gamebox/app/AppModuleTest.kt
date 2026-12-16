@@ -17,6 +17,7 @@ import org.neteinstein.gamebox.core.model.AppLanguage
 import org.neteinstein.gamebox.core.model.Category
 import org.neteinstein.gamebox.core.model.LanguageProvider
 import org.neteinstein.gamebox.feature.digital.data.DigitalGameRepositoryImpl
+import org.neteinstein.gamebox.feature.digital.data.SettingsDigitalCatalogCache
 import org.neteinstein.gamebox.feature.digital.ui.screens.list.DigitalGamesViewModel
 import org.neteinstein.gamebox.feature.digital.ui.screens.player.GamePlayerViewModel
 import org.neteinstein.gamebox.feature.home.ui.screens.HomeViewModel
@@ -77,7 +78,15 @@ class AppModuleTest {
 
                     override suspend fun category(id: String) = null
                 }
-            val provider = PlayCountsProviderImpl(inPerson, DigitalGameRepositoryImpl { AppLanguage.EN })
+            val provider =
+                PlayCountsProviderImpl(
+                    inPerson,
+                    DigitalGameRepositoryImpl(
+                        { AppLanguage.EN },
+                        { error("offline") },
+                        SettingsDigitalCatalogCache(MapSettings()),
+                    ),
+                )
             assertEquals(326, provider.inPersonCount())
             assertEquals(5, provider.digitalCount())
         }

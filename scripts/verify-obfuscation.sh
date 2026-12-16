@@ -18,10 +18,13 @@ readonly KEPT_CLASSES=(
 )
 
 # Generated serializers reached only through @Serializable lookups. Without the catalog's the
-# in-person section is empty; without the routes' navigation crashes.
+# in-person section is empty; without the remote digital catalog's the app silently keeps its
+# bundled list; without the routes' navigation crashes.
 readonly PRESENT_CLASSES=(
     "org.neteinstein.gamebox.feature.inperson.data.CatalogDto\$\$serializer"
     "org.neteinstein.gamebox.feature.inperson.data.GameDto\$\$serializer"
+    "org.neteinstein.gamebox.feature.digital.data.RemoteCatalogDto\$\$serializer"
+    "org.neteinstein.gamebox.feature.digital.data.RemoteGameDto\$\$serializer"
     "org.neteinstein.gamebox.app.ui.navigation.CategoryRoute\$\$serializer"
 )
 

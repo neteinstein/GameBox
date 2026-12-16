@@ -112,6 +112,7 @@ fun GamePlayerContent(
                     if (game != null) {
                         GameIcon(
                             game.iconKey,
+                            game.iconUrl,
                             Modifier
                                 .size(112.dp)
                                 .sharedElementIfAvailable(digitalIconKey(game.id))

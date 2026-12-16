@@ -41,9 +41,11 @@ If a category was added, check that the UI copes: the category grid is data-driv
 
 ## 3. Sync the digital games
 
+The app fetches its digital games at runtime from `https://www.pedrovicente.pt/gamebox/digital-games.json` (see AGENTS.md, "Digital games feed"). A new game on the site reaches users without this step. Syncing only refreshes the **bundled fallback**, which a fresh install shows before its first successful fetch, and the icons drawn offline.
+
 Open `docs/source/my-games.en.html` and `.pt.html`. In the sections "Educational Games"/"Jogos educativos" and "Festivity Games"/"Jogos festivos", compare each game's title, description (the paragraph under the title), web-version URL and GitHub link with `feature/digital/src/commonMain/kotlin/org/neteinstein/gamebox/feature/digital/data/DigitalGameCatalog.kt`. Copy changes verbatim.
 
-For a new game:
+For a new game (optional, since the feed already delivers it):
 1. Download its icon from the page's `/_astro/<name>-icon.*.webp` into `feature/digital/src/commonMain/composeResources/drawable/icon_<key>.webp`.
 2. Map the key in `ui/components/GameIcon.kt`.
 3. Add it to the expected ids in `DigitalTest`.
