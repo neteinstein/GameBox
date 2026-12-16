@@ -5,7 +5,8 @@ enum class DigitalSection { EDUCATION, FESTIVE }
 /**
  * A browser game from pedrovicente.pt/my-games, played inside the app's web view. [iconKey] is a
  * stable key the UI maps to a bundled icon, so this model stays free of Compose types.
- * [minAge]..[maxAge] is the age it's for; [NO_MAX_AGE] means "and up".
+ * [minAge]..[maxAge] is the age it's for; [NO_MAX_AGE] means "and up". [iconUrl] is the icon on
+ * pedrovicente.pt, for games that came from the site's feed; null for the bundled list.
  */
 data class DigitalGame(
     val id: String,
@@ -18,6 +19,7 @@ data class DigitalGame(
     val iconKey: String,
     val minAge: Int,
     val maxAge: Int,
+    val iconUrl: String? = null,
 ) {
     companion object {
         /** A [maxAge] of 99 means the game has no upper age. */
