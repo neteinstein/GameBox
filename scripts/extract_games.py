@@ -228,10 +228,14 @@ def parse_chapters(root: Node) -> dict:
 
 
 # Source categories GameBox leaves out of the app (still in docs/source, so --check stays honest).
-# "bachelor-olympics" is the Bachelor Parties section: adult/drinking games, not shipped.
-EXCLUDED_CATEGORIES = {"bachelor-olympics"}
-SOURCE_GAMES = 365  # games on the source page, before exclusions
-EXCLUDED_GAMES = 39  # games in EXCLUDED_CATEGORIES
+# Empty since the site split its guide in two (2026-12): the adult/drinking games that used to be
+# the "bachelor-olympics" section of /games now live on their own page, /adult-games, which this
+# script does not read. They stay out of the app as they always have — by not being a source at
+# all, rather than by being filtered out here. Keep the mechanism: a future all-ages page could
+# again carry a category the app should skip.
+EXCLUDED_CATEGORIES: set[str] = set()
+SOURCE_GAMES = 346  # games on the source page, before exclusions
+EXCLUDED_GAMES = 0  # games in EXCLUDED_CATEGORIES
 APP_GAMES = SOURCE_GAMES - EXCLUDED_GAMES
 
 

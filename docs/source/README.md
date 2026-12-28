@@ -9,4 +9,4 @@ These files are **snapshots of the pages the app's content comes from**. They ar
 | `my-games.en.html` | https://www.pedrovicente.pt/my-games | `feature/digital/.../data/DigitalGameCatalog.kt` (copied by hand: "Educational Games" + "Festivity Games") |
 | `my-games.pt.html` | https://www.pedrovicente.pt/pt/my-games | same, Portuguese descriptions |
 
-Snapshot date: 2026-11-22. To refresh, follow `.claude/skills/refresh-game-catalog/SKILL.md`.
+Snapshot date: 2026-12-28. To refresh, follow `.claude/skills/refresh-game-catalog/SKILL.md`.

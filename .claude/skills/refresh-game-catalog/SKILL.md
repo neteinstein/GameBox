@@ -28,7 +28,11 @@ python3 scripts/extract_games.py --check
 ```
 
 The script asserts:
-- 365 games per language in the source, of which the `EXCLUDED_CATEGORIES` (the "Bachelor parties" section, 39 games) are dropped, leaving 326 in the app (update `SOURCE_GAMES`/`EXCLUDED_GAMES` only if the site really gained or lost games, and say so)
+- 346 games per language in the source, all of which ship (`EXCLUDED_CATEGORIES` is empty — update
+  `SOURCE_GAMES`/`EXCLUDED_GAMES` only if the site really gained or lost games, and say so). The
+  adult/drinking games are no longer among them: since 2026-12 the site keeps them on its own
+  page, <https://www.pedrovicente.pt/adult-games>, which this skill deliberately does not fetch,
+  so they stay out of the app without being filtered
 - the same ids and order in EN and PT
 - the same optional fields present in both languages
 - a title, group, age, duration, where, rules and an image for every game
