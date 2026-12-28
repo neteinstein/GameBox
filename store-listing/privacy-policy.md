@@ -29,7 +29,7 @@ any time in your system settings, and a grown-up can then check the answer inste
 
 ## Network access
 
-The 326 in-person games are bundled in the app and work offline. The digital games come with a
+The 346 in-person games are bundled in the app and work offline. The digital games come with a
 copy in the app too, so they also play offline. The app goes online only to:
 
 - **Load game illustrations** from `www.pedrovicente.pt`, the site the games come from.

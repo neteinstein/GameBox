@@ -70,7 +70,7 @@ class AppModuleTest {
         runTest {
             val inPerson =
                 object : InPersonGameRepository {
-                    override suspend fun categories() = listOf(Category("a", "", "", "", "", 129), Category("b", "", "", "", "", 197))
+                    override suspend fun categories() = listOf(Category("a", "", "", "", "", 149), Category("b", "", "", "", "", 197))
 
                     override suspend fun games() = emptyList<org.neteinstein.gamebox.core.model.InPersonGame>()
 
@@ -87,7 +87,7 @@ class AppModuleTest {
                         SettingsDigitalCatalogCache(MapSettings()),
                     ),
                 )
-            assertEquals(326, provider.inPersonCount())
+            assertEquals(346, provider.inPersonCount())
             assertEquals(6, provider.digitalCount())
         }
 }

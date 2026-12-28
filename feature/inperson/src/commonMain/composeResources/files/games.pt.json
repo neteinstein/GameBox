@@ -5478,6 +5478,478 @@
       "pairs": false,
       "needsMaterials": true
      }
+    },
+    {
+     "id": "race-to-100",
+     "number": 130,
+     "title": "Corrida até 100",
+     "originalTitle": "The best game we've EVER played (EN)",
+     "group": "4 a 10 jogadores",
+     "age": "7+",
+     "duration": "10 a 20 min",
+     "where": "Interior (à volta de uma mesa)",
+     "goal": "Ser o primeiro a escrever todos os números de 1 a 100 na tua folha — tendo a caneta na mão só uns segundos de cada vez.",
+     "materials": [
+      "1 folha de papel por jogador",
+      "1 caneta (só uma, para todos)",
+      "2 dados"
+     ],
+     "setup": [
+      "Todos se sentam à volta da mesa com a sua folha à frente.",
+      "Põe a caneta no meio e dá os dois dados a um jogador."
+     ],
+     "rules": [
+      "Os jogadores lançam os dois dados à vez, à volta da mesa, o mais depressa que conseguirem.",
+      "Quem tirar uma dupla agarra a caneta e começa a escrever 1, 2, 3… na sua folha.",
+      "Os outros continuam a lançar os dados sem parar — não esperam.",
+      "Assim que outra pessoa tirar uma dupla, a caneta passa para ela e quem estava a escrever tem de parar, mesmo a meio de um número.",
+      "Da próxima vez que apanhares a caneta, continuas de onde ficaste, nunca do princípio.",
+      "Ganha o primeiro jogador a chegar a 100."
+     ],
+     "variations": [
+      "Jogo mais curto: corrida até 50, que demora uns dez minutos.",
+      "Versão mais cruel: quem tira a dupla tem de dar a volta à mesa para ir buscar a caneta a quem está a escrever, que continua a escrever até ele chegar.",
+      "Com um duplo um, toda a gente passa a folha ao jogador à sua direita e continua com os números de outra pessoa.",
+      "Adolescentes e avós jogam este tão a sério como os mais pequenos — não exige jeito nenhum."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dhb1pittHjD/",
+       "label": "@life_with_lynds"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/race-to-100.qIW6u_rA_1ab1ho.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 7,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "turn-around-without-spilling",
+     "number": 131,
+     "title": "Dar a Volta sem Entornar",
+     "originalTitle": "The turn around challenge without spilling what's in your cup (EN)",
+     "group": "2 ou mais jogadores de cada vez",
+     "age": "10+",
+     "duration": "1 a 2 min por ronda",
+     "where": "Interior (chão, com espaço para rolar)",
+     "goal": "Sentar no chão, dar uma volta completa e voltar a levantar, sem entornar uma gota.",
+     "materials": [
+      "1 copo por jogador, cheio de água (ou do que estiverem a beber)",
+      "Um tapete ou uma manta, para ninguém se magoar"
+     ],
+     "setup": [
+      "Abrir espaço no meio da sala e pôr o tapete.",
+      "Os jogadores sentam-se no chão, de pernas esticadas à frente, cada um com um copo cheio."
+     ],
+     "rules": [
+      "Ao sinal, cada jogador tem de dar 360° no lugar — rolando por cima do ombro, por cima das pernas, como conseguir.",
+      "O copo fica numa mão o tempo todo e nunca pode ser pousado.",
+      "A mão livre pode apoiar-se no chão.",
+      "Entornar não elimina ninguém — mas no fim ganha o copo mais cheio.",
+      "Se dois copos ficarem igualmente cheios, ganha o jogador mais rápido."
+     ],
+     "variations": [
+      "Enche os copos até cima e ninguém passa sem entornar.",
+      "A pares: os parceiros dão o braço e viram ao mesmo tempo.",
+      "No verão, ao ar livre, joga-se com copos de água e deixa-se toda a gente encharcar.",
+      "Os jogadores mais velhos podem fazê-lo de joelhos em vez de sentados, o que é bem melhor para as costas."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DhEuS3JRCp6/",
+       "label": "@touchby_angel"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/turn-around-without-spilling.C7yJk2Fn_ZH4ogX.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 10,
+      "maxPlayers": 2,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "stand-up-cup-challenge",
+     "number": 132,
+     "title": "Levantar com o Copo",
+     "originalTitle": "Stand up cup challenge (EN)",
+     "group": "2 a 6 jogadores de cada vez",
+     "age": "6+",
+     "duration": "1 min por ronda",
+     "where": "Interior",
+     "goal": "Passar de deitado no chão a de pé, com um copo em equilíbrio na cara.",
+     "materials": [
+      "1 copo de plástico por jogador"
+     ],
+     "setup": [
+      "Os jogadores deitam-se de costas no chão, lado a lado.",
+      "Coloca um copo virado ao contrário na testa ou no queixo de cada jogador."
+     ],
+     "rules": [
+      "Ao sinal, os jogadores têm de se pôr de pé.",
+      "As mãos podem apoiar-se no chão, mas nunca podem tocar no copo.",
+      "Se o copo cair, deita-te outra vez e recomeça.",
+      "Ganha o primeiro jogador que ficar de pé com o copo ainda na cara."
+     ],
+     "variations": [
+      "Mais difícil: põe um pouco de água no copo.",
+      "Muito mais difícil: mãos atrás das costas o tempo todo.",
+      "Estafeta: depois de de pé, deita-te outra vez e passa o copo ao colega seguinte sem usar as mãos."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dg7V2k9hRD0/",
+       "label": "@ourfamilysoup"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/stand-up-cup-challenge.C988D0SB_Z21JPE4.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 6,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "flashback-faceoff",
+     "number": 133,
+     "title": "Duelo de Recordações",
+     "originalTitle": "Flashback Faceoff (EN)",
+     "group": "6 a 20 jogadores, em 2 equipas",
+     "age": "8+",
+     "duration": "10 a 15 min",
+     "where": "Interior (uma mesa comprida)",
+     "goal": "Pôr cada fotografia de família no ano em que foi tirada, mais depressa do que a outra equipa.",
+     "materials": [
+      "Um rolo de papel kraft para cobrir a mesa (ou uma folha comprida de papel)",
+      "Um marcador grosso",
+      "2 conjuntos impressos das mesmas 10 a 15 fotografias de família, de anos diferentes"
+     ],
+     "setup": [
+      "Cobre a mesa com o papel e desenha uma fila de quadrados de cada lado, um por ano (2015, 2016, 2017…).",
+      "Baralha as fotografias de cada equipa e põe-nas viradas para baixo no fim da sua fila.",
+      "Cada equipa alinha-se do seu lado da mesa."
+     ],
+     "rules": [
+      "Ao sinal, as duas equipas viram as fotografias e colocam cada uma no quadrado do ano em que acham que foi tirada.",
+      "A equipa toda pode falar, discutir e trocar as fotografias à vontade.",
+      "Quando uma equipa acha que acabou, grita «feito!» e todos tiram as mãos da mesa.",
+      "Confere as respostas ano a ano: 1 ponto por cada fotografia no quadrado certo.",
+      "Ganha a equipa com mais pontos; em caso de empate, ganha a mais rápida."
+     ],
+     "variations": [
+      "Mistura fotografias dos avós em novos — ninguém acerta nessas.",
+      "Mais fácil para os mais novos: usa estações ou idades («quando eu tinha 5 anos») em vez de anos.",
+      "Guarda o papel no fim — acaba por ser uma linha do tempo da família, feita à mão.",
+      "Faz equipas com idades misturadas, para que cada uma tenha alguém que se lembre das fotografias antigas."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DgUGtTduWMk/",
+       "label": "@livingwithlady"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/flashback-faceoff.D7qmlwUU_Z1X8Vse.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 8,
+      "maxPlayers": 20,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "human-christmas-tree",
+     "number": 134,
+     "title": "Árvore de Natal Humana",
+     "originalTitle": "Human Christmas Tree (EN)",
+     "group": "6 a 15 jogadores, em equipas de 3",
+     "age": "6+",
+     "duration": "2 a 3 min por ronda",
+     "where": "Interior",
+     "goal": "Construir a torre de copos mais alta que conseguirem — em cima de um colega de equipa.",
+     "materials": [
+      "Uma pilha grande de copos de plástico (30 ou mais por equipa)",
+      "Um banco ou uma mesa baixa para a pilha"
+     ],
+     "setup": [
+      "Põe todos os copos no meio da sala, em cima do banco.",
+      "Cada equipa escolhe um jogador para ser a árvore. Fica quieto, de braços abertos."
+     ],
+     "rules": [
+      "Ao sinal, os outros colegas correm até à pilha, tiram copos e equilibram-nos na sua árvore.",
+      "Os copos vão para a cabeça, os ombros, os braços, as mãos — para onde se aguentarem.",
+      "Só se pode transportar um copo de cada vez.",
+      "A árvore não pode segurar nenhum copo nem mexer os pés.",
+      "Ao fim de dois minutos, conta os copos que ficaram em cada árvore. Ganha quem tiver mais."
+     ],
+     "variations": [
+      "Os copos que caem voltam para a pilha, não para a árvore.",
+      "Mais difícil: a árvore segura um copo de água em cada mão.",
+      "Acaba com uma fotografia de todas as árvores lado a lado, antes de desabarem."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dgf0QQVJg-W/",
+       "label": "@totorolab.miami"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/human-christmas-tree.DjrMiB5t_Zh5xVj.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 15,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "cup-knockdown",
+     "number": 135,
+     "title": "Derrubar os Copos",
+     "originalTitle": "Cup Knockdown (EN)",
+     "group": "4 a 12 jogadores",
+     "age": "6+",
+     "duration": "2 a 4 min por ronda",
+     "where": "Interior (uma sala grande)",
+     "goal": "Derrubar todos os copos da sala com uma esparguete de espuma — antes da outra equipa.",
+     "materials": [
+      "1 esparguete de piscina por jogador (ou um jornal enrolado)",
+      "30 a 50 copos de plástico"
+     ],
+     "setup": [
+      "Põe os copos de pé por todo o chão, espalhados pela sala.",
+      "Divide o grupo em duas equipas e dá uma esparguete a cada jogador.",
+      "Cada equipa fica com uma cor de copo para defender, se tiveres duas cores."
+     ],
+     "rules": [
+      "Ao sinal, os jogadores correm pela sala a derrubar os copos da outra equipa com a esparguete.",
+      "Podes voltar a pôr os teus copos de pé — mas só com a esparguete, nunca com as mãos.",
+      "Ninguém pode tocar noutro jogador, só nos copos.",
+      "Ao fim de dois minutos, pára: ganha a equipa com mais copos seus ainda de pé."
+     ],
+     "variations": [
+      "Só com uma cor: toda a gente derruba, e ganha quem derrubar mais.",
+      "Baixa as luzes e põe uma lanterna a um canto — fica muito melhor.",
+      "Os mais novos jogam sem equipas, simplesmente a limpar a sala o mais depressa que conseguirem."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dgf0QQVJg-W/",
+       "label": "@totorolab.miami"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/cup-knockdown.BvD4WhmR_uJAxq.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 12,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "gift-wrap-challenge",
+     "number": 136,
+     "title": "Desafio do Papel de Embrulho",
+     "originalTitle": "Gift Wrap Challenge (EN)",
+     "group": "2 a 6 jogadores de cada vez",
+     "age": "6+",
+     "duration": "2 min por ronda",
+     "where": "Interior",
+     "goal": "Desenrolar um rolo inteiro de papel de embrulho pelo chão só com os pés, sentado numa cadeira.",
+     "materials": [
+      "1 rolo de papel de embrulho por jogador",
+      "1 cadeira por jogador"
+     ],
+     "setup": [
+      "Alinha as cadeiras a uma ponta da sala, viradas para um troço de chão livre.",
+      "Põe um rolo de papel de embrulho fechado aos pés de cada jogador."
+     ],
+     "rules": [
+      "Os jogadores sentam-se na cadeira e mantêm as mãos no assento o tempo todo.",
+      "Ao sinal, usam só os pés para desenrolar o papel para longe, pelo chão.",
+      "Se o papel rasgar, continua de onde partiu.",
+      "Ganha o primeiro a desenrolar o rolo todo, com o tubo vazio no chão."
+     ],
+     "variations": [
+      "Mais suave para o papel: ganha o primeiro a chegar a uma linha marcada com fita no chão.",
+      "A pares: um desenrola com os pés enquanto o outro embrulha uma caixa atrás.",
+      "Guarda o papel desenrolado — continua a servir muito bem para embrulhar presentes."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dgf0QQVJg-W/",
+       "label": "@totorolab.miami"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/gift-wrap-challenge.BxDVqsPu_Z2omJmk.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 6,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "christmas-touchdown",
+     "number": 137,
+     "title": "Touchdown de Natal",
+     "originalTitle": "Christmas Touchdown (EN)",
+     "group": "4 a 12 jogadores, a pares",
+     "age": "8+",
+     "duration": "1 min por par",
+     "where": "Interior (chão liso)",
+     "goal": "Ser empurrado pelo chão como um carrinho de mão e empurrar o copo para lá da linha.",
+     "materials": [
+      "1 copo de plástico",
+      "Fita de pintor para a linha"
+     ],
+     "setup": [
+      "Marca uma linha no chão com fita e põe o copo a uns dois metros à frente dela.",
+      "Cada par começa atrás da linha: um jogador sobre as mãos, o outro a segurar-lhe os tornozelos."
+     ],
+     "rules": [
+      "Ao sinal, o jogador de pé empurra o parceiro pelos tornozelos, estilo carrinho de mão.",
+      "O jogador que vai sobre as mãos tem de empurrar o copo para lá da linha do fundo — com a cabeça, o ombro ou uma mão.",
+      "Se o par se desfizer, volta para trás da linha de partida e recomeça.",
+      "Cronometra cada par. Ganha o mais rápido."
+     ],
+     "variations": [
+      "Cinco copos em fila, todos para passar, transforma-o numa corrida a sério.",
+      "Meias num chão de madeira transformam-no num escorrega — divertido, e uma razão para tirar os móveis primeiro.",
+      "Troquem de papéis entre rondas, para os dois serem empurrados."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DeHo6GCAEIx/",
+       "label": "@kidsguidenyc"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/christmas-touchdown.CiMrT6X-_ZnCtrQ.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 8,
+      "maxPlayers": 12,
+      "pairs": true,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "bow-blaster",
+     "number": 138,
+     "title": "Caça aos Laços",
+     "originalTitle": "Bow Blaster (EN)",
+     "group": "4 a 10 jogadores",
+     "age": "6+",
+     "duration": "2 min por ronda",
+     "where": "Interior",
+     "goal": "Fazer cair todos os laços autocolantes dos outros jogadores, usando só um pano de cozinha.",
+     "materials": [
+      "5 laços autocolantes de presente por jogador",
+      "1 pano de cozinha ou pano pequeno por jogador"
+     ],
+     "setup": [
+      "Cada jogador cola cinco laços na própria roupa — costas, ombros, mangas, onde quiser.",
+      "Cada um pega num pano e espalham-se pela sala."
+     ],
+     "rules": [
+      "Ao sinal, os jogadores agitam o pano uns contra os outros para fazer saltar os laços.",
+      "Só o pano pode tocar noutro jogador — nunca a mão.",
+      "Um laço que cai no chão fica no chão. Não se pode voltar a colar.",
+      "Quem perder os cinco laços está fora.",
+      "Ganha o último jogador que ainda tiver um laço."
+     ],
+     "variations": [
+      "Equipas: laços vermelhos contra laços verdes, e conta-se o que sobra no fim.",
+      "Cola os laços onde são difíceis de defender — o meio das costas é o mais cruel.",
+      "Post-its funcionam tão bem como laços no resto do ano."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DeHo6GCAEIx/",
+       "label": "@kidsguidenyc"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/bow-blaster.CFhcOYlO_gXsrK.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "dont-drop-your-cup",
+     "number": 139,
+     "title": "Não Deixes Cair o Copo",
+     "originalTitle": "Don't drop your cup (EN)",
+     "group": "4 a 10 jogadores",
+     "age": "8+",
+     "duration": "3 a 5 min por ronda",
+     "where": "Interior (uma sala com espaço)",
+     "goal": "Fazer cair o copo da cabeça de todos os outros, mantendo o teu no lugar.",
+     "materials": [
+      "1 copo de plástico por jogador"
+     ],
+     "setup": [
+      "Abre espaço no meio da sala, longe de candeeiros e de tudo o que parta.",
+      "Cada jogador equilibra um copo virado ao contrário na cabeça."
+     ],
+     "rules": [
+      "Ao sinal, toda a gente tenta fazer cair os copos dos outros jogadores.",
+      "Podes usar as mãos, mas só no copo — nunca empurrar, puxar ou agarrar outro jogador.",
+      "Nunca podes tocar no teu próprio copo, nem para o endireitar.",
+      "Se o teu copo cair, estás fora e sais do meio.",
+      "Ganha o último jogador que ainda tiver o copo na cabeça."
+     ],
+     "variations": [
+      "Mais difícil: mãos atrás das costas, só podes usar o corpo e a cabeça.",
+      "Equipas: só podes derrubar os copos da outra cor.",
+      "Põe um pouco de água em cada copo e a sala esvazia-se muito mais depressa."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/De2LHN2C65t/",
+       "label": "@thewilliamsfam"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/dont-drop-your-cup.CBqvEai6_Z13DYPK.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 8,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
     }
    ],
    "shortTitle": "Família"
@@ -5490,7 +5962,7 @@
    "games": [
     {
      "id": "no-hands-cookie",
-     "number": 130,
+     "number": 140,
      "title": "Bolacha Sem Mãos",
      "originalTitle": "No Hands Cookie Challenge (EN)",
      "group": "Pares ou 3 a 6 jogadores",
@@ -5540,7 +6012,7 @@
     },
     {
      "id": "cookie-from-forehead-to-mouth",
-     "number": 131,
+     "number": 141,
      "title": "Bolacha da Testa à Boca",
      "originalTitle": "Brincadeira 3 (PT-BR)",
      "group": "Todos ao mesmo tempo",
@@ -5585,7 +6057,7 @@
     },
     {
      "id": "shake-off-the-sticky-notes",
-     "number": 132,
+     "number": 142,
      "title": "Shake It Off",
      "originalTitle": "Quien se quite todos los papelitos primero, gana (ES)",
      "group": "4 a 20 jogadores",
@@ -5633,7 +6105,7 @@
     },
     {
      "id": "touch-the-bottle-with-one-eye",
-     "number": 133,
+     "number": 143,
      "title": "Toca na Garrafa com Um Olho",
      "originalTitle": "New funny game unlocked (EN)",
      "group": "1 jogador de cada vez",
@@ -5678,7 +6150,7 @@
     },
     {
      "id": "catch-the-balloon",
-     "number": 134,
+     "number": 144,
      "title": "Apanha o Balão",
      "originalTitle": "Catch the balloon (EN)",
      "group": "2 a 10 jogadores",
@@ -5723,7 +6195,7 @@
     },
     {
      "id": "nose-dive",
-     "number": 135,
+     "number": 145,
      "title": "Nariz de Algodão",
      "originalTitle": null,
      "group": "1 a 4 jogadores de cada vez",
@@ -5766,7 +6238,7 @@
     },
     {
      "id": "balloon-waddle",
-     "number": 136,
+     "number": 146,
      "title": "Balão entre os Joelhos",
      "originalTitle": null,
      "group": "2 a 8 jogadores ao mesmo tempo, ou equipas em estafeta",
@@ -5805,7 +6277,7 @@
     },
     {
      "id": "find-the-worm",
-     "number": 137,
+     "number": 147,
      "title": "Minhocas no Chantilly",
      "originalTitle": null,
      "group": "2 a 6 jogadores ao mesmo tempo",
@@ -5849,7 +6321,7 @@
     },
     {
      "id": "bubble-battle",
-     "number": 138,
+     "number": 148,
      "title": "Bola de Sabão no Arco",
      "originalTitle": null,
      "group": "2 a 6 jogadores ao mesmo tempo",
@@ -5890,7 +6362,7 @@
     },
     {
      "id": "suck-it-up",
-     "number": 139,
+     "number": 149,
      "title": "Chupa os Chocolates",
      "originalTitle": null,
      "group": "2 a 4 jogadores ao mesmo tempo",
@@ -5932,7 +6404,7 @@
     },
     {
      "id": "flying-feather",
-     "number": 140,
+     "number": 150,
      "title": "Pena Voadora",
      "originalTitle": null,
      "group": "2 a 4 jogadores ao mesmo tempo",
@@ -5973,7 +6445,7 @@
     },
     {
      "id": "elephant-march",
-     "number": 141,
+     "number": 151,
      "title": "Marcha do Elefante",
      "originalTitle": null,
      "group": "1 a 3 jogadores ao mesmo tempo",
@@ -6015,7 +6487,7 @@
     },
     {
      "id": "pencil-flip",
-     "number": 142,
+     "number": 152,
      "title": "Lápis nas Costas da Mão",
      "originalTitle": null,
      "group": "1 a 4 jogadores ao mesmo tempo",
@@ -6052,7 +6524,7 @@
     },
     {
      "id": "build-a-unicorn",
-     "number": 143,
+     "number": 153,
      "title": "Chifre de Unicórnio",
      "originalTitle": null,
      "group": "Pares (2 a 4 pares ao mesmo tempo)",
@@ -6091,7 +6563,7 @@
     },
     {
      "id": "candy-stack",
-     "number": 144,
+     "number": 154,
      "title": "Doces no Pau de Gelado",
      "originalTitle": null,
      "group": "2 a 4 jogadores ao mesmo tempo",
@@ -6131,7 +6603,7 @@
     },
     {
      "id": "wanna-spoon",
-     "number": 145,
+     "number": 155,
      "title": "Colher na Boca",
      "originalTitle": null,
      "group": "2 a 4 jogadores ao mesmo tempo",
@@ -6172,7 +6644,7 @@
     },
     {
      "id": "party-hat-stack",
-     "number": 146,
+     "number": 156,
      "title": "Torre de Chapéus",
      "originalTitle": null,
      "group": "2 a 4 jogadores ao mesmo tempo",
@@ -6211,7 +6683,7 @@
     },
     {
      "id": "sweet-potato-roll",
-     "number": 147,
+     "number": 157,
      "title": "Batata-Doce com o Nariz",
      "originalTitle": null,
      "group": "2 a 4 jogadores ao mesmo tempo",
@@ -6251,7 +6723,7 @@
     },
     {
      "id": "cotton-ball-race",
-     "number": 148,
+     "number": 158,
      "title": "Algodão com Língua da Sogra",
      "originalTitle": null,
      "group": "2 a 4 jogadores ao mesmo tempo",
@@ -6293,7 +6765,7 @@
     },
     {
      "id": "spin-doctor",
-     "number": 149,
+     "number": 159,
      "title": "Moeda a Rodar",
      "originalTitle": null,
      "group": "Pares",
@@ -6334,7 +6806,7 @@
     },
     {
      "id": "hangover",
-     "number": 150,
+     "number": 160,
      "title": "Cabides Pendurados",
      "originalTitle": null,
      "group": "1 jogador de cada vez",
@@ -6375,7 +6847,7 @@
     },
     {
      "id": "go-the-distance",
-     "number": 151,
+     "number": 161,
      "title": "Bola na Fita Métrica",
      "originalTitle": null,
      "group": "1 jogador de cada vez",
@@ -6417,7 +6889,7 @@
     },
     {
      "id": "caddy-stack",
-     "number": 152,
+     "number": 162,
      "title": "Torre de Bolas de Golfe",
      "originalTitle": null,
      "group": "1 a 4 jogadores ao mesmo tempo",
@@ -6457,7 +6929,7 @@
     },
     {
      "id": "bobble-head",
-     "number": 153,
+     "number": 163,
      "title": "Cabeça Abanadora",
      "originalTitle": null,
      "group": "1 a 4 jogadores ao mesmo tempo",
@@ -6497,7 +6969,7 @@
     },
     {
      "id": "cantagious",
-     "number": 154,
+     "number": 164,
      "title": "Troca de Latas",
      "originalTitle": null,
      "group": "1 jogador de cada vez",
@@ -6538,7 +7010,7 @@
     },
     {
      "id": "fist-or-palm",
-     "number": 155,
+     "number": 165,
      "title": "Punho ou Palma",
      "originalTitle": null,
      "group": "2 a 6 jogadores, à vez",
@@ -6582,7 +7054,7 @@
     },
     {
      "id": "santas-balloon-lift",
-     "number": 156,
+     "number": 166,
      "title": "Balão do Pai Natal",
      "originalTitle": null,
      "group": "2 a 6 jogadores ao mesmo tempo",
@@ -6626,7 +7098,7 @@
     },
     {
      "id": "blow-the-cup",
-     "number": 157,
+     "number": 167,
      "title": "Copo a Sopro",
      "originalTitle": null,
      "group": "1 a 4 jogadores ao mesmo tempo",
@@ -6667,7 +7139,7 @@
     },
     {
      "id": "blow-the-ball",
-     "number": 158,
+     "number": 168,
      "title": "Bola ao Sopro",
      "originalTitle": null,
      "group": "1 a 4 jogadores ao mesmo tempo",
@@ -6707,7 +7179,7 @@
     },
     {
      "id": "marshmallow-toss",
-     "number": 159,
+     "number": 169,
      "title": "Chapéu de Gomas",
      "originalTitle": null,
      "group": "Pares",
@@ -6749,7 +7221,7 @@
     },
     {
      "id": "donut-on-a-string",
-     "number": 160,
+     "number": 170,
      "title": "Bola de Berlim Pendurada",
      "originalTitle": null,
      "group": "2 a 6 jogadores ao mesmo tempo",
@@ -6790,7 +7262,7 @@
     },
     {
      "id": "spoon-balance",
-     "number": 161,
+     "number": 171,
      "title": "Colher no Nariz",
      "originalTitle": null,
      "group": "Todos ao mesmo tempo",
@@ -6827,7 +7299,7 @@
     },
     {
      "id": "book-on-head",
-     "number": 162,
+     "number": 172,
      "title": "Livro na Cabeça",
      "originalTitle": null,
      "group": "2 a 6 jogadores ao mesmo tempo ou equipas em estafeta",
@@ -6867,7 +7339,7 @@
     },
     {
      "id": "egg-and-spoon-race",
-     "number": 163,
+     "number": 173,
      "title": "Corrida do Ovo na Colher",
      "originalTitle": null,
      "group": "2 a 8 jogadores ao mesmo tempo",
@@ -6907,7 +7379,7 @@
     },
     {
      "id": "cup-pyramid-walk",
-     "number": 164,
+     "number": 174,
      "title": "Pirâmide em Viagem",
      "originalTitle": null,
      "group": "1 a 4 jogadores",
@@ -6947,7 +7419,7 @@
     },
     {
      "id": "spaghetti-pick-up",
-     "number": 165,
+     "number": 175,
      "title": "Esparguete Pescador",
      "originalTitle": null,
      "group": "1 a 4 jogadores ao mesmo tempo",
@@ -6989,7 +7461,7 @@
     },
     {
      "id": "dizzy-line",
-     "number": 166,
+     "number": 176,
      "title": "Tonto em Linha Reta",
      "originalTitle": null,
      "group": "1 jogador de cada vez",
@@ -7028,7 +7500,7 @@
     },
     {
      "id": "pass-the-orange",
-     "number": 167,
+     "number": 177,
      "title": "Passa a Laranja",
      "originalTitle": null,
      "group": "Equipas de 5 a 10",
@@ -7067,7 +7539,7 @@
     },
     {
      "id": "cereal-box-challenge",
-     "number": 168,
+     "number": 178,
      "title": "Desafio da Caixa de Cereais",
      "originalTitle": null,
      "group": "3 a 15 jogadores, um de cada vez",
@@ -7107,7 +7579,7 @@
     },
     {
      "id": "toothpick-mint-relay",
-     "number": 169,
+     "number": 179,
      "title": "Estafeta da Pastilha no Palito",
      "originalTitle": null,
      "group": "Equipas de 5 a 10",
@@ -7148,7 +7620,7 @@
     },
     {
      "id": "ice-cube-race",
-     "number": 170,
+     "number": 180,
      "title": "Corrida do Cubo de Gelo",
      "originalTitle": null,
      "group": "2 a 10 jogadores ao mesmo tempo",
@@ -7187,7 +7659,7 @@
     },
     {
      "id": "thumb-wrestling",
-     "number": 171,
+     "number": 181,
      "title": "Torneio de Luta de Polegares",
      "originalTitle": null,
      "group": "Pares (em torneio para grupos)",
@@ -7226,7 +7698,7 @@
     },
     {
      "id": "hot-hands",
-     "number": 172,
+     "number": 182,
      "title": "Mãos Quentes",
      "originalTitle": null,
      "group": "Pares",
@@ -7264,7 +7736,7 @@
     },
     {
      "id": "sock-wrestling",
-     "number": 173,
+     "number": 183,
      "title": "Luta das Meias",
      "originalTitle": null,
      "group": "Pares, ou 4 a 10 jogadores ao mesmo tempo",
@@ -7304,7 +7776,7 @@
     },
     {
      "id": "broom-balance",
-     "number": 174,
+     "number": 184,
      "title": "Vassoura em Equilíbrio",
      "originalTitle": null,
      "group": "2 a 10 jogadores ao mesmo tempo",
@@ -7344,7 +7816,7 @@
     },
     {
      "id": "keepy-uppy",
-     "number": 175,
+     "number": 185,
      "title": "Toques na Bola",
      "originalTitle": null,
      "group": "1 a 10 jogadores ao mesmo tempo",
@@ -7383,7 +7855,7 @@
     },
     {
      "id": "elbow-coin-catch",
-     "number": 176,
+     "number": 186,
      "title": "Moedas no Cotovelo",
      "originalTitle": null,
      "group": "1 a 6 jogadores ao mesmo tempo",
@@ -7422,7 +7894,7 @@
     },
     {
      "id": "paper-football",
-     "number": 177,
+     "number": 187,
      "title": "Futebol de Papel",
      "originalTitle": null,
      "group": "Pares (em torneio para grupos)",
@@ -7460,6 +7932,249 @@
       "pairs": true,
       "needsMaterials": true
      }
+    },
+    {
+     "id": "blow-the-fish-to-the-pan",
+     "number": 188,
+     "title": "Sopra o Peixe para a Frigideira",
+     "originalTitle": "Filipino Christmas party game (EN)",
+     "group": "2 a 6 jogadores de cada vez",
+     "age": "6+",
+     "duration": "2 a 3 min por ronda",
+     "where": "Interior (chão liso)",
+     "goal": "Soprar um peixe de papel pelo chão até dentro da frigideira — sem mãos.",
+     "materials": [
+      "1 peixe de papel por jogador, recortado de uma folha (uns 15 cm)",
+      "1 frigideira por jogador",
+      "1 prato por jogador, como marca de partida"
+     ],
+     "setup": [
+      "Põe as frigideiras no chão em fila, a uns três metros da partida.",
+      "Põe o prato de cada jogador na partida, com o seu peixe de papel em cima.",
+      "Os jogadores põem-se de gatas atrás do prato."
+     ],
+     "rules": [
+      "Ao sinal, os jogadores sopram o peixe pelo chão em direção à frigideira.",
+      "As mãos podem estar no chão, mas nunca podem tocar no peixe nem na frigideira.",
+      "O peixe tem de ficar completamente dentro da frigideira.",
+      "Se o soprares para lá da frigideira, tens de o soprar de volta.",
+      "Ganha o primeiro peixe a entrar na frigideira."
+     ],
+     "variations": [
+      "Recorta o peixe com a cauda larga — desliza muito melhor.",
+      "Estafeta: quatro peixes por equipa, um jogador de cada vez.",
+      "Funciona em chão de mosaico ou madeira. Em alcatifa o peixe não anda.",
+      "É um clássico das festas de Natal filipinas, onde se joga com a família toda no chão ao mesmo tempo."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DhLU5ntTcWM/",
+       "label": "@aldrindelcarmen_"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/blow-the-fish-to-the-pan.CscmxjaJ_fnrhX.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 6,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "card-in-the-flour",
+     "number": 189,
+     "title": "A Carta na Farinha",
+     "originalTitle": "Easy party game (EN)",
+     "group": "4 a 10 jogadores",
+     "age": "8+",
+     "duration": "5 a 10 min",
+     "where": "Interior (cozinha — suja tudo)",
+     "goal": "Cortar farinha por baixo da carta sem ser quem a deixa cair.",
+     "materials": [
+      "1 pacote de farinha",
+      "1 tabuleiro fundo",
+      "1 carta de jogar",
+      "1 faca sem corte"
+     ],
+     "setup": [
+      "Despeja a farinha no tabuleiro e aperta-a num monte firme.",
+      "Espeta a carta de pé no topo do monte.",
+      "Os jogadores ficam à volta do tabuleiro."
+     ],
+     "rules": [
+      "Os jogadores cortam à vez um pedaço de farinha com a faca e tiram-no do tabuleiro.",
+      "Podes cortar onde quiseres, desde que a carta fique de pé.",
+      "O jogador cujo corte fizer cair a carta tem de a apanhar da farinha com a boca — mãos atrás das costas.",
+      "Volta a juntar a farinha num monte, põe a carta de pé outra vez e continua."
+     ],
+     "variations": [
+      "Tem uma toalha à mão, e joga num sítio que se possa varrer.",
+      "Tira uma fotografia no momento em que levantam a cara — é mesmo para isso que se joga.",
+      "Com crianças pequenas, usa uma bolacha em vez de uma carta e deixa-os comê-la.",
+      "Quem usa óculos deve tirá-los primeiro."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DdsQe3Tp5zE/",
+       "label": "@beccabrightly"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/card-in-the-flour.CDkNeU2__5Mpa1.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 8,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "mouthful-of-flour",
+     "number": 190,
+     "title": "Boca Cheia de Farinha",
+     "originalTitle": "Un ağzında gülmeme oyunu (TR)",
+     "group": "3 a 8 jogadores",
+     "age": "10+",
+     "duration": "3 a 5 min por ronda",
+     "where": "Interior (num sítio que se possa varrer) ou exterior",
+     "goal": "Aguentar a boca cheia de farinha sem rir, enquanto todos tentam fazer-te rir.",
+     "materials": [
+      "1 pacote de farinha",
+      "1 colher"
+     ],
+     "setup": [
+      "Os jogadores põem-se em fila, virados para o grupo.",
+      "Dá a cada um uma colher cheia de farinha, para segurar na boca sem engolir."
+     ],
+     "rules": [
+      "O resto do grupo tem um minuto para os fazer rir — caretas, piadas, dançar, tudo menos tocar-lhes.",
+      "Quem se rir cospe a farinha e está fora.",
+      "Engolir a farinha ou cuspi-la de propósito também elimina.",
+      "Ganha o último jogador que ainda tiver a boca cheia."
+     ],
+     "variations": [
+      "Põe os jogadores virados uns para os outros — são o pior inimigo um do outro.",
+      "Açúcar em pó sabe muito melhor do que farinha e funciona igual.",
+      "Água na boca é a versão suave, para os mais novos.",
+      "Joga ao ar livre ou num chão que se possa varrer — a farinha vai para todo o lado."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DbSab8ti3Ui/",
+       "label": "@hndekc35"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/mouthful-of-flour.DOKh81vC_2nlpID.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": true,
+      "minAge": 10,
+      "maxPlayers": 8,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "bottle-on-a-straw",
+     "number": 191,
+     "title": "A Garrafa na Palhinha",
+     "originalTitle": "Juego de la pajita y la botella (ES)",
+     "group": "2 a 10 jogadores, um de cada vez",
+     "age": "8+",
+     "duration": "1 min por jogador",
+     "where": "Interior (uma mesa)",
+     "goal": "Levantar uma garrafa vazia da mesa com uma palhinha presa na boca.",
+     "materials": [
+      "1 garrafa de plástico vazia",
+      "1 palhinha por jogador",
+      "1 mesa"
+     ],
+     "setup": [
+      "Põe a garrafa vazia de pé, perto da borda da mesa.",
+      "Dobra a ponta de cada palhinha num pequeno gancho."
+     ],
+     "rules": [
+      "O jogador segura a palhinha na boca, mãos atrás das costas.",
+      "Tem de enganchar a palhinha por baixo do anel do gargalo e levantar a garrafa da mesa.",
+      "A garrafa tem de ficar no ar durante três segundos para contar.",
+      "Deixar cair a garrafa ou tocar-lhe com algo que não a palhinha acaba a tentativa.",
+      "Cada um tem três tentativas; ganha quem o fizer mais depressa."
+     ],
+     "variations": [
+      "Uma garrafa de refrigerante tem o melhor anel por baixo da cápsula.",
+      "Mais difícil: põe um pouco de água na garrafa.",
+      "Estafeta: passa a garrafa de palhinha em palhinha sem mãos."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Ddy_r4_KgFM/",
+       "label": "@mgames_experience"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/bottle-on-a-straw.CaST_L5x_2bsnpt.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 8,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "keep-the-paper-up",
+     "number": 192,
+     "title": "Segura o Papel na Parede",
+     "originalTitle": "Who can keep the paper up the longest? (EN)",
+     "group": "2 a 10 jogadores, um de cada vez",
+     "age": "6+",
+     "duration": "1 min por jogador",
+     "where": "Interior (uma parede lisa)",
+     "goal": "Manter uma folha de papel contra a parede só com o sopro, o máximo de tempo que conseguires.",
+     "materials": [
+      "1 folha A4 por jogador",
+      "Um cronómetro (o telemóvel serve)"
+     ],
+     "setup": [
+      "Escolhe um troço de parede liso e limpo.",
+      "Um jogador fica com o cronómetro e anuncia o tempo."
+     ],
+     "rules": [
+      "O jogador segura a folha encostada à parede com uma mão.",
+      "Começa a soprar contra o papel e depois tira a mão — o cronómetro arranca aí.",
+      "Só o sopro pode segurar o papel. Sem mãos, sem corpo, sem encostar.",
+      "O cronómetro pára no momento em que o papel sai da parede.",
+      "Ganha o tempo mais longo."
+     ],
+     "variations": [
+      "A maioria aguenta dois ou três segundos. Acima de cinco é notável.",
+      "Mais difícil: uma folha maior, ou uma folha de jornal.",
+      "A pares: dois jogadores, uma folha, a soprar ao mesmo tempo.",
+      "Agachar um pouco funciona melhor do que estar direito — o que importa é o ângulo do sopro."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DfPbG63odtW/",
+       "label": "@toocooltobecruel"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/keep-the-paper-up.BlzND2L-_ems8k.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
     }
    ],
    "shortTitle": "Sem mãos e destreza"
@@ -7472,7 +8187,7 @@
    "games": [
     {
      "id": "guess-by-the-noises-duo-edition",
-     "number": 178,
+     "number": 193,
      "title": "Adivinha com Barulhos (Versão Dupla)",
      "originalTitle": "THE funniest game in history – duo edition (EN)",
      "group": "6 a 20 jogadores (2 adivinham)",
@@ -7519,7 +8234,7 @@
     },
     {
      "id": "dolphin-training",
-     "number": 179,
+     "number": 194,
      "title": "Treino de Golfinhos",
      "originalTitle": "Dolphin training game (EN)",
      "group": "8 a 40 jogadores",
@@ -7566,7 +8281,7 @@
     },
     {
      "id": "find-your-herd",
-     "number": 180,
+     "number": 195,
      "title": "Encontra a tua Manada",
      "originalTitle": "Find Your Herd – Filipino parlor game (EN)",
      "group": "12 a 60 jogadores",
@@ -7617,7 +8332,7 @@
     },
     {
      "id": "crossed-hands-on-the-table",
-     "number": 181,
+     "number": 196,
      "title": "Mãos Cruzadas na Mesa",
      "originalTitle": "Chi ricorda questo gioco? (IT)",
      "group": "5 a 12 jogadores",
@@ -7663,7 +8378,7 @@
     },
     {
      "id": "minefield",
-     "number": 182,
+     "number": 197,
      "title": "Campo Minado",
      "originalTitle": null,
      "group": "Equipas de 2 (vários pares ao mesmo tempo)",
@@ -7706,7 +8421,7 @@
     },
     {
      "id": "charades",
-     "number": 183,
+     "number": 198,
      "title": "Mímica",
      "originalTitle": null,
      "group": "2 equipas de 3 ou mais",
@@ -7748,7 +8463,7 @@
     },
     {
      "id": "suitcase-packing",
-     "number": 184,
+     "number": 199,
      "title": "Vou de Viagem e Levo na Mala",
      "originalTitle": null,
      "group": "5 a 20 jogadores em roda",
@@ -7785,7 +8500,7 @@
     },
     {
      "id": "mr-president",
-     "number": 185,
+     "number": 200,
      "title": "Senhor Presidente",
      "originalTitle": null,
      "group": "1 jogador de cada vez, ou todos por escrito",
@@ -7825,7 +8540,7 @@
     },
     {
      "id": "name-dropper",
-     "number": 186,
+     "number": 201,
      "title": "Chuva de Famosos",
      "originalTitle": null,
      "group": "1 jogador de cada vez, ou todos por escrito",
@@ -7862,7 +8577,7 @@
     },
     {
      "id": "state-of-affairs",
-     "number": 187,
+     "number": 202,
      "title": "Capitais num Minuto",
      "originalTitle": null,
      "group": "Todos ao mesmo tempo, por escrito",
@@ -7902,7 +8617,7 @@
     },
     {
      "id": "name-that-tune",
-     "number": 188,
+     "number": 203,
      "title": "Adivinha a Música",
      "originalTitle": null,
      "group": "Grupos grandes, individualmente ou em equipas",
@@ -7941,7 +8656,7 @@
     },
     {
      "id": "toothpick-words",
-     "number": 189,
+     "number": 204,
      "title": "Palavras de Palitos",
      "originalTitle": null,
      "group": "2 a 6 jogadores ao mesmo tempo",
@@ -7981,7 +8696,7 @@
     },
     {
      "id": "rhyming-hats",
-     "number": 190,
+     "number": 205,
      "title": "Chapéu das Rimas",
      "originalTitle": null,
      "group": "2 a 4 jogadores ou equipas",
@@ -8022,7 +8737,7 @@
     },
     {
      "id": "word-shout",
-     "number": 191,
+     "number": 206,
      "title": "Grita Rimas",
      "originalTitle": null,
      "group": "1 jogador de cada vez",
@@ -8061,7 +8776,7 @@
     },
     {
      "id": "unscramble-race",
-     "number": 192,
+     "number": 207,
      "title": "Palavras Baralhadas",
      "originalTitle": null,
      "group": "Todos ao mesmo tempo, por escrito",
@@ -8101,7 +8816,7 @@
     },
     {
      "id": "pattern-palooza",
-     "number": 193,
+     "number": 208,
      "title": "Copia o Padrão",
      "originalTitle": null,
      "group": "2 a 4 jogadores ao mesmo tempo",
@@ -8142,7 +8857,7 @@
     },
     {
      "id": "name-game",
-     "number": 194,
+     "number": 209,
      "title": "Duelo da Letra",
      "originalTitle": null,
      "group": "Pares",
@@ -8178,7 +8893,7 @@
     },
     {
      "id": "blind-food-guessing",
-     "number": 195,
+     "number": 210,
      "title": "Prova às Cegas",
      "originalTitle": null,
      "group": "1 jogador de cada vez",
@@ -8220,7 +8935,7 @@
     },
     {
      "id": "blind-portraits",
-     "number": 196,
+     "number": 211,
      "title": "Retratos às Cegas",
      "originalTitle": null,
      "group": "Pares (tantos quantos houver)",
@@ -8259,7 +8974,7 @@
     },
     {
      "id": "topic-songs",
-     "number": 197,
+     "number": 212,
      "title": "Canções com Tema",
      "originalTitle": null,
      "group": "Todos ao mesmo tempo, por escrito",
@@ -8298,7 +9013,7 @@
     },
     {
      "id": "guess-who",
-     "number": 198,
+     "number": 213,
      "title": "Quem Sou Eu? (Pistas)",
      "originalTitle": null,
      "group": "2 jogadores de cada vez, mais um leitor",
@@ -8336,7 +9051,7 @@
     },
     {
      "id": "finish-the-line",
-     "number": 199,
+     "number": 214,
      "title": "Completa a Frase",
      "originalTitle": null,
      "group": "Individualmente ou em equipas",
@@ -8375,7 +9090,7 @@
     },
     {
      "id": "chain-reaction",
-     "number": 200,
+     "number": 215,
      "title": "Reação em Cadeia",
      "originalTitle": null,
      "group": "1 jogador de cada vez, ou todos por escrito",
@@ -8412,7 +9127,7 @@
     },
     {
      "id": "marshmallow-mouth",
-     "number": 201,
+     "number": 216,
      "title": "Boca Cheia",
      "originalTitle": null,
      "group": "2 ou mais equipas de 3 a 6",
@@ -8452,7 +9167,7 @@
     },
     {
      "id": "anagrams",
-     "number": 202,
+     "number": 217,
      "title": "Anagramas",
      "originalTitle": null,
      "group": "Todos ao mesmo tempo, por escrito",
@@ -8491,7 +9206,7 @@
     },
     {
      "id": "good-sports",
-     "number": 203,
+     "number": 218,
      "title": "Clubes da Liga",
      "originalTitle": null,
      "group": "Todos ao mesmo tempo, por escrito",
@@ -8531,7 +9246,7 @@
     },
     {
      "id": "battle-of-the-bands",
-     "number": 204,
+     "number": 219,
      "title": "Bandas de A a Z",
      "originalTitle": null,
      "group": "Todos ao mesmo tempo, por escrito",
@@ -8570,7 +9285,7 @@
     },
     {
      "id": "backward-abcs",
-     "number": 205,
+     "number": 220,
      "title": "Alfabeto ao Contrário",
      "originalTitle": null,
      "group": "1 jogador de cada vez",
@@ -8607,7 +9322,7 @@
     },
     {
      "id": "wordsmith",
-     "number": 206,
+     "number": 221,
      "title": "Mestre das Palavras",
      "originalTitle": null,
      "group": "2 a 6 jogadores ou equipas",
@@ -8647,7 +9362,7 @@
     },
     {
      "id": "cup-shuffle",
-     "number": 207,
+     "number": 222,
      "title": "Onde Está a Bola?",
      "originalTitle": null,
      "group": "1 baralhador e 1 ou mais adivinhos",
@@ -8686,7 +9401,7 @@
     },
     {
      "id": "secret-santa",
-     "number": 208,
+     "number": 223,
      "title": "Adivinha Quem É o Teu Pai Natal",
      "originalTitle": null,
      "group": "5 a 20 jogadores",
@@ -8730,7 +9445,7 @@
     },
     {
      "id": "christmas-trivia",
-     "number": 209,
+     "number": 224,
      "title": "Quiz de Natal",
      "originalTitle": null,
      "group": "2 a 5 equipas de 2 a 6",
@@ -8773,7 +9488,7 @@
     },
     {
      "id": "two-truths-and-a-lie",
-     "number": 210,
+     "number": 225,
      "title": "Duas Verdades e Uma Mentira",
      "originalTitle": null,
      "group": "4 a 20 jogadores",
@@ -8811,7 +9526,7 @@
     },
     {
      "id": "wink-murder",
-     "number": 211,
+     "number": 226,
      "title": "O Assassino que Pisca o Olho",
      "originalTitle": null,
      "group": "6 a 25 jogadores",
@@ -8852,7 +9567,7 @@
     },
     {
      "id": "guess-whose-workspace",
-     "number": 212,
+     "number": 227,
      "title": "De Quem É Esta Secretária?",
      "originalTitle": null,
      "group": "5 a 30 jogadores",
@@ -8893,7 +9608,7 @@
     },
     {
      "id": "group-storytelling",
-     "number": 213,
+     "number": 228,
      "title": "História em Roda",
      "originalTitle": null,
      "group": "4 a 20 jogadores",
@@ -8931,7 +9646,7 @@
     },
     {
      "id": "heads-up-seven-up",
-     "number": 214,
+     "number": 229,
      "title": "Cabeças Baixas, Polegares Acima",
      "originalTitle": null,
      "group": "14 a 35 jogadores",
@@ -8971,7 +9686,7 @@
     },
     {
      "id": "country-ambassadors",
-     "number": 215,
+     "number": 230,
      "title": "Embaixadores",
      "originalTitle": null,
      "group": "4 a 20 jogadores",
@@ -9012,7 +9727,7 @@
     },
     {
      "id": "work-haiku",
-     "number": 216,
+     "number": 231,
      "title": "Haiku do Escritório",
      "originalTitle": null,
      "group": "3 a 30 jogadores",
@@ -9052,7 +9767,7 @@
     },
     {
      "id": "vocabulary-chain",
-     "number": 217,
+     "number": 232,
      "title": "Cadeia de Palavras",
      "originalTitle": null,
      "group": "3 a 20 jogadores",
@@ -9092,7 +9807,7 @@
     },
     {
      "id": "baby-photo-guessing",
-     "number": 218,
+     "number": 233,
      "title": "Quem É o Bebé?",
      "originalTitle": null,
      "group": "4 a 30 jogadores",
@@ -9133,7 +9848,7 @@
     },
     {
      "id": "alphabet-cereal-words",
-     "number": 219,
+     "number": 234,
      "title": "Palavras de Cereais",
      "originalTitle": null,
      "group": "1 a 6 jogadores ao mesmo tempo",
@@ -9172,7 +9887,7 @@
     },
     {
      "id": "broken-telephone",
-     "number": 220,
+     "number": 235,
      "title": "Telefone Estragado",
      "originalTitle": null,
      "group": "6 a 30 jogadores",
@@ -9209,7 +9924,7 @@
     },
     {
      "id": "draw-and-pass",
-     "number": 221,
+     "number": 236,
      "title": "Desenha e Passa",
      "originalTitle": null,
      "group": "5 a 12 jogadores",
@@ -9251,7 +9966,7 @@
     },
     {
      "id": "who-am-i",
-     "number": 222,
+     "number": 237,
      "title": "Quem Sou Eu?",
      "originalTitle": null,
      "group": "4 a 20 jogadores",
@@ -9290,7 +10005,7 @@
     },
     {
      "id": "twenty-questions",
-     "number": 223,
+     "number": 238,
      "title": "20 Perguntas",
      "originalTitle": null,
      "group": "2 a 15 jogadores",
@@ -9326,7 +10041,7 @@
     },
     {
      "id": "would-you-rather",
-     "number": 224,
+     "number": 239,
      "title": "O Que Preferias",
      "originalTitle": null,
      "group": "3 a 40 jogadores",
@@ -9365,7 +10080,7 @@
     },
     {
      "id": "fishbowl",
-     "number": 225,
+     "number": 240,
      "title": "Aquário",
      "originalTitle": null,
      "group": "2 equipas de 3 a 10",
@@ -9408,7 +10123,7 @@
     },
     {
      "id": "forbidden-words",
-     "number": 226,
+     "number": 241,
      "title": "Palavras Proibidas",
      "originalTitle": null,
      "group": "2 equipas de 2 a 8",
@@ -9448,7 +10163,7 @@
     },
     {
      "id": "mafia",
-     "number": 227,
+     "number": 242,
      "title": "Máfia",
      "originalTitle": null,
      "group": "7 a 20 jogadores, mais um narrador",
@@ -9487,7 +10202,7 @@
     },
     {
      "id": "the-imposter",
-     "number": 228,
+     "number": 243,
      "title": "O Impostor",
      "originalTitle": null,
      "group": "4 a 12 jogadores",
@@ -9527,7 +10242,7 @@
     },
     {
      "id": "kims-game",
-     "number": 229,
+     "number": 244,
      "title": "Jogo da Memória do Tabuleiro",
      "originalTitle": null,
      "group": "2 a 30 jogadores",
@@ -9567,7 +10282,7 @@
     },
     {
      "id": "mystery-bag",
-     "number": 230,
+     "number": 245,
      "title": "Saco Mistério",
      "originalTitle": null,
      "group": "2 a 20 jogadores",
@@ -9606,7 +10321,7 @@
     },
     {
      "id": "guess-the-smell",
-     "number": 231,
+     "number": 246,
      "title": "Adivinha o Cheiro",
      "originalTitle": null,
      "group": "2 a 20 jogadores",
@@ -9647,7 +10362,7 @@
     },
     {
      "id": "whats-changed",
-     "number": 232,
+     "number": 247,
      "title": "O Que Mudou?",
      "originalTitle": null,
      "group": "Pares, ou um grupo à volta de um jogador",
@@ -9684,7 +10399,7 @@
     },
     {
      "id": "stop-categories",
-     "number": 233,
+     "number": 248,
      "title": "Stop! (Adedonha)",
      "originalTitle": null,
      "group": "2 a 12 jogadores",
@@ -9724,7 +10439,7 @@
     },
     {
      "id": "whos-the-leader",
-     "number": 234,
+     "number": 249,
      "title": "Quem É o Chefe?",
      "originalTitle": null,
      "group": "8 a 30 jogadores",
@@ -9771,7 +10486,7 @@
    "games": [
     {
      "id": "dont-touch-the-bin",
-     "number": 235,
+     "number": 250,
      "title": "Não Toques no Caixote",
      "originalTitle": "Don't Touch the Can (EN)",
      "group": "3 a 6 jogadores por ronda",
@@ -9818,7 +10533,7 @@
     },
     {
      "id": "ball-up-high-in-pairs",
-     "number": 236,
+     "number": 251,
      "title": "Bola ao Alto em Pares",
      "originalTitle": "The most ruthless game to play in pairs (EN)",
      "group": "10 a 40 jogadores, em pares",
@@ -9865,7 +10580,7 @@
     },
     {
      "id": "musical-statues",
-     "number": 237,
+     "number": 252,
      "title": "Estátuas",
      "originalTitle": null,
      "group": "5 a 40 jogadores",
@@ -9904,7 +10619,7 @@
     },
     {
      "id": "simon-says",
-     "number": 238,
+     "number": 253,
      "title": "O Rei Manda",
      "originalTitle": null,
      "group": "5 a 40 jogadores",
@@ -9941,7 +10656,7 @@
     },
     {
      "id": "red-light-green-light",
-     "number": 239,
+     "number": 254,
      "title": "Macaquinho do Chinês",
      "originalTitle": null,
      "group": "5 a 30 jogadores",
@@ -9979,7 +10694,7 @@
     },
     {
      "id": "whats-the-time-mr-wolf",
-     "number": 240,
+     "number": 255,
      "title": "Que Horas São, Senhor Lobo?",
      "originalTitle": null,
      "group": "5 a 30 jogadores",
@@ -10017,7 +10732,7 @@
     },
     {
      "id": "duck-duck-goose",
-     "number": 241,
+     "number": 256,
      "title": "Lenço da Bruxa",
      "originalTitle": null,
      "group": "8 a 30 jogadores",
@@ -10057,7 +10772,7 @@
     },
     {
      "id": "sack-race",
-     "number": 242,
+     "number": 257,
      "title": "Corrida de Sacos",
      "originalTitle": null,
      "group": "2 a 8 jogadores ao mesmo tempo",
@@ -10097,7 +10812,7 @@
     },
     {
      "id": "three-legged-race",
-     "number": 243,
+     "number": 258,
      "title": "Corrida a Três Pernas",
      "originalTitle": null,
      "group": "Pares, 2 a 8 pares ao mesmo tempo",
@@ -10136,7 +10851,7 @@
     },
     {
      "id": "wheelbarrow-race",
-     "number": 244,
+     "number": 259,
      "title": "Corrida dos Carrinhos de Mão",
      "originalTitle": null,
      "group": "Pares, 2 a 8 pares ao mesmo tempo",
@@ -10174,7 +10889,7 @@
     },
     {
      "id": "tug-of-war",
-     "number": 245,
+     "number": 260,
      "title": "Jogo da Corda",
      "originalTitle": null,
      "group": "2 equipas de 4 a 15",
@@ -10214,7 +10929,7 @@
     },
     {
      "id": "limbo",
-     "number": 246,
+     "number": 261,
      "title": "Limbo",
      "originalTitle": null,
      "group": "4 a 30 jogadores",
@@ -10255,7 +10970,7 @@
     },
     {
      "id": "egg-toss",
-     "number": 247,
+     "number": 262,
      "title": "Lançamento do Ovo",
      "originalTitle": null,
      "group": "Pares, 2 a 15 pares ao mesmo tempo",
@@ -10295,7 +11010,7 @@
     },
     {
      "id": "balloon-stomp",
-     "number": 248,
+     "number": 263,
      "title": "Pisa o Balão",
      "originalTitle": null,
      "group": "6 a 30 jogadores",
@@ -10336,7 +11051,7 @@
     },
     {
      "id": "stuck-in-the-mud",
-     "number": 249,
+     "number": 264,
      "title": "Apanhada Congelada",
      "originalTitle": null,
      "group": "8 a 30 jogadores",
@@ -10375,7 +11090,7 @@
     },
     {
      "id": "obstacle-course",
-     "number": 250,
+     "number": 265,
      "title": "Pista de Obstáculos",
      "originalTitle": null,
      "group": "2 a 30 jogadores, um ou dois de cada vez",
@@ -10415,7 +11130,7 @@
     },
     {
      "id": "sardines",
-     "number": 251,
+     "number": 266,
      "title": "Sardinhas em Lata",
      "originalTitle": null,
      "group": "6 a 20 jogadores",
@@ -10449,6 +11164,247 @@
       "pairs": false,
       "needsMaterials": false
      }
+    },
+    {
+     "id": "in-out-or-belt",
+     "number": 267,
+     "title": "Dentro, Fora ou Prenda",
+     "originalTitle": "In, out or belt (EN)",
+     "group": "4 a 10 jogadores",
+     "age": "10+",
+     "duration": "3 a 5 min por ronda",
+     "where": "Interior ou exterior",
+     "goal": "Saltar para o lado certo sempre que quem chama grita — para dentro ou para fora do círculo.",
+     "materials": [
+      "20 a 30 copos de plástico (ou uma corda, ou giz)"
+     ],
+     "setup": [
+      "Põe os copos em círculo grande no chão, largo o suficiente para todos caberem dentro.",
+      "Os jogadores ficam mesmo fora do círculo. Um jogador é quem chama."
+     ],
+     "rules": [
+      "Quem chama grita «dentro!» ou «fora!» e os jogadores saltam para esse lado do círculo.",
+      "As chamadas vão ficando mais rápidas, e quem chama pode repetir a mesma duas vezes para apanhar as pessoas.",
+      "Saltar para o lado errado, derrubar um copo ou mexer-se quando a chamada não mudou dá direito a uma prenda.",
+      "Combinem a prenda antes de começar — um desafio, uma dança, uma pergunta para responder.",
+      "Ao fim de três prendas, o jogador passa a ser quem chama."
+     ],
+     "variations": [
+      "Acrescenta «em cima!» (pés na linha dos copos) como terceira chamada quando já estiverem bons.",
+      "Giz no chão ou uma corda funciona tão bem como copos, e não cai nada.",
+      "Mantém as prendas leves e combinadas por todos — o jogo está na chamada, não no castigo."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DhBzaWlMkMY/",
+       "label": "@picklesquad320"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/in-out-or-belt.D-VxS4ae_oMUS9.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": true,
+      "minAge": 10,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "partner-acrobatics-levels",
+     "number": 268,
+     "title": "Acrobacias a Pares, por Níveis",
+     "originalTitle": "Best challenges for friends (EN)",
+     "group": "2 jogadores de cada vez (os pares que quiserem)",
+     "age": "12+",
+     "duration": "5 a 10 min por par",
+     "where": "Interior (um tapete ou colchão)",
+     "goal": "Passar por seis figuras de equilíbrio a pares, cada uma mais difícil do que a anterior.",
+     "materials": [
+      "Um tapete, um colchão ou uma alcatifa macia"
+     ],
+     "setup": [
+      "Afasta os móveis e põe o colchão.",
+      "Pares de tamanho parecido funcionam melhor."
+     ],
+     "rules": [
+      "Nível 1 — de costas um para o outro, dar o braço e sentar ao mesmo tempo, depois voltar a levantar.",
+      "Nível 2 — o mesmo, mas descer até de cócoras e aguentar cinco segundos.",
+      "Nível 3 — de frente um para o outro, dar as mãos e inclinar para trás até ficarem de braços esticados, depois puxarem-se um ao outro.",
+      "Nível 4 — lado a lado, encostar cabeças e ombros e afastar os pés até se aguentarem um ao outro.",
+      "Nível 5 — um parceiro senta-se nas costas do outro enquanto este dá três passos.",
+      "Nível 6 — um parceiro deita-se sobre as costas do outro, na horizontal, durante cinco segundos.",
+      "Falhar um nível elimina o par. Ganha o par que for mais longe."
+     ],
+     "variations": [
+      "A partir do nível 4, tem uma terceira pessoa a amparar.",
+      "Combinem antes que qualquer um pode parar em qualquer nível — nada disto vale umas costas magoadas.",
+      "Filma: metade da graça é ver depois.",
+      "Deixa este para antes da refeição — no Natal, isso quer dizer deixá-lo de parte."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DhZSYQ3A1AK/",
+       "label": "@awkwardnetworker"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/partner-acrobatics-levels.Bd_2XPHf_23Ov6i.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 12,
+      "maxPlayers": 2,
+      "pairs": true,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "stomp-the-can",
+     "number": 269,
+     "title": "Esmaga a Lata",
+     "originalTitle": "Stomp the can — sibling showdown (EN)",
+     "group": "2 jogadores de cada vez",
+     "age": "8+",
+     "duration": "1 a 3 min por ronda",
+     "where": "Exterior (relva) ou uma sala grande",
+     "goal": "Encontrar a lata no chão e esmagá-la com o pé — de olhos vendados.",
+     "materials": [
+      "1 lata de bebida vazia por ronda",
+      "2 vendas"
+     ],
+     "setup": [
+      "Marca uma área de jogo com uns quatro metros e tira tudo de dentro.",
+      "Venda os dois jogadores e dá duas voltas a cada um.",
+      "Põe a lata de pé no meio enquanto eles estão a ser rodados."
+     ],
+     "rules": [
+      "Ao sinal, os dois jogadores procuram a lata com os pés.",
+      "O grupo pode gritar «quente» e «frio» — ou não dizer nada, que tem mais graça.",
+      "Ganha o primeiro a esmagar a lata.",
+      "Se os dois a encontrarem ao mesmo tempo, põe uma lata nova e repete."
+     ],
+     "variations": [
+      "Sempre com sapatos.",
+      "Quem sair da área marcada é rodado e posto outra vez no meio.",
+      "Torneio: a família toda a pares, quem ganha continua.",
+      "Em casa, usa um copo de plástico em vez de uma lata — faz menos barulho e ninguém torce um pé."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DfxX6jtvPpq/",
+       "label": "@midlifemammafife"
+      },
+      {
+       "url": "https://www.instagram.com/reel/De3WRxhuOeI/",
+       "label": "@stacyleanne_anderson"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/stomp-the-can.B_Zh6Rjf_ZXYjlb.webp",
+     "facets": {
+      "indoor": false,
+      "outdoor": true,
+      "minAge": 8,
+      "maxPlayers": 2,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "shoe-as-far-as-possible",
+     "number": 270,
+     "title": "O Ténis Mais Longe Possível",
+     "originalTitle": "Coloca o ténis o mais longe possível sem tocar (PT)",
+     "group": "4 a 12 jogadores",
+     "age": "10+",
+     "duration": "1 min por jogador",
+     "where": "Exterior (areia ou relva)",
+     "goal": "Esticar-te a partir da linha e pousar um ténis o mais longe que conseguires — e voltar sem cair.",
+     "materials": [
+      "1 ténis",
+      "Uma corda ou um pau para a linha"
+     ],
+     "setup": [
+      "Põe a corda no chão como linha. A areia é mais macia do que a relva para cair.",
+      "Os jogadores fazem fila atrás da linha, descalços."
+     ],
+     "rules": [
+      "Nada além das mãos e dos pés pode tocar no chão para lá da linha.",
+      "Estica-te — sobre as mãos, em afundo, como quiseres — e pousa o ténis de pé no chão.",
+      "Depois volta para trás da linha sem que mais nenhuma parte do corpo toque no chão.",
+      "Cair, derrubar o ténis ou não conseguir voltar anula a tentativa.",
+      "Ganha o ténis mais longe da linha."
+     ],
+     "variations": [
+      "Marca cada tentativa com um pau, para todos verem o recorde a bater.",
+      "A pares: um segura os tornozelos do outro, o que acrescenta uns cinquenta centímetros.",
+      "Na praia é o jogo perfeito para o fim da tarde, com o grupo todo a ver."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DfVRf6XI9oj/",
+       "label": "@navigocross"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/shoe-as-far-as-possible.Bx_k8Jfi_ZYD9OB.webp",
+     "facets": {
+      "indoor": false,
+      "outdoor": true,
+      "minAge": 10,
+      "maxPlayers": 12,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "dont-let-the-pole-fall",
+     "number": 271,
+     "title": "Não Deixes o Cabo Cair",
+     "originalTitle": "Não deixe o cabo cair (PT)",
+     "group": "2 jogadores de cada vez",
+     "age": "10+",
+     "duration": "2 a 3 min por par",
+     "where": "Interior (um colchão)",
+     "goal": "Manter um cabo de vassoura de pé entre vocês enquanto os dois fazem flexões.",
+     "materials": [
+      "1 cabo de vassoura ou um pau comprido",
+      "2 colchões de exercício"
+     ],
+     "setup": [
+      "Põe os dois colchões frente a frente, a uns dois metros.",
+      "Os dois jogadores põem-se em prancha, virados um para o outro, com o cabo de pé entre eles."
+     ],
+     "rules": [
+      "Cada jogador mantém uma mão no cabo e a outra no chão.",
+      "Os dois descem numa flexão ao mesmo tempo e sobem ao mesmo tempo.",
+      "O cabo tem de ficar de pé o tempo todo — podes largar para trocar de mão, mas não pode cair.",
+      "Conta as flexões. O cabo a cair acaba a ronda.",
+      "Ganha o par com mais flexões."
+     ],
+     "variations": [
+      "Mais fácil: faz de joelhos.",
+      "Mais difícil: troca a mão do cabo em cada flexão.",
+      "Chão liso mais um cabo com ponteira de borracha é a combinação mais difícil de todas."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dexath3zu4B/",
+       "label": "@atividades_para_brincar"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/dont-let-the-pole-fall.DlNaL8qw_1LyJn6.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 10,
+      "maxPlayers": 2,
+      "pairs": false,
+      "needsMaterials": true
+     }
     }
    ],
    "shortTitle": "Movimento e equipas"
@@ -10461,7 +11417,7 @@
    "games": [
     {
      "id": "balloon-caterpillar",
-     "number": 252,
+     "number": 272,
      "title": "Lagarta de Balões",
      "originalTitle": "Caterpillar relay (EN)",
      "group": "Equipas de 6 a 12",
@@ -10507,7 +11463,7 @@
     },
     {
      "id": "giant-group-maze",
-     "number": 253,
+     "number": 273,
      "title": "Labirinto Gigante em Grupo",
      "originalTitle": "Giant group maze (EN)",
      "group": "8 a 16 por equipa",
@@ -10555,7 +11511,7 @@
     },
     {
      "id": "ladder-in-the-air",
-     "number": 254,
+     "number": 274,
      "title": "Escada no Ar",
      "originalTitle": "Ladder in the air challenge (EN)",
      "group": "Equipas de 6 a 10",
@@ -10600,7 +11556,7 @@
     },
     {
      "id": "emoji-movie-challenge",
-     "number": 255,
+     "number": 275,
      "title": "Desafio Emoji-Filme",
      "originalTitle": "Emoji-movie challenge (EN)",
      "group": "Equipas de 3 a 10",
@@ -10645,7 +11601,7 @@
     },
     {
      "id": "birthday-line-up-without-talking",
-     "number": 256,
+     "number": 276,
      "title": "Fila por Aniversários sem Falar",
      "originalTitle": "Birthday order lineup, no talking (EN)",
      "group": "10 a 40 por equipa",
@@ -10690,7 +11646,7 @@
     },
     {
      "id": "musical-plates",
-     "number": 257,
+     "number": 277,
      "title": "Pratos Musicais",
      "originalTitle": "Musical paper plates (EN)",
      "group": "10 a 100 jogadores",
@@ -10736,7 +11692,7 @@
     },
     {
      "id": "nukeem-throwing-volleyball",
-     "number": 258,
+     "number": 278,
      "title": "Nuke'em (Voleibol de Lançar)",
      "originalTitle": "Nuke'em (EN)",
      "group": "2 equipas de 6 a 15",
@@ -10782,7 +11738,7 @@
     },
     {
      "id": "string-cup-pyramid",
-     "number": 259,
+     "number": 279,
      "title": "Pirâmide de Copos com Cordéis",
      "originalTitle": "Group pyramid going up (EN)",
      "group": "Equipas de 4 a 8",
@@ -10829,7 +11785,7 @@
     },
     {
      "id": "outward-pyramid-reach-the-bottles",
-     "number": 260,
+     "number": 280,
      "title": "Pirâmide para Fora (Alcançar Garrafas)",
      "originalTitle": "Group pyramid going out (EN)",
      "group": "Equipas de 5 a 12",
@@ -10876,7 +11832,7 @@
     },
     {
      "id": "flip-the-sheet",
-     "number": 261,
+     "number": 281,
      "title": "Virar o Lençol",
      "originalTitle": "Flip the sheet (and popcorn) (EN)",
      "group": "Equipas de 8 a 15",
@@ -10922,7 +11878,7 @@
     },
     {
      "id": "four-corners",
-     "number": 262,
+     "number": 282,
      "title": "Quatro Cantos",
      "originalTitle": "4 corners (EN)",
      "group": "10 a 100 jogadores",
@@ -10968,7 +11924,7 @@
     },
     {
      "id": "group-dances",
-     "number": 263,
+     "number": 283,
      "title": "Danças de Grupo",
      "originalTitle": "Learn group dances (EN)",
      "group": "20 a 300 jogadores",
@@ -11014,7 +11970,7 @@
     },
     {
      "id": "human-knot",
-     "number": 264,
+     "number": 284,
      "title": "Nó Humano",
      "originalTitle": null,
      "group": "Grupos de 8 a 12",
@@ -11052,7 +12008,7 @@
     },
     {
      "id": "pass-it",
-     "number": 265,
+     "number": 285,
      "title": "Passa!",
      "originalTitle": null,
      "group": "2 equipas de 8 a 20",
@@ -11091,7 +12047,7 @@
     },
     {
      "id": "marshmallow-windstorm",
-     "number": 266,
+     "number": 286,
      "title": "Vendaval de Marshmallows",
      "originalTitle": null,
      "group": "2 equipas de 2 a 6",
@@ -11134,7 +12090,7 @@
     },
     {
      "id": "human-ring-toss",
-     "number": 267,
+     "number": 287,
      "title": "Argolas Humanas",
      "originalTitle": null,
      "group": "Pares (2 a 6 pares ao mesmo tempo)",
@@ -11174,7 +12130,7 @@
     },
     {
      "id": "candy-toss",
-     "number": 268,
+     "number": 288,
      "title": "Gomas no Copo do Parceiro",
      "originalTitle": null,
      "group": "Pares (2 a 10 pares ao mesmo tempo)",
@@ -11214,7 +12170,7 @@
     },
     {
      "id": "balloon-race",
-     "number": 269,
+     "number": 289,
      "title": "Corrida do Balão Soprado",
      "originalTitle": null,
      "group": "Pares (2 a 6 pares ao mesmo tempo)",
@@ -11254,7 +12210,7 @@
     },
     {
      "id": "tissue-teamwork",
-     "number": 270,
+     "number": 290,
      "title": "Estafeta do Lenço na Palhinha",
      "originalTitle": null,
      "group": "2 ou mais equipas de 4 a 10",
@@ -11294,7 +12250,7 @@
     },
     {
      "id": "t-shirt-party",
-     "number": 271,
+     "number": 291,
      "title": "Camisolas Umas Sobre as Outras",
      "originalTitle": null,
      "group": "2 ou mais equipas de 3 a 6",
@@ -11333,7 +12289,7 @@
     },
     {
      "id": "jump-rope-line",
-     "number": 272,
+     "number": 292,
      "title": "Estafeta da Corda",
      "originalTitle": null,
      "group": "2 ou mais equipas de 4 a 8",
@@ -11372,7 +12328,7 @@
     },
     {
      "id": "balloon-in-the-air",
-     "number": 273,
+     "number": 293,
      "title": "Balão no Ar",
      "originalTitle": null,
      "group": "5 a 30 jogadores",
@@ -11412,7 +12368,7 @@
     },
     {
      "id": "switch-places",
-     "number": 274,
+     "number": 294,
      "title": "Troca de Lugar",
      "originalTitle": null,
      "group": "8 a 40 jogadores",
@@ -11451,7 +12407,7 @@
     },
     {
      "id": "this-or-that",
-     "number": 275,
+     "number": 295,
      "title": "Isto ou Aquilo",
      "originalTitle": null,
      "group": "4 a 30 jogadores",
@@ -11492,7 +12448,7 @@
     },
     {
      "id": "scavenger-hunt",
-     "number": 276,
+     "number": 296,
      "title": "Caça ao Tesouro com Lista",
      "originalTitle": null,
      "group": "Equipas de 3 a 6",
@@ -11534,7 +12490,7 @@
     },
     {
      "id": "abc-game",
-     "number": 277,
+     "number": 297,
      "title": "Caça ao Abecedário",
      "originalTitle": null,
      "group": "2 ou mais equipas de 2 a 4",
@@ -11575,7 +12531,7 @@
     },
     {
      "id": "sound-effects",
-     "number": 278,
+     "number": 298,
      "title": "Roda dos Sons",
      "originalTitle": null,
      "group": "6 a 25 jogadores",
@@ -11613,7 +12569,7 @@
     },
     {
      "id": "frisbee-target",
-     "number": 279,
+     "number": 299,
      "title": "Disco no Alvo",
      "originalTitle": null,
      "group": "1 jogador de cada vez ou equipas",
@@ -11653,7 +12609,7 @@
     },
     {
      "id": "cup-pass-relay",
-     "number": 280,
+     "number": 300,
      "title": "Copo de Cotovelo em Cotovelo",
      "originalTitle": null,
      "group": "2 equipas de 4 ou mais",
@@ -11692,7 +12648,7 @@
     },
     {
      "id": "balloon-pass",
-     "number": 281,
+     "number": 301,
      "title": "Balão Entalado",
      "originalTitle": null,
      "group": "2 equipas de 4 ou mais",
@@ -11731,7 +12687,7 @@
     },
     {
      "id": "hula-hoop-chain",
-     "number": 282,
+     "number": 302,
      "title": "Arco Viajante",
      "originalTitle": null,
      "group": "2 equipas de 6 ou mais",
@@ -11770,7 +12726,7 @@
     },
     {
      "id": "water-transfer",
-     "number": 283,
+     "number": 303,
      "title": "Esponja Transportadora",
      "originalTitle": null,
      "group": "2 equipas ou 2 a 4 jogadores",
@@ -11810,7 +12766,7 @@
     },
     {
      "id": "spoon-relay",
-     "number": 284,
+     "number": 304,
      "title": "Estafeta da Colher",
      "originalTitle": null,
      "group": "2 equipas de 3 ou mais",
@@ -11851,7 +12807,7 @@
     },
     {
      "id": "capture-the-flag",
-     "number": 285,
+     "number": 305,
      "title": "Captura da Bandeira",
      "originalTitle": null,
      "group": "2 equipas de 6 a 30",
@@ -11893,7 +12849,7 @@
     },
     {
      "id": "sharks-and-minnows",
-     "number": 286,
+     "number": 306,
      "title": "Tubarões e Peixinhos",
      "originalTitle": null,
      "group": "10 a 50 jogadores",
@@ -11933,7 +12889,7 @@
     },
     {
      "id": "steal-the-bacon",
-     "number": 287,
+     "number": 307,
      "title": "Rouba o Lenço",
      "originalTitle": null,
      "group": "2 equipas de 5 a 20",
@@ -11973,7 +12929,7 @@
     },
     {
      "id": "kick-the-can",
-     "number": 288,
+     "number": 308,
      "title": "Chuta a Lata",
      "originalTitle": null,
      "group": "6 a 30 jogadores",
@@ -12013,7 +12969,7 @@
     },
     {
      "id": "rock-paper-scissors-tournament",
-     "number": 289,
+     "number": 309,
      "title": "Torneio de Pedra, Papel, Tesoura",
      "originalTitle": null,
      "group": "10 a 200 jogadores",
@@ -12050,7 +13006,7 @@
     },
     {
      "id": "giants-wizards-and-elves",
-     "number": 290,
+     "number": 310,
      "title": "Gigantes, Feiticeiros e Duendes",
      "originalTitle": null,
      "group": "2 equipas de 6 a 40",
@@ -12091,7 +13047,7 @@
     },
     {
      "id": "ninja",
-     "number": 291,
+     "number": 311,
      "title": "Ninja",
      "originalTitle": null,
      "group": "5 a 20 jogadores",
@@ -12128,7 +13084,7 @@
     },
     {
      "id": "zip-zap-zop",
-     "number": 292,
+     "number": 312,
      "title": "Zip Zap Zop",
      "originalTitle": null,
      "group": "6 a 30 jogadores",
@@ -12165,7 +13121,7 @@
     },
     {
      "id": "captains-coming",
-     "number": 293,
+     "number": 313,
      "title": "Vem Aí o Capitão",
      "originalTitle": null,
      "group": "10 a 60 jogadores",
@@ -12201,7 +13157,7 @@
     },
     {
      "id": "human-bingo",
-     "number": 294,
+     "number": 314,
      "title": "Bingo Humano",
      "originalTitle": null,
      "group": "10 a 100 jogadores",
@@ -12241,7 +13197,7 @@
     },
     {
      "id": "flashlight-tag",
-     "number": 295,
+     "number": 315,
      "title": "Apanhada de Lanterna",
      "originalTitle": null,
      "group": "6 a 30 jogadores",
@@ -12290,7 +13246,7 @@
    "games": [
     {
      "id": "egg-drop-challenge",
-     "number": 335,
+     "number": 316,
      "title": "Egg Drop Challenge",
      "originalTitle": null,
      "group": "Equipas de 3 a 5",
@@ -12325,7 +13281,7 @@
     },
     {
      "id": "ball-point-game",
-     "number": 336,
+     "number": 317,
      "title": "Ball Point Game",
      "originalTitle": null,
      "group": "Equipas de 5 ou mais",
@@ -12360,7 +13316,7 @@
     },
     {
      "id": "energy-wave",
-     "number": 337,
+     "number": 318,
      "title": "Onda de Energia (Movimento + Ritmo)",
      "originalTitle": null,
      "group": "Qualquer número",
@@ -12392,7 +13348,7 @@
     },
     {
      "id": "coin-maze",
-     "number": 338,
+     "number": 319,
      "title": "O Labirinto da Moeda (Coordenação e Trabalho em Equipa)",
      "originalTitle": null,
      "group": "Equipas de 4",
@@ -12427,7 +13383,7 @@
     },
     {
      "id": "helium-stick",
-     "number": 339,
+     "number": 320,
      "title": "Pau de Hélio",
      "originalTitle": null,
      "group": "Equipas de 6 a 12",
@@ -12467,7 +13423,7 @@
     },
     {
      "id": "marshmallow-challenge",
-     "number": 340,
+     "number": 321,
      "title": "Desafio do Marshmallow",
      "originalTitle": null,
      "group": "Equipas de 3 a 5",
@@ -12509,7 +13465,7 @@
     },
     {
      "id": "interview-time",
-     "number": 341,
+     "number": 322,
      "title": "Entrevista Relâmpago",
      "originalTitle": null,
      "group": "Pares (grupos de qualquer tamanho)",
@@ -12548,7 +13504,7 @@
     },
     {
      "id": "back-to-back-stand",
-     "number": 342,
+     "number": 323,
      "title": "Levantar Costas com Costas",
      "originalTitle": null,
      "group": "Pares (2 a 10 pares ao mesmo tempo)",
@@ -12586,7 +13542,7 @@
     },
     {
      "id": "count-to-20",
-     "number": 343,
+     "number": 324,
      "title": "Contar até Vinte",
      "originalTitle": null,
      "group": "6 a 20 jogadores",
@@ -12624,7 +13580,7 @@
     },
     {
      "id": "trust-fall",
-     "number": 344,
+     "number": 325,
      "title": "Queda de Confiança",
      "originalTitle": null,
      "group": "Grupos de 3 a 8",
@@ -12664,7 +13620,7 @@
     },
     {
      "id": "rapid-icebreakers",
-     "number": 345,
+     "number": 326,
      "title": "Perguntas Relâmpago",
      "originalTitle": null,
      "group": "5 a 30 jogadores",
@@ -12704,7 +13660,7 @@
     },
     {
      "id": "virtual-group-map",
-     "number": 346,
+     "number": 327,
      "title": "Mapa do Grupo",
      "originalTitle": null,
      "group": "5 a 50 jogadores",
@@ -12744,7 +13700,7 @@
     },
     {
      "id": "show-and-tell",
-     "number": 347,
+     "number": 328,
      "title": "Mostra e Conta",
      "originalTitle": null,
      "group": "4 a 20 jogadores",
@@ -12783,7 +13739,7 @@
     },
     {
      "id": "what-would-you-do",
-     "number": 348,
+     "number": 329,
      "title": "O Que Farias?",
      "originalTitle": null,
      "group": "Equipas de 3 a 6",
@@ -12824,7 +13780,7 @@
     },
     {
      "id": "virtual-bingo",
-     "number": 349,
+     "number": 330,
      "title": "Bingo da Equipa",
      "originalTitle": null,
      "group": "5 a 50 jogadores",
@@ -12864,7 +13820,7 @@
     },
     {
      "id": "speed-networking",
-     "number": 350,
+     "number": 331,
      "title": "Conversas Relâmpago",
      "originalTitle": null,
      "group": "8 a 60 jogadores (número par)",
@@ -12904,7 +13860,7 @@
     },
     {
      "id": "virtual-talent-show",
-     "number": 351,
+     "number": 332,
      "title": "Mostra de Talentos",
      "originalTitle": null,
      "group": "5 a 40 participantes",
@@ -12946,7 +13902,7 @@
     },
     {
      "id": "late-for-work",
-     "number": 352,
+     "number": 333,
      "title": "Atrasado para o Trabalho",
      "originalTitle": null,
      "group": "6 a 30 jogadores",
@@ -12984,7 +13940,7 @@
     },
     {
      "id": "my-superhero-story",
-     "number": 353,
+     "number": 334,
      "title": "A Minha Origem de Super-Herói",
      "originalTitle": null,
      "group": "4 a 20 jogadores",
@@ -13023,7 +13979,7 @@
     },
     {
      "id": "business-pitch",
-     "number": 354,
+     "number": 335,
      "title": "Ideia de Milhões",
      "originalTitle": null,
      "group": "Equipas de 3 ou 4, mais um júri de 1 a 3",
@@ -13064,7 +14020,7 @@
     },
     {
      "id": "lost-at-sea",
-     "number": 355,
+     "number": 336,
      "title": "Perdidos no Mar",
      "originalTitle": null,
      "group": "Equipas de 4 a 6",
@@ -13105,7 +14061,7 @@
     },
     {
      "id": "spiders-web",
-     "number": 356,
+     "number": 337,
      "title": "Teia de Aranha",
      "originalTitle": null,
      "group": "Equipas de 6 a 12",
@@ -13144,7 +14100,7 @@
     },
     {
      "id": "toxic-waste",
-     "number": 357,
+     "number": 338,
      "title": "Resíduo Tóxico",
      "originalTitle": null,
      "group": "Equipas de 6 a 10",
@@ -13188,7 +14144,7 @@
     },
     {
      "id": "pipeline",
-     "number": 358,
+     "number": 339,
      "title": "Pipeline",
      "originalTitle": null,
      "group": "Equipas de 5 a 15",
@@ -13229,7 +14185,7 @@
     },
     {
      "id": "lava-river",
-     "number": 359,
+     "number": 340,
      "title": "Rio de Lava",
      "originalTitle": null,
      "group": "Equipas de 5 a 12",
@@ -13269,7 +14225,7 @@
     },
     {
      "id": "all-aboard",
-     "number": 360,
+     "number": 341,
      "title": "Todos a Bordo",
      "originalTitle": null,
      "group": "Equipas de 6 a 15",
@@ -13308,7 +14264,7 @@
     },
     {
      "id": "back-to-back-drawing",
-     "number": 361,
+     "number": 342,
      "title": "Desenho Costas com Costas",
      "originalTitle": null,
      "group": "Pares",
@@ -13348,7 +14304,7 @@
     },
     {
      "id": "blind-square",
-     "number": 362,
+     "number": 343,
      "title": "Quadrado às Cegas",
      "originalTitle": null,
      "group": "Equipas de 6 a 15",
@@ -13387,7 +14343,7 @@
     },
     {
      "id": "group-juggle",
-     "number": 363,
+     "number": 344,
      "title": "Malabarismo de Grupo",
      "originalTitle": null,
      "group": "8 a 20 jogadores",
@@ -13426,7 +14382,7 @@
     },
     {
      "id": "paper-bridge",
-     "number": 364,
+     "number": 345,
      "title": "Ponte de Papel",
      "originalTitle": null,
      "group": "Equipas de 3 a 5",
@@ -13477,7 +14433,7 @@
    "games": [
     {
      "id": "tibitar",
-     "number": 365,
+     "number": 346,
      "title": "Tibitar",
      "originalTitle": "Eu tibito, tu tibitas, ele tibita...",
      "group": "3 ou mais",

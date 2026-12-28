@@ -2,7 +2,7 @@
 
 Made with [/brag](https://github.com/latent-spaces/brag) (`/brag-slim`).
 
-**What it is:** one app with every game from pedrovicente.pt: 326 party games for the room you're in, and
+**What it is:** one app with every game from pedrovicente.pt: 346 party games for the room you're in, and
 5 web games to play together on one screen. Android, iOS and the web, in English and Portuguese.
 
 **Who it's for:** whoever ends up running game night: parents at a family dinner, teachers, camp leaders, the
@@ -40,7 +40,7 @@ that grid.
 |---|------|-------|-----------|
 | 1 | 0.0–3.0 | Hook | "Everyone's here." (0.25), "So… what do we play?" (1.25). Ten emojis pop in on 8th notes from 0.5. |
 | 2 | 3.0–6.5 | Reveal | On the drop the emojis fly into the app icon. The icon moves left as the phone rises with Home. "GameBox" / "Game night, sorted." / "One box, two big choices." |
-| 3 | 6.5–12.5 | In person | Tap Party games (6.5), Outdoors (7.75), scroll the results (8.25–9.25), tap 🎲 Surprise me (9.5), tick four materials (10.5, 11, 11.5, 12). Left: IN PERSON, "326 party games for the room you're in." / "Filter by place, age or group size. Tick off materials as you gather them." |
+| 3 | 6.5–12.5 | In person | Tap Party games (6.5), Outdoors (7.75), scroll the results (8.25–9.25), tap 🎲 Surprise me (9.5), tick four materials (10.5, 11, 11.5, 12). Left: IN PERSON, "346 party games for the room you're in." / "Filter by place, age or group size. Tick off materials as you gather them." |
 | 4 | 12.5–17.5 | Digital | Back to Home, tap Screen games (12.75), scroll (13.5), Play MathClash (14.0), the match starts (14.75), answers on 8th notes from 15.0 to 16.5. Left: DIGITAL, "Or play together on one screen." / "5 web games to learn and play together. Right answers paint the board." |
 | 5 | 17.5–20.5 | Everywhere | Desktop browser in the middle, the phone in English (light) on the left, in Portuguese (dark) on the right. "On Android, iOS and the web." / "English or Portuguese. Light or dark. Works offline." |
 | 6 | 20.5–24.0 | Outro | Icon, "Game night, sorted.", gamebox.pedrovicente.pt, "Google Play · Web". |
@@ -57,7 +57,7 @@ frames are shared: the game is in Portuguese in both.
 |-------|-----------------|
 | Hook | "Já cá estão todos." / "E agora, jogamos a quê?" |
 | Reveal | "Noite de jogos, resolvida." / "Uma caixa, duas grandes escolhas." |
-| In person | PRESENCIAL, "326 jogos de grupo para a sala onde estás." / "Filtra por local, idade ou tamanho do grupo. Marca os materiais à medida que os juntas." |
+| In person | PRESENCIAL, "346 jogos de grupo para a sala onde estás." / "Filtra por local, idade ou tamanho do grupo. Marca os materiais à medida que os juntas." |
 | Digital | DIGITAL, "Ou joguem juntos num só ecrã." / "5 jogos web para aprender e jogar juntos. Acerta nas contas e pinta o tabuleiro." |
 | Everywhere | "No Android, iOS e na web." / "Português ou inglês. Claro ou escuro. Funciona offline." |
 | Outro | "Noite de jogos, resolvida." / gamebox.pedrovicente.pt / "Google Play · Web" |

@@ -19,7 +19,7 @@ import kotlin.test.assertEquals
 class HomeViewModelTest {
     private val provider =
         object : PlayCountsProvider {
-            override suspend fun inPersonCount() = 326
+            override suspend fun inPersonCount() = 346
 
             override suspend fun digitalCount() = 4
         }
@@ -33,7 +33,7 @@ class HomeViewModelTest {
     @Test
     fun loadsBothCounts() =
         runTest {
-            assertEquals(PlayCounts(326, 4), GetPlayCountsUseCase(provider)())
-            assertEquals(PlayCounts(326, 4), HomeViewModel(GetPlayCountsUseCase(provider)).state.value.counts)
+            assertEquals(PlayCounts(346, 4), GetPlayCountsUseCase(provider)())
+            assertEquals(PlayCounts(346, 4), HomeViewModel(GetPlayCountsUseCase(provider)).state.value.counts)
         }
 }

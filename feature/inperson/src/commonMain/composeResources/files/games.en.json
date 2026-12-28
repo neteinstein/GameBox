@@ -5478,6 +5478,478 @@
       "pairs": false,
       "needsMaterials": true
      }
+    },
+    {
+     "id": "race-to-100",
+     "number": 130,
+     "title": "Race to 100",
+     "originalTitle": "The best game we've EVER played (EN)",
+     "group": "4 to 10 players",
+     "age": "7+",
+     "duration": "10 to 20 min",
+     "where": "Indoors (around a table)",
+     "goal": "Be the first to write every number from 1 to 100 on your sheet — while only ever holding the pen for a few seconds at a time.",
+     "materials": [
+      "1 sheet of paper per player",
+      "1 pen (only one, for everyone)",
+      "2 dice"
+     ],
+     "setup": [
+      "Everyone sits around the table with their own sheet in front of them.",
+      "Put the pen in the middle, and give the two dice to one player."
+     ],
+     "rules": [
+      "Players take turns rolling the two dice, going round the table, as fast as they can.",
+      "Whoever rolls a double grabs the pen and starts writing 1, 2, 3… on their own sheet.",
+      "The others keep rolling the dice the whole time — they do not wait.",
+      "As soon as somebody else rolls a double, the pen passes to them and the writer has to stop, mid-number if need be.",
+      "Next time you get the pen you carry on from where you left off, never from the start.",
+      "The first player to reach 100 wins."
+     ],
+     "variations": [
+      "Shorter game: race to 50, which takes about ten minutes.",
+      "Crueller version: whoever rolls the double has to run round the table to fetch the pen from the writer, who keeps writing until they arrive.",
+      "With snake eyes (two ones), everybody passes their sheet to the player on their right and carries on with somebody else's numbers.",
+      "Teens and grandparents play this one just as hard as the little ones — it needs no skill at all."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dhb1pittHjD/",
+       "label": "@life_with_lynds"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/race-to-100.qIW6u_rA_1ab1ho.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 7,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "turn-around-without-spilling",
+     "number": 131,
+     "title": "Turn Around Without Spilling",
+     "originalTitle": "The turn around challenge without spilling what's in your cup (EN)",
+     "group": "2 or more players at a time",
+     "age": "10+",
+     "duration": "1 to 2 min per round",
+     "where": "Indoors (floor, with room to roll)",
+     "goal": "Sit down on the floor, turn all the way round and get back up, without spilling a drop.",
+     "materials": [
+      "1 cup per player, filled with water (or whatever they are drinking)",
+      "A rug or a blanket, so nobody hurts themselves"
+     ],
+     "setup": [
+      "Clear the middle of the room and put the rug down.",
+      "Players sit on the floor, legs out in front, each holding a full cup."
+     ],
+     "rules": [
+      "On the signal, each player has to turn 360° where they sit — rolling over their shoulder, over their legs, however they manage it.",
+      "The cup stays in one hand the whole time, and may never be put down.",
+      "The free hand may push against the floor.",
+      "Spilling does not put you out — but at the end the fullest cup wins.",
+      "If two cups are equally full, the faster player wins."
+     ],
+     "variations": [
+      "Fill the cups right to the brim and nobody gets through it clean.",
+      "In pairs: partners link arms and turn together.",
+      "Outdoors in summer, play it with cups of water and let people get soaked.",
+      "Older players can do it kneeling instead of sitting, which is much kinder on the back."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DhEuS3JRCp6/",
+       "label": "@touchby_angel"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/turn-around-without-spilling.C7yJk2Fn_ZH4ogX.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 10,
+      "maxPlayers": 2,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "stand-up-cup-challenge",
+     "number": 132,
+     "title": "Stand-Up Cup Challenge",
+     "originalTitle": "Stand up cup challenge (EN)",
+     "group": "2 to 6 players at a time",
+     "age": "6+",
+     "duration": "1 min per round",
+     "where": "Indoors",
+     "goal": "Go from lying on the floor to standing on your feet with a cup balanced on your face.",
+     "materials": [
+      "1 plastic cup per player"
+     ],
+     "setup": [
+      "Players lie on their backs on the floor, side by side.",
+      "Place an upside-down cup on each player's forehead or chin."
+     ],
+     "rules": [
+      "On the signal, players have to get to their feet.",
+      "Hands may push off the floor, but may never touch the cup.",
+      "If the cup falls, lie down again and start over.",
+      "The first player standing with the cup still on their face wins."
+     ],
+     "variations": [
+      "Harder: put a little water in the cup.",
+      "Much harder: hands behind your back the whole time.",
+      "Relay: once standing, lie down again and pass the cup to the next team-mate without using hands."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dg7V2k9hRD0/",
+       "label": "@ourfamilysoup"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/stand-up-cup-challenge.C988D0SB_Z21JPE4.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 6,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "flashback-faceoff",
+     "number": 133,
+     "title": "Flashback Faceoff",
+     "originalTitle": "Flashback Faceoff (EN)",
+     "group": "6 to 20 players, in 2 teams",
+     "age": "8+",
+     "duration": "10 to 15 min",
+     "where": "Indoors (a long table)",
+     "goal": "Put every family photo back in the year it was taken, faster than the other team.",
+     "materials": [
+      "A roll of kraft paper to cover the table (or a long sheet of paper)",
+      "A thick marker",
+      "2 printed sets of the same 10 to 15 family photos, from different years"
+     ],
+     "setup": [
+      "Cover the table with the paper and draw a row of boxes down each side, one per year (2015, 2016, 2017…).",
+      "Shuffle each team's photos and put them face down at the end of their row.",
+      "Each team lines up along its own side of the table."
+     ],
+     "rules": [
+      "On the signal, both teams turn their photos over and place each one in the box for the year they think it was taken.",
+      "The whole team may talk, argue and move photos around as much as it likes.",
+      "When a team thinks it is done, it shouts \"done!\" and everyone takes their hands off the table.",
+      "Check the answers one year at a time: 1 point per photo in the right box.",
+      "The team with the most points wins; the faster team wins a tie."
+     ],
+     "variations": [
+      "Mix in photos of the grandparents when they were young — nobody gets those right.",
+      "Easier for younger children: use seasons or ages (\"when I was 5\") instead of years.",
+      "Keep the paper afterwards — it ends up being a hand-made family timeline.",
+      "Make the teams mixed in age, so each one has somebody who remembers the old photos."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DgUGtTduWMk/",
+       "label": "@livingwithlady"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/flashback-faceoff.D7qmlwUU_Z1X8Vse.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 8,
+      "maxPlayers": 20,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "human-christmas-tree",
+     "number": 134,
+     "title": "Human Christmas Tree",
+     "originalTitle": "Human Christmas Tree (EN)",
+     "group": "6 to 15 players, in teams of 3",
+     "age": "6+",
+     "duration": "2 to 3 min per round",
+     "where": "Indoors",
+     "goal": "Build the tallest tower of cups you can — on top of a team-mate.",
+     "materials": [
+      "A big stack of plastic cups (30 or more per team)",
+      "A stool or a low table for the stack"
+     ],
+     "setup": [
+      "Put all the cups in the middle of the room, on the stool.",
+      "Each team picks one player to be the tree. They stand still, arms out."
+     ],
+     "rules": [
+      "On the signal, the other team-mates run to the stack, take cups and balance them on their tree.",
+      "Cups go on the head, the shoulders, the arms, the hands — anywhere they will stay.",
+      "Only one cup may be carried at a time.",
+      "The tree may not hold a cup in place, and may not move their feet.",
+      "After two minutes, count the cups still on each tree. Most cups wins."
+     ],
+     "variations": [
+      "Cups that fall go back on the stack, not back on the tree.",
+      "Harder: the tree holds a cup of water in each hand.",
+      "Finish with a photo of all the trees side by side, before they collapse."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dgf0QQVJg-W/",
+       "label": "@totorolab.miami"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/human-christmas-tree.DjrMiB5t_Zh5xVj.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 15,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "cup-knockdown",
+     "number": 135,
+     "title": "Cup Knockdown",
+     "originalTitle": "Cup Knockdown (EN)",
+     "group": "4 to 12 players",
+     "age": "6+",
+     "duration": "2 to 4 min per round",
+     "where": "Indoors (a big room)",
+     "goal": "Knock down every cup in the room with a foam noodle — before the other team does.",
+     "materials": [
+      "1 foam pool noodle per player (or a rolled-up newspaper)",
+      "30 to 50 plastic cups"
+     ],
+     "setup": [
+      "Stand the cups up all over the floor, spread out across the room.",
+      "Split the group into two teams and give each player a noodle.",
+      "Each team gets a colour of cup to defend, if you have two colours."
+     ],
+     "rules": [
+      "On the signal, players run around knocking over the other team's cups with the noodle.",
+      "Your own cups may be stood back up — but only with the noodle, never with your hands.",
+      "Nobody may touch another player, only the cups.",
+      "After two minutes, stop: the team with more of its cups still standing wins."
+     ],
+     "variations": [
+      "With one colour only: everybody knocks down, and whoever knocks the most wins.",
+      "Turn the lights down and put a torch in the corner — it plays much better.",
+      "Younger children play without teams, simply clearing the room as fast as they can."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dgf0QQVJg-W/",
+       "label": "@totorolab.miami"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/cup-knockdown.BvD4WhmR_uJAxq.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 12,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "gift-wrap-challenge",
+     "number": 136,
+     "title": "Gift Wrap Challenge",
+     "originalTitle": "Gift Wrap Challenge (EN)",
+     "group": "2 to 6 players at a time",
+     "age": "6+",
+     "duration": "2 min per round",
+     "where": "Indoors",
+     "goal": "Unroll a whole roll of wrapping paper down the floor using only your feet, sitting on a chair.",
+     "materials": [
+      "1 roll of wrapping paper per player",
+      "1 chair per player"
+     ],
+     "setup": [
+      "Line the chairs up at one end of the room, facing a clear stretch of floor.",
+      "Put a closed roll of wrapping paper at each player's feet."
+     ],
+     "rules": [
+      "Players sit on the chair and keep their hands on the seat the whole time.",
+      "On the signal, they use only their feet to unroll the paper away from them, down the floor.",
+      "If the paper tears, carry on from where it broke.",
+      "The first to unroll the whole roll, with the empty tube on the floor, wins."
+     ],
+     "variations": [
+      "Gentler on the paper: first to reach a line taped across the floor wins.",
+      "In pairs: one unrolls with their feet while the other wraps a box behind them.",
+      "Keep the unrolled paper — it still wraps presents perfectly well."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dgf0QQVJg-W/",
+       "label": "@totorolab.miami"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/gift-wrap-challenge.BxDVqsPu_Z2omJmk.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 6,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "christmas-touchdown",
+     "number": 137,
+     "title": "Christmas Touchdown",
+     "originalTitle": "Christmas Touchdown (EN)",
+     "group": "4 to 12 players, in pairs",
+     "age": "8+",
+     "duration": "1 min per pair",
+     "where": "Indoors (smooth floor)",
+     "goal": "Be pushed along the floor like a wheelbarrow and knock the cup over the line.",
+     "materials": [
+      "1 plastic cup",
+      "Masking tape for the line"
+     ],
+     "setup": [
+      "Tape a line across the floor and stand the cup about two metres in front of it.",
+      "Each pair starts behind the line: one player on their hands, the other holding their ankles."
+     ],
+     "rules": [
+      "On the signal, the standing player pushes their partner forward by the ankles, wheelbarrow style.",
+      "The player on their hands has to knock the cup past the far line — with their head, their shoulder or a hand.",
+      "If the pair collapses, they go back behind the start line and set off again.",
+      "Time each pair. The fastest wins."
+     ],
+     "variations": [
+      "Five cups in a row, all of which have to go over, makes it a proper race.",
+      "Socks on a wooden floor turn it into a slide — fun, and a reason to clear the furniture first.",
+      "Swap roles between rounds so both players get pushed."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DeHo6GCAEIx/",
+       "label": "@kidsguidenyc"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/christmas-touchdown.CiMrT6X-_ZnCtrQ.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 8,
+      "maxPlayers": 12,
+      "pairs": true,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "bow-blaster",
+     "number": 138,
+     "title": "Bow Blaster",
+     "originalTitle": "Bow Blaster (EN)",
+     "group": "4 to 10 players",
+     "age": "6+",
+     "duration": "2 min per round",
+     "where": "Indoors",
+     "goal": "Knock every stick-on bow off the other players, using only a tea towel.",
+     "materials": [
+      "5 stick-on present bows per player",
+      "1 tea towel or small cloth per player"
+     ],
+     "setup": [
+      "Each player sticks five bows on their own clothes — back, shoulders, sleeves, anywhere.",
+      "Everyone takes a tea towel and spreads out across the room."
+     ],
+     "rules": [
+      "On the signal, players swing their towel at each other to flick the bows off.",
+      "Only the towel may touch another player — never a hand.",
+      "A bow on the floor stays on the floor. You may not stick it back on.",
+      "Lose all five bows and you are out.",
+      "The last player with a bow still on them wins."
+     ],
+     "variations": [
+      "Teams: red bows against green bows, and count what is left at the end.",
+      "Stick the bows where they are hard to defend — the middle of the back is the cruel one.",
+      "Sticky notes work just as well as bows the rest of the year."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DeHo6GCAEIx/",
+       "label": "@kidsguidenyc"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/bow-blaster.CFhcOYlO_gXsrK.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "dont-drop-your-cup",
+     "number": 139,
+     "title": "Don't Drop Your Cup",
+     "originalTitle": "Don't drop your cup (EN)",
+     "group": "4 to 10 players",
+     "age": "8+",
+     "duration": "3 to 5 min per round",
+     "where": "Indoors (a room with space)",
+     "goal": "Knock the cup off everybody else's head while keeping your own where it is.",
+     "materials": [
+      "1 plastic cup per player"
+     ],
+     "setup": [
+      "Clear the middle of the room, out of reach of lamps and anything breakable.",
+      "Each player balances a cup upside down on their head."
+     ],
+     "rules": [
+      "On the signal, everybody tries to knock the other players' cups off.",
+      "You may use your hands, but only on the cup — never push, pull or hold another player.",
+      "You may never touch your own cup, not even to straighten it.",
+      "If your cup falls, you are out and leave the floor.",
+      "The last player still wearing a cup wins."
+     ],
+     "variations": [
+      "Harder: hands behind your back, so you can only use your body and your head.",
+      "Teams: you may only knock off the cups of the other colour.",
+      "Put a little water in each cup and the room empties out much faster."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/De2LHN2C65t/",
+       "label": "@thewilliamsfam"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/dont-drop-your-cup.CBqvEai6_Z13DYPK.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 8,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
     }
    ],
    "shortTitle": "Family"
@@ -5490,7 +5962,7 @@
    "games": [
     {
      "id": "no-hands-cookie",
-     "number": 130,
+     "number": 140,
      "title": "No-Hands Cookie",
      "originalTitle": "No Hands Cookie Challenge (EN)",
      "group": "Pairs or 3 to 6 players",
@@ -5540,7 +6012,7 @@
     },
     {
      "id": "cookie-from-forehead-to-mouth",
-     "number": 131,
+     "number": 141,
      "title": "Face the Cookie",
      "originalTitle": "Brincadeira 3 (PT-BR)",
      "group": "Everyone at once",
@@ -5585,7 +6057,7 @@
     },
     {
      "id": "shake-off-the-sticky-notes",
-     "number": 132,
+     "number": 142,
      "title": "Shake It Off",
      "originalTitle": "Quien se quite todos los papelitos primero, gana (ES)",
      "group": "4 to 20 players",
@@ -5633,7 +6105,7 @@
     },
     {
      "id": "touch-the-bottle-with-one-eye",
-     "number": 133,
+     "number": 143,
      "title": "Touch the Bottle with One Eye",
      "originalTitle": "New funny game unlocked (EN)",
      "group": "1 player at a time",
@@ -5678,7 +6150,7 @@
     },
     {
      "id": "catch-the-balloon",
-     "number": 134,
+     "number": 144,
      "title": "Catch the Balloon",
      "originalTitle": "Catch the balloon (EN)",
      "group": "2 to 10 players",
@@ -5723,7 +6195,7 @@
     },
     {
      "id": "nose-dive",
-     "number": 135,
+     "number": 145,
      "title": "Nose Dive",
      "originalTitle": null,
      "group": "1 to 4 players at a time",
@@ -5766,7 +6238,7 @@
     },
     {
      "id": "balloon-waddle",
-     "number": 136,
+     "number": 146,
      "title": "Balloon Waddle",
      "originalTitle": null,
      "group": "2 to 8 players at once, or teams in a relay",
@@ -5805,7 +6277,7 @@
     },
     {
      "id": "find-the-worm",
-     "number": 137,
+     "number": 147,
      "title": "Find the Worm",
      "originalTitle": null,
      "group": "2 to 6 players at once",
@@ -5849,7 +6321,7 @@
     },
     {
      "id": "bubble-battle",
-     "number": 138,
+     "number": 148,
      "title": "Bubble Battle",
      "originalTitle": null,
      "group": "2 to 6 players at once",
@@ -5890,7 +6362,7 @@
     },
     {
      "id": "suck-it-up",
-     "number": 139,
+     "number": 149,
      "title": "Suck It Up",
      "originalTitle": null,
      "group": "2 to 4 players at once",
@@ -5932,7 +6404,7 @@
     },
     {
      "id": "flying-feather",
-     "number": 140,
+     "number": 150,
      "title": "Flying Feather",
      "originalTitle": null,
      "group": "2 to 4 players at once",
@@ -5973,7 +6445,7 @@
     },
     {
      "id": "elephant-march",
-     "number": 141,
+     "number": 151,
      "title": "Elephant March",
      "originalTitle": null,
      "group": "1 to 3 players at once",
@@ -6015,7 +6487,7 @@
     },
     {
      "id": "pencil-flip",
-     "number": 142,
+     "number": 152,
      "title": "Pencil Flip",
      "originalTitle": null,
      "group": "1 to 4 players at once",
@@ -6052,7 +6524,7 @@
     },
     {
      "id": "build-a-unicorn",
-     "number": 143,
+     "number": 153,
      "title": "Build a Unicorn",
      "originalTitle": null,
      "group": "Pairs (2 to 4 pairs at once)",
@@ -6091,7 +6563,7 @@
     },
     {
      "id": "candy-stack",
-     "number": 144,
+     "number": 154,
      "title": "Candy Stack",
      "originalTitle": null,
      "group": "2 to 4 players at once",
@@ -6131,7 +6603,7 @@
     },
     {
      "id": "wanna-spoon",
-     "number": 145,
+     "number": 155,
      "title": "Wanna Spoon?",
      "originalTitle": null,
      "group": "2 to 4 players at once",
@@ -6172,7 +6644,7 @@
     },
     {
      "id": "party-hat-stack",
-     "number": 146,
+     "number": 156,
      "title": "Party Hat Stack",
      "originalTitle": null,
      "group": "2 to 4 players at once",
@@ -6211,7 +6683,7 @@
     },
     {
      "id": "sweet-potato-roll",
-     "number": 147,
+     "number": 157,
      "title": "Sweet Potato Roll",
      "originalTitle": null,
      "group": "2 to 4 players at once",
@@ -6251,7 +6723,7 @@
     },
     {
      "id": "cotton-ball-race",
-     "number": 148,
+     "number": 158,
      "title": "Cotton Ball Race",
      "originalTitle": null,
      "group": "2 to 4 players at once",
@@ -6293,7 +6765,7 @@
     },
     {
      "id": "spin-doctor",
-     "number": 149,
+     "number": 159,
      "title": "Spin Doctor",
      "originalTitle": null,
      "group": "Pairs",
@@ -6334,7 +6806,7 @@
     },
     {
      "id": "hangover",
-     "number": 150,
+     "number": 160,
      "title": "Hangover",
      "originalTitle": null,
      "group": "1 player at a time",
@@ -6375,7 +6847,7 @@
     },
     {
      "id": "go-the-distance",
-     "number": 151,
+     "number": 161,
      "title": "Go the Distance",
      "originalTitle": null,
      "group": "1 player at a time",
@@ -6417,7 +6889,7 @@
     },
     {
      "id": "caddy-stack",
-     "number": 152,
+     "number": 162,
      "title": "Caddy Stack",
      "originalTitle": null,
      "group": "1 to 4 players at once",
@@ -6457,7 +6929,7 @@
     },
     {
      "id": "bobble-head",
-     "number": 153,
+     "number": 163,
      "title": "Bobble Head",
      "originalTitle": null,
      "group": "1 to 4 players at once",
@@ -6497,7 +6969,7 @@
     },
     {
      "id": "cantagious",
-     "number": 154,
+     "number": 164,
      "title": "Cantagious",
      "originalTitle": null,
      "group": "1 player at a time",
@@ -6538,7 +7010,7 @@
     },
     {
      "id": "fist-or-palm",
-     "number": 155,
+     "number": 165,
      "title": "Fist or Palm",
      "originalTitle": null,
      "group": "2 to 6 players, in turn",
@@ -6582,7 +7054,7 @@
     },
     {
      "id": "santas-balloon-lift",
-     "number": 156,
+     "number": 166,
      "title": "Santa's Balloon Lift",
      "originalTitle": null,
      "group": "2 to 6 players at once",
@@ -6626,7 +7098,7 @@
     },
     {
      "id": "blow-the-cup",
-     "number": 157,
+     "number": 167,
      "title": "Blow the Cup",
      "originalTitle": null,
      "group": "1 to 4 players at once",
@@ -6667,7 +7139,7 @@
     },
     {
      "id": "blow-the-ball",
-     "number": 158,
+     "number": 168,
      "title": "Blow the Ball",
      "originalTitle": null,
      "group": "1 to 4 players at once",
@@ -6707,7 +7179,7 @@
     },
     {
      "id": "marshmallow-toss",
-     "number": 159,
+     "number": 169,
      "title": "Marshmallow Toss",
      "originalTitle": null,
      "group": "Pairs",
@@ -6749,7 +7221,7 @@
     },
     {
      "id": "donut-on-a-string",
-     "number": 160,
+     "number": 170,
      "title": "Donut on a String",
      "originalTitle": null,
      "group": "2 to 6 players at once",
@@ -6790,7 +7262,7 @@
     },
     {
      "id": "spoon-balance",
-     "number": 161,
+     "number": 171,
      "title": "Spoon Balance",
      "originalTitle": null,
      "group": "Everyone at once",
@@ -6827,7 +7299,7 @@
     },
     {
      "id": "book-on-head",
-     "number": 162,
+     "number": 172,
      "title": "Book on Head",
      "originalTitle": null,
      "group": "2 to 6 players at once, or teams in a relay",
@@ -6867,7 +7339,7 @@
     },
     {
      "id": "egg-and-spoon-race",
-     "number": 163,
+     "number": 173,
      "title": "Egg and Spoon Race",
      "originalTitle": null,
      "group": "2 to 8 players at once",
@@ -6907,7 +7379,7 @@
     },
     {
      "id": "cup-pyramid-walk",
-     "number": 164,
+     "number": 174,
      "title": "Cup Pyramid Walk",
      "originalTitle": null,
      "group": "1 to 4 players",
@@ -6947,7 +7419,7 @@
     },
     {
      "id": "spaghetti-pick-up",
-     "number": 165,
+     "number": 175,
      "title": "Spaghetti Pick-Up",
      "originalTitle": null,
      "group": "1 to 4 players at once",
@@ -6989,7 +7461,7 @@
     },
     {
      "id": "dizzy-line",
-     "number": 166,
+     "number": 176,
      "title": "Dizzy Line",
      "originalTitle": null,
      "group": "1 player at a time",
@@ -7028,7 +7500,7 @@
     },
     {
      "id": "pass-the-orange",
-     "number": 167,
+     "number": 177,
      "title": "Pass the Orange",
      "originalTitle": null,
      "group": "Teams of 5 to 10",
@@ -7067,7 +7539,7 @@
     },
     {
      "id": "cereal-box-challenge",
-     "number": 168,
+     "number": 178,
      "title": "Cereal Box Challenge",
      "originalTitle": null,
      "group": "3 to 15 players, one at a time",
@@ -7107,7 +7579,7 @@
     },
     {
      "id": "toothpick-mint-relay",
-     "number": 169,
+     "number": 179,
      "title": "Toothpick Mint Relay",
      "originalTitle": null,
      "group": "Teams of 5 to 10",
@@ -7148,7 +7620,7 @@
     },
     {
      "id": "ice-cube-race",
-     "number": 170,
+     "number": 180,
      "title": "Ice Cube Race",
      "originalTitle": null,
      "group": "2 to 10 players at once",
@@ -7187,7 +7659,7 @@
     },
     {
      "id": "thumb-wrestling",
-     "number": 171,
+     "number": 181,
      "title": "Thumb Wrestling Tournament",
      "originalTitle": null,
      "group": "Pairs (as a tournament for groups)",
@@ -7226,7 +7698,7 @@
     },
     {
      "id": "hot-hands",
-     "number": 172,
+     "number": 182,
      "title": "Hot Hands",
      "originalTitle": null,
      "group": "Pairs",
@@ -7264,7 +7736,7 @@
     },
     {
      "id": "sock-wrestling",
-     "number": 173,
+     "number": 183,
      "title": "Sock Wrestling",
      "originalTitle": null,
      "group": "Pairs, or 4 to 10 players at once",
@@ -7304,7 +7776,7 @@
     },
     {
      "id": "broom-balance",
-     "number": 174,
+     "number": 184,
      "title": "Broom Balance",
      "originalTitle": null,
      "group": "2 to 10 players at once",
@@ -7344,7 +7816,7 @@
     },
     {
      "id": "keepy-uppy",
-     "number": 175,
+     "number": 185,
      "title": "Keepy-Uppy",
      "originalTitle": null,
      "group": "1 to 10 players at once",
@@ -7383,7 +7855,7 @@
     },
     {
      "id": "elbow-coin-catch",
-     "number": 176,
+     "number": 186,
      "title": "Elbow Coin Catch",
      "originalTitle": null,
      "group": "1 to 6 players at once",
@@ -7422,7 +7894,7 @@
     },
     {
      "id": "paper-football",
-     "number": 177,
+     "number": 187,
      "title": "Paper Football",
      "originalTitle": null,
      "group": "Pairs (as a tournament for groups)",
@@ -7460,6 +7932,249 @@
       "pairs": true,
       "needsMaterials": true
      }
+    },
+    {
+     "id": "blow-the-fish-to-the-pan",
+     "number": 188,
+     "title": "Blow the Fish to the Pan",
+     "originalTitle": "Filipino Christmas party game (EN)",
+     "group": "2 to 6 players at a time",
+     "age": "6+",
+     "duration": "2 to 3 min per round",
+     "where": "Indoors (smooth floor)",
+     "goal": "Blow a paper fish across the floor and into the frying pan — no hands.",
+     "materials": [
+      "1 paper fish per player, cut from a sheet of paper (about 15 cm)",
+      "1 frying pan per player",
+      "1 plate per player, as the starting mark"
+     ],
+     "setup": [
+      "Put the pans on the floor in a line, about three metres from the start.",
+      "Place each player's plate at the start, with their paper fish on it.",
+      "Players get down on all fours behind their plate."
+     ],
+     "rules": [
+      "On the signal, players blow their fish along the floor towards the pan.",
+      "Hands may be on the floor, but may never touch the fish or the pan.",
+      "The fish has to end up completely inside the pan.",
+      "Blow it past the pan and you have to blow it back.",
+      "The first fish in the pan wins."
+     ],
+     "variations": [
+      "Cut the fish with a wide tail — it slides much better.",
+      "Relay: four fish per team, one player at a time.",
+      "A tiled or wooden floor works. On carpet the fish will not move.",
+      "This is a classic of Filipino Christmas parties, where it is played with the whole family on the floor at once."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DhLU5ntTcWM/",
+       "label": "@aldrindelcarmen_"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/blow-the-fish-to-the-pan.CscmxjaJ_fnrhX.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 6,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "card-in-the-flour",
+     "number": 189,
+     "title": "Card in the Flour",
+     "originalTitle": "Easy party game (EN)",
+     "group": "4 to 10 players",
+     "age": "8+",
+     "duration": "5 to 10 min",
+     "where": "Indoors (kitchen — it makes a mess)",
+     "goal": "Cut flour away from under the card without being the one who makes it fall.",
+     "materials": [
+      "1 bag of flour",
+      "1 deep baking tray",
+      "1 playing card",
+      "1 blunt knife"
+     ],
+     "setup": [
+      "Tip the flour into the tray and pat it into a firm mound.",
+      "Stand the playing card upright in the top of the mound.",
+      "Players stand around the tray."
+     ],
+     "rules": [
+      "Players take turns slicing a piece of flour away with the knife and lifting it out of the tray.",
+      "You may cut wherever you like, as long as the card stays standing.",
+      "The player whose cut makes the card fall has to pick it up out of the flour with their mouth — hands behind their back.",
+      "Pat the flour back into a mound, stand the card up again and carry on."
+     ],
+     "variations": [
+      "Have a towel ready, and play it somewhere you can sweep.",
+      "Take a photo the moment they lift their face — that is the whole point of the game.",
+      "With small children, use a biscuit instead of a card and let them eat it.",
+      "Anyone wearing glasses should take them off first."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DdsQe3Tp5zE/",
+       "label": "@beccabrightly"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/card-in-the-flour.CDkNeU2__5Mpa1.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 8,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "mouthful-of-flour",
+     "number": 190,
+     "title": "Mouthful of Flour",
+     "originalTitle": "Un ağzında gülmeme oyunu (TR)",
+     "group": "3 to 8 players",
+     "age": "10+",
+     "duration": "3 to 5 min per round",
+     "where": "Indoors (somewhere you can sweep) or outdoors",
+     "goal": "Keep a mouthful of flour in without laughing, while everybody tries to make you laugh.",
+     "materials": [
+      "1 bag of flour",
+      "1 spoon"
+     ],
+     "setup": [
+      "Players stand in a line, facing the group.",
+      "Give each of them a heaped spoonful of flour, held in the mouth without swallowing."
+     ],
+     "rules": [
+      "The rest of the group has a minute to make the players laugh — faces, jokes, dancing, anything but touching them.",
+      "Whoever laughs sprays the flour and is out.",
+      "Swallowing the flour or spitting it out on purpose also puts you out.",
+      "The last player with their mouth still full wins."
+     ],
+     "variations": [
+      "Put the players facing each other — they are each other's worst enemy.",
+      "Icing sugar tastes far better than flour and works just as well.",
+      "Water in the mouth is the mild version, for younger players.",
+      "Play it outdoors or on a floor you can sweep — the flour goes everywhere."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DbSab8ti3Ui/",
+       "label": "@hndekc35"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/mouthful-of-flour.DOKh81vC_2nlpID.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": true,
+      "minAge": 10,
+      "maxPlayers": 8,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "bottle-on-a-straw",
+     "number": 191,
+     "title": "Bottle on a Straw",
+     "originalTitle": "Juego de la pajita y la botella (ES)",
+     "group": "2 to 10 players, one at a time",
+     "age": "8+",
+     "duration": "1 min per player",
+     "where": "Indoors (a table)",
+     "goal": "Lift an empty bottle off the table with a straw held in your mouth.",
+     "materials": [
+      "1 empty plastic bottle",
+      "1 straw per player",
+      "1 table"
+     ],
+     "setup": [
+      "Stand the empty bottle upright, near the edge of the table.",
+      "Bend the top of each straw into a small hook."
+     ],
+     "rules": [
+      "The player holds the straw in their mouth, hands behind their back.",
+      "They have to hook the straw under the ring of the bottle neck and lift the bottle clear of the table.",
+      "The bottle has to stay up for three seconds to count.",
+      "Dropping the bottle or touching it with anything but the straw ends the attempt.",
+      "Everyone gets three attempts; whoever does it fastest wins."
+     ],
+     "variations": [
+      "A fizzy-drink bottle has the best ring under the cap.",
+      "Harder: put a little water in the bottle.",
+      "Relay: pass the bottle from straw to straw without hands."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Ddy_r4_KgFM/",
+       "label": "@mgames_experience"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/bottle-on-a-straw.CaST_L5x_2bsnpt.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 8,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "keep-the-paper-up",
+     "number": 192,
+     "title": "Keep the Paper Up",
+     "originalTitle": "Who can keep the paper up the longest? (EN)",
+     "group": "2 to 10 players, one at a time",
+     "age": "6+",
+     "duration": "1 min per player",
+     "where": "Indoors (a smooth wall)",
+     "goal": "Hold a sheet of paper against the wall with nothing but your breath, for as long as you can.",
+     "materials": [
+      "1 sheet of A4 paper per player",
+      "A stopwatch (a phone will do)"
+     ],
+     "setup": [
+      "Pick a smooth, clean stretch of wall.",
+      "One player holds the stopwatch and calls the time."
+     ],
+     "rules": [
+      "The player holds the sheet flat against the wall with one hand.",
+      "They start blowing at the paper, then take their hand away — the clock starts there.",
+      "Only breath may hold the paper up. No hands, no body, no leaning on it.",
+      "The clock stops the moment the paper leaves the wall.",
+      "The longest time wins."
+     ],
+     "variations": [
+      "Most people manage two or three seconds. Anything over five is remarkable.",
+      "Harder: a bigger sheet, or a sheet of newspaper.",
+      "In pairs: two players, one sheet, blowing together.",
+      "Crouching slightly works better than standing straight — the angle of the breath is what matters."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DfPbG63odtW/",
+       "label": "@toocooltobecruel"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/keep-the-paper-up.BlzND2L-_ems8k.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 6,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
     }
    ],
    "shortTitle": "No hands & skill"
@@ -7472,7 +8187,7 @@
    "games": [
     {
      "id": "guess-by-the-noises-duo-edition",
-     "number": 178,
+     "number": 193,
      "title": "Guess by the Noises (Duo Edition)",
      "originalTitle": "THE funniest game in history – duo edition (EN)",
      "group": "6 to 20 players (2 guess)",
@@ -7519,7 +8234,7 @@
     },
     {
      "id": "dolphin-training",
-     "number": 179,
+     "number": 194,
      "title": "Dolphin Training",
      "originalTitle": "Dolphin training game (EN)",
      "group": "8 to 40 players",
@@ -7566,7 +8281,7 @@
     },
     {
      "id": "find-your-herd",
-     "number": 180,
+     "number": 195,
      "title": "Find Your Herd",
      "originalTitle": "Find Your Herd – Filipino parlor game (EN)",
      "group": "12 to 60 players",
@@ -7617,7 +8332,7 @@
     },
     {
      "id": "crossed-hands-on-the-table",
-     "number": 181,
+     "number": 196,
      "title": "Crossed Hands on the Table",
      "originalTitle": "Chi ricorda questo gioco? (IT)",
      "group": "5 to 12 players",
@@ -7663,7 +8378,7 @@
     },
     {
      "id": "minefield",
-     "number": 182,
+     "number": 197,
      "title": "Minefield",
      "originalTitle": null,
      "group": "Teams of 2 (several pairs at once)",
@@ -7706,7 +8421,7 @@
     },
     {
      "id": "charades",
-     "number": 183,
+     "number": 198,
      "title": "Charades",
      "originalTitle": null,
      "group": "2 teams of 3 or more",
@@ -7748,7 +8463,7 @@
     },
     {
      "id": "suitcase-packing",
-     "number": 184,
+     "number": 199,
      "title": "I Packed My Suitcase",
      "originalTitle": null,
      "group": "5 to 20 players in a circle",
@@ -7785,7 +8500,7 @@
     },
     {
      "id": "mr-president",
-     "number": 185,
+     "number": 200,
      "title": "Mr. President",
      "originalTitle": null,
      "group": "1 player at a time, or everyone in writing",
@@ -7825,7 +8540,7 @@
     },
     {
      "id": "name-dropper",
-     "number": 186,
+     "number": 201,
      "title": "Name Dropper",
      "originalTitle": null,
      "group": "1 player at a time, or everyone in writing",
@@ -7862,7 +8577,7 @@
     },
     {
      "id": "state-of-affairs",
-     "number": 187,
+     "number": 202,
      "title": "State of Affairs",
      "originalTitle": null,
      "group": "Everyone at once, in writing",
@@ -7902,7 +8617,7 @@
     },
     {
      "id": "name-that-tune",
-     "number": 188,
+     "number": 203,
      "title": "Name That Tune",
      "originalTitle": null,
      "group": "Large groups, individually or in teams",
@@ -7941,7 +8656,7 @@
     },
     {
      "id": "toothpick-words",
-     "number": 189,
+     "number": 204,
      "title": "Toothpick Words",
      "originalTitle": null,
      "group": "2 to 6 players at once",
@@ -7981,7 +8696,7 @@
     },
     {
      "id": "rhyming-hats",
-     "number": 190,
+     "number": 205,
      "title": "Rhyming Hats",
      "originalTitle": null,
      "group": "2 to 4 players or teams",
@@ -8022,7 +8737,7 @@
     },
     {
      "id": "word-shout",
-     "number": 191,
+     "number": 206,
      "title": "Word Shout",
      "originalTitle": null,
      "group": "1 player at a time",
@@ -8061,7 +8776,7 @@
     },
     {
      "id": "unscramble-race",
-     "number": 192,
+     "number": 207,
      "title": "Unscramble Race",
      "originalTitle": null,
      "group": "Everyone at once, in writing",
@@ -8101,7 +8816,7 @@
     },
     {
      "id": "pattern-palooza",
-     "number": 193,
+     "number": 208,
      "title": "Pattern Palooza",
      "originalTitle": null,
      "group": "2 to 4 players at once",
@@ -8142,7 +8857,7 @@
     },
     {
      "id": "name-game",
-     "number": 194,
+     "number": 209,
      "title": "Name Game",
      "originalTitle": null,
      "group": "Pairs",
@@ -8178,7 +8893,7 @@
     },
     {
      "id": "blind-food-guessing",
-     "number": 195,
+     "number": 210,
      "title": "Blind Food Guessing",
      "originalTitle": null,
      "group": "1 player at a time",
@@ -8220,7 +8935,7 @@
     },
     {
      "id": "blind-portraits",
-     "number": 196,
+     "number": 211,
      "title": "Blind Portraits",
      "originalTitle": null,
      "group": "Pairs (as many as there are)",
@@ -8259,7 +8974,7 @@
     },
     {
      "id": "topic-songs",
-     "number": 197,
+     "number": 212,
      "title": "Topic Songs",
      "originalTitle": null,
      "group": "Everyone at once, in writing",
@@ -8298,7 +9013,7 @@
     },
     {
      "id": "guess-who",
-     "number": 198,
+     "number": 213,
      "title": "Guess Who",
      "originalTitle": null,
      "group": "2 players at a time, plus a reader",
@@ -8336,7 +9051,7 @@
     },
     {
      "id": "finish-the-line",
-     "number": 199,
+     "number": 214,
      "title": "Finish the Line",
      "originalTitle": null,
      "group": "Individually or in teams",
@@ -8375,7 +9090,7 @@
     },
     {
      "id": "chain-reaction",
-     "number": 200,
+     "number": 215,
      "title": "Chain Reaction",
      "originalTitle": null,
      "group": "1 player at a time, or everyone in writing",
@@ -8412,7 +9127,7 @@
     },
     {
      "id": "marshmallow-mouth",
-     "number": 201,
+     "number": 216,
      "title": "Marshmallow Mouth",
      "originalTitle": null,
      "group": "2 or more teams of 3 to 6",
@@ -8452,7 +9167,7 @@
     },
     {
      "id": "anagrams",
-     "number": 202,
+     "number": 217,
      "title": "Anagrams",
      "originalTitle": null,
      "group": "Everyone at once, in writing",
@@ -8491,7 +9206,7 @@
     },
     {
      "id": "good-sports",
-     "number": 203,
+     "number": 218,
      "title": "Good Sports",
      "originalTitle": null,
      "group": "Everyone at once, in writing",
@@ -8531,7 +9246,7 @@
     },
     {
      "id": "battle-of-the-bands",
-     "number": 204,
+     "number": 219,
      "title": "Battle of the Bands",
      "originalTitle": null,
      "group": "Everyone at once, in writing",
@@ -8570,7 +9285,7 @@
     },
     {
      "id": "backward-abcs",
-     "number": 205,
+     "number": 220,
      "title": "Backward ABCs",
      "originalTitle": null,
      "group": "1 player at a time",
@@ -8607,7 +9322,7 @@
     },
     {
      "id": "wordsmith",
-     "number": 206,
+     "number": 221,
      "title": "Wordsmith",
      "originalTitle": null,
      "group": "2 to 6 players or teams",
@@ -8647,7 +9362,7 @@
     },
     {
      "id": "cup-shuffle",
-     "number": 207,
+     "number": 222,
      "title": "Cup Shuffle",
      "originalTitle": null,
      "group": "1 shuffler and 1 or more guessers",
@@ -8686,7 +9401,7 @@
     },
     {
      "id": "secret-santa",
-     "number": 208,
+     "number": 223,
      "title": "Secret Santa",
      "originalTitle": null,
      "group": "5 to 20 players",
@@ -8730,7 +9445,7 @@
     },
     {
      "id": "christmas-trivia",
-     "number": 209,
+     "number": 224,
      "title": "Christmas Trivia",
      "originalTitle": null,
      "group": "2 to 5 teams of 2 to 6",
@@ -8773,7 +9488,7 @@
     },
     {
      "id": "two-truths-and-a-lie",
-     "number": 210,
+     "number": 225,
      "title": "Two Truths and a Lie",
      "originalTitle": null,
      "group": "4 to 20 players",
@@ -8811,7 +9526,7 @@
     },
     {
      "id": "wink-murder",
-     "number": 211,
+     "number": 226,
      "title": "Wink Murder",
      "originalTitle": null,
      "group": "6 to 25 players",
@@ -8852,7 +9567,7 @@
     },
     {
      "id": "guess-whose-workspace",
-     "number": 212,
+     "number": 227,
      "title": "Guess Whose Workspace",
      "originalTitle": null,
      "group": "5 to 30 players",
@@ -8893,7 +9608,7 @@
     },
     {
      "id": "group-storytelling",
-     "number": 213,
+     "number": 228,
      "title": "Group Storytelling",
      "originalTitle": null,
      "group": "4 to 20 players",
@@ -8931,7 +9646,7 @@
     },
     {
      "id": "heads-up-seven-up",
-     "number": 214,
+     "number": 229,
      "title": "Heads Up Seven Up",
      "originalTitle": null,
      "group": "14 to 35 players",
@@ -8971,7 +9686,7 @@
     },
     {
      "id": "country-ambassadors",
-     "number": 215,
+     "number": 230,
      "title": "Country Ambassadors",
      "originalTitle": null,
      "group": "4 to 20 players",
@@ -9012,7 +9727,7 @@
     },
     {
      "id": "work-haiku",
-     "number": 216,
+     "number": 231,
      "title": "Work Haiku",
      "originalTitle": null,
      "group": "3 to 30 players",
@@ -9052,7 +9767,7 @@
     },
     {
      "id": "vocabulary-chain",
-     "number": 217,
+     "number": 232,
      "title": "Vocabulary Chain",
      "originalTitle": null,
      "group": "3 to 20 players",
@@ -9092,7 +9807,7 @@
     },
     {
      "id": "baby-photo-guessing",
-     "number": 218,
+     "number": 233,
      "title": "Baby Photo Guessing",
      "originalTitle": null,
      "group": "4 to 30 players",
@@ -9133,7 +9848,7 @@
     },
     {
      "id": "alphabet-cereal-words",
-     "number": 219,
+     "number": 234,
      "title": "Alphabet Cereal Words",
      "originalTitle": null,
      "group": "1 to 6 players at once",
@@ -9172,7 +9887,7 @@
     },
     {
      "id": "broken-telephone",
-     "number": 220,
+     "number": 235,
      "title": "Broken Telephone",
      "originalTitle": null,
      "group": "6 to 30 players",
@@ -9209,7 +9924,7 @@
     },
     {
      "id": "draw-and-pass",
-     "number": 221,
+     "number": 236,
      "title": "Draw and Pass",
      "originalTitle": null,
      "group": "5 to 12 players",
@@ -9251,7 +9966,7 @@
     },
     {
      "id": "who-am-i",
-     "number": 222,
+     "number": 237,
      "title": "Who Am I?",
      "originalTitle": null,
      "group": "4 to 20 players",
@@ -9290,7 +10005,7 @@
     },
     {
      "id": "twenty-questions",
-     "number": 223,
+     "number": 238,
      "title": "20 Questions",
      "originalTitle": null,
      "group": "2 to 15 players",
@@ -9326,7 +10041,7 @@
     },
     {
      "id": "would-you-rather",
-     "number": 224,
+     "number": 239,
      "title": "Would You Rather",
      "originalTitle": null,
      "group": "3 to 40 players",
@@ -9365,7 +10080,7 @@
     },
     {
      "id": "fishbowl",
-     "number": 225,
+     "number": 240,
      "title": "Fishbowl",
      "originalTitle": null,
      "group": "2 teams of 3 to 10",
@@ -9408,7 +10123,7 @@
     },
     {
      "id": "forbidden-words",
-     "number": 226,
+     "number": 241,
      "title": "Forbidden Words",
      "originalTitle": null,
      "group": "2 teams of 2 to 8",
@@ -9448,7 +10163,7 @@
     },
     {
      "id": "mafia",
-     "number": 227,
+     "number": 242,
      "title": "Mafia",
      "originalTitle": null,
      "group": "7 to 20 players, plus a narrator",
@@ -9487,7 +10202,7 @@
     },
     {
      "id": "the-imposter",
-     "number": 228,
+     "number": 243,
      "title": "The Imposter",
      "originalTitle": null,
      "group": "4 to 12 players",
@@ -9527,7 +10242,7 @@
     },
     {
      "id": "kims-game",
-     "number": 229,
+     "number": 244,
      "title": "Kim's Game",
      "originalTitle": null,
      "group": "2 to 30 players",
@@ -9567,7 +10282,7 @@
     },
     {
      "id": "mystery-bag",
-     "number": 230,
+     "number": 245,
      "title": "Mystery Bag",
      "originalTitle": null,
      "group": "2 to 20 players",
@@ -9606,7 +10321,7 @@
     },
     {
      "id": "guess-the-smell",
-     "number": 231,
+     "number": 246,
      "title": "Guess the Smell",
      "originalTitle": null,
      "group": "2 to 20 players",
@@ -9647,7 +10362,7 @@
     },
     {
      "id": "whats-changed",
-     "number": 232,
+     "number": 247,
      "title": "What's Changed?",
      "originalTitle": null,
      "group": "Pairs, or a whole group around one player",
@@ -9684,7 +10399,7 @@
     },
     {
      "id": "stop-categories",
-     "number": 233,
+     "number": 248,
      "title": "Stop! (Categories)",
      "originalTitle": null,
      "group": "2 to 12 players",
@@ -9724,7 +10439,7 @@
     },
     {
      "id": "whos-the-leader",
-     "number": 234,
+     "number": 249,
      "title": "Who's the Leader?",
      "originalTitle": null,
      "group": "8 to 30 players",
@@ -9771,7 +10486,7 @@
    "games": [
     {
      "id": "dont-touch-the-bin",
-     "number": 235,
+     "number": 250,
      "title": "Don't Touch the Bin",
      "originalTitle": "Don't Touch the Can (EN)",
      "group": "3 to 6 players per round",
@@ -9818,7 +10533,7 @@
     },
     {
      "id": "ball-up-high-in-pairs",
-     "number": 236,
+     "number": 251,
      "title": "Ball Up High in Pairs",
      "originalTitle": "The most ruthless game to play in pairs (EN)",
      "group": "10 to 40 players, in pairs",
@@ -9865,7 +10580,7 @@
     },
     {
      "id": "musical-statues",
-     "number": 237,
+     "number": 252,
      "title": "Musical Statues",
      "originalTitle": null,
      "group": "5 to 40 players",
@@ -9904,7 +10619,7 @@
     },
     {
      "id": "simon-says",
-     "number": 238,
+     "number": 253,
      "title": "Simon Says",
      "originalTitle": null,
      "group": "5 to 40 players",
@@ -9941,7 +10656,7 @@
     },
     {
      "id": "red-light-green-light",
-     "number": 239,
+     "number": 254,
      "title": "Red Light, Green Light",
      "originalTitle": null,
      "group": "5 to 30 players",
@@ -9979,7 +10694,7 @@
     },
     {
      "id": "whats-the-time-mr-wolf",
-     "number": 240,
+     "number": 255,
      "title": "What's the Time, Mr Wolf?",
      "originalTitle": null,
      "group": "5 to 30 players",
@@ -10017,7 +10732,7 @@
     },
     {
      "id": "duck-duck-goose",
-     "number": 241,
+     "number": 256,
      "title": "Duck, Duck, Goose",
      "originalTitle": null,
      "group": "8 to 30 players",
@@ -10057,7 +10772,7 @@
     },
     {
      "id": "sack-race",
-     "number": 242,
+     "number": 257,
      "title": "Sack Race",
      "originalTitle": null,
      "group": "2 to 8 players at once",
@@ -10097,7 +10812,7 @@
     },
     {
      "id": "three-legged-race",
-     "number": 243,
+     "number": 258,
      "title": "Three-Legged Race",
      "originalTitle": null,
      "group": "Pairs, 2 to 8 pairs at once",
@@ -10136,7 +10851,7 @@
     },
     {
      "id": "wheelbarrow-race",
-     "number": 244,
+     "number": 259,
      "title": "Wheelbarrow Race",
      "originalTitle": null,
      "group": "Pairs, 2 to 8 pairs at once",
@@ -10174,7 +10889,7 @@
     },
     {
      "id": "tug-of-war",
-     "number": 245,
+     "number": 260,
      "title": "Tug of War",
      "originalTitle": null,
      "group": "2 teams of 4 to 15",
@@ -10214,7 +10929,7 @@
     },
     {
      "id": "limbo",
-     "number": 246,
+     "number": 261,
      "title": "Limbo",
      "originalTitle": null,
      "group": "4 to 30 players",
@@ -10255,7 +10970,7 @@
     },
     {
      "id": "egg-toss",
-     "number": 247,
+     "number": 262,
      "title": "Egg Toss",
      "originalTitle": null,
      "group": "Pairs, 2 to 15 pairs at once",
@@ -10295,7 +11010,7 @@
     },
     {
      "id": "balloon-stomp",
-     "number": 248,
+     "number": 263,
      "title": "Balloon Stomp",
      "originalTitle": null,
      "group": "6 to 30 players",
@@ -10336,7 +11051,7 @@
     },
     {
      "id": "stuck-in-the-mud",
-     "number": 249,
+     "number": 264,
      "title": "Stuck in the Mud",
      "originalTitle": null,
      "group": "8 to 30 players",
@@ -10375,7 +11090,7 @@
     },
     {
      "id": "obstacle-course",
-     "number": 250,
+     "number": 265,
      "title": "Obstacle Course",
      "originalTitle": null,
      "group": "2 to 30 players, one or two at a time",
@@ -10415,7 +11130,7 @@
     },
     {
      "id": "sardines",
-     "number": 251,
+     "number": 266,
      "title": "Sardines",
      "originalTitle": null,
      "group": "6 to 20 players",
@@ -10449,6 +11164,247 @@
       "pairs": false,
       "needsMaterials": false
      }
+    },
+    {
+     "id": "in-out-or-belt",
+     "number": 267,
+     "title": "In, Out or Forfeit",
+     "originalTitle": "In, out or belt (EN)",
+     "group": "4 to 10 players",
+     "age": "10+",
+     "duration": "3 to 5 min per round",
+     "where": "Indoors or outdoors",
+     "goal": "Jump the right way every time the caller shouts — in or out of the circle.",
+     "materials": [
+      "20 to 30 plastic cups (or a rope, or chalk)"
+     ],
+     "setup": [
+      "Lay the cups out in a big circle on the floor, wide enough for everyone to stand inside.",
+      "Players stand just outside the circle. One player is the caller."
+     ],
+     "rules": [
+      "The caller shouts \"in!\" or \"out!\" and players jump to that side of the circle.",
+      "The calls get faster, and the caller may repeat the same one twice to catch people out.",
+      "Jump the wrong way, knock a cup over, or move when the call has not changed, and you take a forfeit.",
+      "Agree the forfeit before you start — a dare, a dance, a question to answer.",
+      "After three forfeits a player becomes the new caller."
+     ],
+     "variations": [
+      "Add \"on!\" (feet on the line of cups) as a third call once people get good.",
+      "Chalk on the ground or a rope works just as well as cups, and nothing falls over.",
+      "Keep the forfeits light and agreed by everybody — the game is the calling, not the punishment."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DhBzaWlMkMY/",
+       "label": "@picklesquad320"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/in-out-or-belt.D-VxS4ae_oMUS9.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": true,
+      "minAge": 10,
+      "maxPlayers": 10,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "partner-acrobatics-levels",
+     "number": 268,
+     "title": "Partner Acrobatics Levels",
+     "originalTitle": "Best challenges for friends (EN)",
+     "group": "2 players at a time (as many pairs as you like)",
+     "age": "12+",
+     "duration": "5 to 10 min per pair",
+     "where": "Indoors (a rug or a mat)",
+     "goal": "Get through six paired balance moves, each harder than the last.",
+     "materials": [
+      "A rug, a mat or a soft carpet"
+     ],
+     "setup": [
+      "Clear the furniture and put the mat down.",
+      "Pairs of roughly the same size work best."
+     ],
+     "rules": [
+      "Level 1 — stand back to back, link arms and sit down together, then stand up again.",
+      "Level 2 — same thing, but go all the way down to a squat and hold it for five seconds.",
+      "Level 3 — face each other, hold hands and lean back until both are at arm's length, then pull each other up.",
+      "Level 4 — side by side, lean your heads and shoulders together and walk your feet out until you hold each other up.",
+      "Level 5 — one partner sits on the other's back while they walk three steps.",
+      "Level 6 — one partner lies across the other's back, held horizontal, for five seconds.",
+      "Fail a level and the pair is out. The pair that gets furthest wins."
+     ],
+     "variations": [
+      "Have a third person spotting from level 4 on.",
+      "Agree beforehand that anybody may stop at any level — nothing here is worth a hurt back.",
+      "Film it: half the fun is watching it back.",
+      "Skip this one after a big meal, which at Christmas means skipping it entirely."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DhZSYQ3A1AK/",
+       "label": "@awkwardnetworker"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/partner-acrobatics-levels.Bd_2XPHf_23Ov6i.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 12,
+      "maxPlayers": 2,
+      "pairs": true,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "stomp-the-can",
+     "number": 269,
+     "title": "Stomp the Can",
+     "originalTitle": "Stomp the can — sibling showdown (EN)",
+     "group": "2 players at a time",
+     "age": "8+",
+     "duration": "1 to 3 min per round",
+     "where": "Outdoors (grass) or a big room",
+     "goal": "Find the can on the floor and crush it underfoot — blindfolded.",
+     "materials": [
+      "1 empty drinks can per round",
+      "2 blindfolds"
+     ],
+     "setup": [
+      "Mark out a playing area about four metres across and clear everything out of it.",
+      "Blindfold both players and turn each of them round twice.",
+      "Stand the can in the middle while they are being turned."
+     ],
+     "rules": [
+      "On the signal, both players hunt for the can with their feet.",
+      "The group may shout \"hotter\" and \"colder\" — or say nothing at all, which is funnier.",
+      "The first to flatten the can wins.",
+      "If both find it at once, stand a fresh can up and go again."
+     ],
+     "variations": [
+      "Shoes on, always.",
+      "Anyone who leaves the marked area is turned round and put back in the middle.",
+      "Tournament: the whole family in pairs, winner stays on.",
+      "Indoors, use a plastic cup instead of a can — it is quieter and nobody rolls an ankle."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DfxX6jtvPpq/",
+       "label": "@midlifemammafife"
+      },
+      {
+       "url": "https://www.instagram.com/reel/De3WRxhuOeI/",
+       "label": "@stacyleanne_anderson"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/stomp-the-can.B_Zh6Rjf_ZXYjlb.webp",
+     "facets": {
+      "indoor": false,
+      "outdoor": true,
+      "minAge": 8,
+      "maxPlayers": 2,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "shoe-as-far-as-possible",
+     "number": 270,
+     "title": "Shoe as Far as You Can",
+     "originalTitle": "Coloca o ténis o mais longe possível sem tocar (PT)",
+     "group": "4 to 12 players",
+     "age": "10+",
+     "duration": "1 min per player",
+     "where": "Outdoors (sand or grass)",
+     "goal": "Reach out from the line and set a shoe down as far away as you can — then get back without falling.",
+     "materials": [
+      "1 shoe",
+      "A rope or a stick for the line"
+     ],
+     "setup": [
+      "Lay the rope on the ground as the line. Sand is kinder than grass for landing on.",
+      "Players queue up behind the line, shoes off."
+     ],
+     "rules": [
+      "Nothing but your hands and feet may touch the ground beyond the line.",
+      "Stretch out — on your hands, in a lunge, however you like — and place the shoe standing on the ground.",
+      "Then get back behind the line without any other part of you touching down.",
+      "Fall, knock the shoe over or fail to get back, and the attempt does not count.",
+      "The shoe furthest from the line wins."
+     ],
+     "variations": [
+      "Mark each attempt with a stick so everybody can see the record to beat.",
+      "In pairs: one holds the other's ankles, which adds about half a metre.",
+      "On the beach it is the perfect late-afternoon game, with the whole group watching."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/DfVRf6XI9oj/",
+       "label": "@navigocross"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/shoe-as-far-as-possible.Bx_k8Jfi_ZYD9OB.webp",
+     "facets": {
+      "indoor": false,
+      "outdoor": true,
+      "minAge": 10,
+      "maxPlayers": 12,
+      "pairs": false,
+      "needsMaterials": true
+     }
+    },
+    {
+     "id": "dont-let-the-pole-fall",
+     "number": 271,
+     "title": "Don't Let the Pole Fall",
+     "originalTitle": "Não deixe o cabo cair (PT)",
+     "group": "2 players at a time",
+     "age": "10+",
+     "duration": "2 to 3 min per pair",
+     "where": "Indoors (a mat)",
+     "goal": "Hold a broom handle upright between you while you both do press-ups.",
+     "materials": [
+      "1 broom handle or a long stick",
+      "2 exercise mats"
+     ],
+     "setup": [
+      "Put the two mats down facing each other, about two metres apart.",
+      "Both players get into a plank, facing each other, with the pole standing upright between them."
+     ],
+     "rules": [
+      "Each player keeps one hand on the pole and the other on the floor.",
+      "Both lower into a press-up together and come back up together.",
+      "The pole has to stay standing the whole time — you may let go to swap hands, but it may not fall.",
+      "Count the press-ups. The pole falling ends the round.",
+      "The pair with the most press-ups wins."
+     ],
+     "variations": [
+      "Easier: do it on your knees.",
+      "Harder: swap the hand on the pole on every single press-up.",
+      "Smooth floor plus a rubber-tipped pole is the hardest combination of all."
+     ],
+     "extraSections": [],
+     "videos": [
+      {
+       "url": "https://www.instagram.com/reel/Dexath3zu4B/",
+       "label": "@atividades_para_brincar"
+      }
+     ],
+     "imageUrl": "https://www.pedrovicente.pt/_astro/dont-let-the-pole-fall.DlNaL8qw_1LyJn6.webp",
+     "facets": {
+      "indoor": true,
+      "outdoor": false,
+      "minAge": 10,
+      "maxPlayers": 2,
+      "pairs": false,
+      "needsMaterials": true
+     }
     }
    ],
    "shortTitle": "Movement & teams"
@@ -10461,7 +11417,7 @@
    "games": [
     {
      "id": "balloon-caterpillar",
-     "number": 252,
+     "number": 272,
      "title": "Balloon Caterpillar",
      "originalTitle": "Caterpillar relay (EN)",
      "group": "Teams of 6 to 12",
@@ -10507,7 +11463,7 @@
     },
     {
      "id": "giant-group-maze",
-     "number": 253,
+     "number": 273,
      "title": "Giant Group Maze",
      "originalTitle": "Giant group maze (EN)",
      "group": "8 to 16 per team",
@@ -10555,7 +11511,7 @@
     },
     {
      "id": "ladder-in-the-air",
-     "number": 254,
+     "number": 274,
      "title": "Ladder in the Air",
      "originalTitle": "Ladder in the air challenge (EN)",
      "group": "Teams of 6 to 10",
@@ -10600,7 +11556,7 @@
     },
     {
      "id": "emoji-movie-challenge",
-     "number": 255,
+     "number": 275,
      "title": "Emoji Movie Challenge",
      "originalTitle": "Emoji-movie challenge (EN)",
      "group": "Teams of 3 to 10",
@@ -10645,7 +11601,7 @@
     },
     {
      "id": "birthday-line-up-without-talking",
-     "number": 256,
+     "number": 276,
      "title": "Birthday Line-Up Without Talking",
      "originalTitle": "Birthday order lineup, no talking (EN)",
      "group": "10 to 40 per team",
@@ -10690,7 +11646,7 @@
     },
     {
      "id": "musical-plates",
-     "number": 257,
+     "number": 277,
      "title": "Musical Plates",
      "originalTitle": "Musical paper plates (EN)",
      "group": "10 to 100 players",
@@ -10736,7 +11692,7 @@
     },
     {
      "id": "nukeem-throwing-volleyball",
-     "number": 258,
+     "number": 278,
      "title": "Nuke'em (Throwing Volleyball)",
      "originalTitle": "Nuke'em (EN)",
      "group": "2 teams of 6 to 15",
@@ -10782,7 +11738,7 @@
     },
     {
      "id": "string-cup-pyramid",
-     "number": 259,
+     "number": 279,
      "title": "String Cup Pyramid",
      "originalTitle": "Group pyramid going up (EN)",
      "group": "Teams of 4 to 8",
@@ -10829,7 +11785,7 @@
     },
     {
      "id": "outward-pyramid-reach-the-bottles",
-     "number": 260,
+     "number": 280,
      "title": "Outward Pyramid (Reach the Bottles)",
      "originalTitle": "Group pyramid going out (EN)",
      "group": "Teams of 5 to 12",
@@ -10876,7 +11832,7 @@
     },
     {
      "id": "flip-the-sheet",
-     "number": 261,
+     "number": 281,
      "title": "Flip the Sheet",
      "originalTitle": "Flip the sheet (and popcorn) (EN)",
      "group": "Teams of 8 to 15",
@@ -10922,7 +11878,7 @@
     },
     {
      "id": "four-corners",
-     "number": 262,
+     "number": 282,
      "title": "Four Corners",
      "originalTitle": "4 corners (EN)",
      "group": "10 to 100 players",
@@ -10968,7 +11924,7 @@
     },
     {
      "id": "group-dances",
-     "number": 263,
+     "number": 283,
      "title": "Group Dances",
      "originalTitle": "Learn group dances (EN)",
      "group": "20 to 300 players",
@@ -11014,7 +11970,7 @@
     },
     {
      "id": "human-knot",
-     "number": 264,
+     "number": 284,
      "title": "Human Knot",
      "originalTitle": null,
      "group": "Groups of 8 to 12",
@@ -11052,7 +12008,7 @@
     },
     {
      "id": "pass-it",
-     "number": 265,
+     "number": 285,
      "title": "Pass It!",
      "originalTitle": null,
      "group": "2 teams of 8 to 20",
@@ -11091,7 +12047,7 @@
     },
     {
      "id": "marshmallow-windstorm",
-     "number": 266,
+     "number": 286,
      "title": "Marshmallow Windstorm",
      "originalTitle": null,
      "group": "2 teams of 2 to 6",
@@ -11134,7 +12090,7 @@
     },
     {
      "id": "human-ring-toss",
-     "number": 267,
+     "number": 287,
      "title": "Human Ring Toss",
      "originalTitle": null,
      "group": "Pairs (2 to 6 pairs at once)",
@@ -11174,7 +12130,7 @@
     },
     {
      "id": "candy-toss",
-     "number": 268,
+     "number": 288,
      "title": "Candy Toss",
      "originalTitle": null,
      "group": "Pairs (2 to 10 pairs at once)",
@@ -11214,7 +12170,7 @@
     },
     {
      "id": "balloon-race",
-     "number": 269,
+     "number": 289,
      "title": "Balloon Race",
      "originalTitle": null,
      "group": "Pairs (2 to 6 pairs at once)",
@@ -11254,7 +12210,7 @@
     },
     {
      "id": "tissue-teamwork",
-     "number": 270,
+     "number": 290,
      "title": "Tissue Teamwork",
      "originalTitle": null,
      "group": "2 or more teams of 4 to 10",
@@ -11294,7 +12250,7 @@
     },
     {
      "id": "t-shirt-party",
-     "number": 271,
+     "number": 291,
      "title": "T-Shirt Party",
      "originalTitle": null,
      "group": "2 or more teams of 3 to 6",
@@ -11333,7 +12289,7 @@
     },
     {
      "id": "jump-rope-line",
-     "number": 272,
+     "number": 292,
      "title": "Jump Rope Line",
      "originalTitle": null,
      "group": "2 or more teams of 4 to 8",
@@ -11372,7 +12328,7 @@
     },
     {
      "id": "balloon-in-the-air",
-     "number": 273,
+     "number": 293,
      "title": "Balloon in the Air!",
      "originalTitle": null,
      "group": "5 to 30 players",
@@ -11412,7 +12368,7 @@
     },
     {
      "id": "switch-places",
-     "number": 274,
+     "number": 294,
      "title": "Switch Places",
      "originalTitle": null,
      "group": "8 to 40 players",
@@ -11451,7 +12407,7 @@
     },
     {
      "id": "this-or-that",
-     "number": 275,
+     "number": 295,
      "title": "This or That",
      "originalTitle": null,
      "group": "4 to 30 players",
@@ -11492,7 +12448,7 @@
     },
     {
      "id": "scavenger-hunt",
-     "number": 276,
+     "number": 296,
      "title": "Scavenger Hunt",
      "originalTitle": null,
      "group": "Teams of 3 to 6",
@@ -11534,7 +12490,7 @@
     },
     {
      "id": "abc-game",
-     "number": 277,
+     "number": 297,
      "title": "ABC Game",
      "originalTitle": null,
      "group": "2 or more teams of 2 to 4",
@@ -11575,7 +12531,7 @@
     },
     {
      "id": "sound-effects",
-     "number": 278,
+     "number": 298,
      "title": "Sound Effects",
      "originalTitle": null,
      "group": "6 to 25 players",
@@ -11613,7 +12569,7 @@
     },
     {
      "id": "frisbee-target",
-     "number": 279,
+     "number": 299,
      "title": "Frisbee Target",
      "originalTitle": null,
      "group": "1 player at a time, or teams",
@@ -11653,7 +12609,7 @@
     },
     {
      "id": "cup-pass-relay",
-     "number": 280,
+     "number": 300,
      "title": "Cup Pass Relay",
      "originalTitle": null,
      "group": "2 teams of 4 or more",
@@ -11692,7 +12648,7 @@
     },
     {
      "id": "balloon-pass",
-     "number": 281,
+     "number": 301,
      "title": "Balloon Pass",
      "originalTitle": null,
      "group": "2 teams of 4 or more",
@@ -11731,7 +12687,7 @@
     },
     {
      "id": "hula-hoop-chain",
-     "number": 282,
+     "number": 302,
      "title": "Hula Hoop Chain",
      "originalTitle": null,
      "group": "2 teams of 6 or more",
@@ -11770,7 +12726,7 @@
     },
     {
      "id": "water-transfer",
-     "number": 283,
+     "number": 303,
      "title": "Water Transfer",
      "originalTitle": null,
      "group": "2 teams or 2 to 4 players",
@@ -11810,7 +12766,7 @@
     },
     {
      "id": "spoon-relay",
-     "number": 284,
+     "number": 304,
      "title": "Spoon Relay",
      "originalTitle": null,
      "group": "2 teams of 3 or more",
@@ -11851,7 +12807,7 @@
     },
     {
      "id": "capture-the-flag",
-     "number": 285,
+     "number": 305,
      "title": "Capture the Flag",
      "originalTitle": null,
      "group": "2 teams of 6 to 30",
@@ -11893,7 +12849,7 @@
     },
     {
      "id": "sharks-and-minnows",
-     "number": 286,
+     "number": 306,
      "title": "Sharks and Minnows",
      "originalTitle": null,
      "group": "10 to 50 players",
@@ -11933,7 +12889,7 @@
     },
     {
      "id": "steal-the-bacon",
-     "number": 287,
+     "number": 307,
      "title": "Steal the Bacon",
      "originalTitle": null,
      "group": "2 teams of 5 to 20",
@@ -11973,7 +12929,7 @@
     },
     {
      "id": "kick-the-can",
-     "number": 288,
+     "number": 308,
      "title": "Kick the Can",
      "originalTitle": null,
      "group": "6 to 30 players",
@@ -12013,7 +12969,7 @@
     },
     {
      "id": "rock-paper-scissors-tournament",
-     "number": 289,
+     "number": 309,
      "title": "Rock-Paper-Scissors Tournament",
      "originalTitle": null,
      "group": "10 to 200 players",
@@ -12050,7 +13006,7 @@
     },
     {
      "id": "giants-wizards-and-elves",
-     "number": 290,
+     "number": 310,
      "title": "Giants, Wizards and Elves",
      "originalTitle": null,
      "group": "2 teams of 6 to 40",
@@ -12091,7 +13047,7 @@
     },
     {
      "id": "ninja",
-     "number": 291,
+     "number": 311,
      "title": "Ninja",
      "originalTitle": null,
      "group": "5 to 20 players",
@@ -12128,7 +13084,7 @@
     },
     {
      "id": "zip-zap-zop",
-     "number": 292,
+     "number": 312,
      "title": "Zip Zap Zop",
      "originalTitle": null,
      "group": "6 to 30 players",
@@ -12165,7 +13121,7 @@
     },
     {
      "id": "captains-coming",
-     "number": 293,
+     "number": 313,
      "title": "Captain's Coming",
      "originalTitle": null,
      "group": "10 to 60 players",
@@ -12201,7 +13157,7 @@
     },
     {
      "id": "human-bingo",
-     "number": 294,
+     "number": 314,
      "title": "Human Bingo",
      "originalTitle": null,
      "group": "10 to 100 players",
@@ -12241,7 +13197,7 @@
     },
     {
      "id": "flashlight-tag",
-     "number": 295,
+     "number": 315,
      "title": "Flashlight Tag",
      "originalTitle": null,
      "group": "6 to 30 players",
@@ -12290,7 +13246,7 @@
    "games": [
     {
      "id": "egg-drop-challenge",
-     "number": 335,
+     "number": 316,
      "title": "Egg Drop Challenge",
      "originalTitle": null,
      "group": "Teams of 3 to 5",
@@ -12325,7 +13281,7 @@
     },
     {
      "id": "ball-point-game",
-     "number": 336,
+     "number": 317,
      "title": "Ball Point Game",
      "originalTitle": null,
      "group": "Teams of 5 or more",
@@ -12360,7 +13316,7 @@
     },
     {
      "id": "energy-wave",
-     "number": 337,
+     "number": 318,
      "title": "Energy Wave (Movement + Rhythm)",
      "originalTitle": null,
      "group": "Any number",
@@ -12392,7 +13348,7 @@
     },
     {
      "id": "coin-maze",
-     "number": 338,
+     "number": 319,
      "title": "The Coin Maze (Coordination and Teamwork)",
      "originalTitle": null,
      "group": "Teams of 4",
@@ -12427,7 +13383,7 @@
     },
     {
      "id": "helium-stick",
-     "number": 339,
+     "number": 320,
      "title": "Helium Stick",
      "originalTitle": null,
      "group": "Teams of 6 to 12",
@@ -12467,7 +13423,7 @@
     },
     {
      "id": "marshmallow-challenge",
-     "number": 340,
+     "number": 321,
      "title": "Marshmallow Challenge",
      "originalTitle": null,
      "group": "Teams of 3 to 5",
@@ -12509,7 +13465,7 @@
     },
     {
      "id": "interview-time",
-     "number": 341,
+     "number": 322,
      "title": "Interview Time",
      "originalTitle": null,
      "group": "Pairs (groups of any size)",
@@ -12548,7 +13504,7 @@
     },
     {
      "id": "back-to-back-stand",
-     "number": 342,
+     "number": 323,
      "title": "Back-to-Back Stand",
      "originalTitle": null,
      "group": "Pairs (2 to 10 pairs at once)",
@@ -12586,7 +13542,7 @@
     },
     {
      "id": "count-to-20",
-     "number": 343,
+     "number": 324,
      "title": "Count to 20",
      "originalTitle": null,
      "group": "6 to 20 players",
@@ -12624,7 +13580,7 @@
     },
     {
      "id": "trust-fall",
-     "number": 344,
+     "number": 325,
      "title": "Trust Fall",
      "originalTitle": null,
      "group": "Groups of 3 to 8",
@@ -12664,7 +13620,7 @@
     },
     {
      "id": "rapid-icebreakers",
-     "number": 345,
+     "number": 326,
      "title": "Rapid Icebreakers",
      "originalTitle": null,
      "group": "5 to 30 players",
@@ -12704,7 +13660,7 @@
     },
     {
      "id": "virtual-group-map",
-     "number": 346,
+     "number": 327,
      "title": "Virtual Group Map",
      "originalTitle": null,
      "group": "5 to 50 players",
@@ -12744,7 +13700,7 @@
     },
     {
      "id": "show-and-tell",
-     "number": 347,
+     "number": 328,
      "title": "Show and Tell",
      "originalTitle": null,
      "group": "4 to 20 players",
@@ -12783,7 +13739,7 @@
     },
     {
      "id": "what-would-you-do",
-     "number": 348,
+     "number": 329,
      "title": "What Would You Do?",
      "originalTitle": null,
      "group": "Teams of 3 to 6",
@@ -12824,7 +13780,7 @@
     },
     {
      "id": "virtual-bingo",
-     "number": 349,
+     "number": 330,
      "title": "Virtual Bingo",
      "originalTitle": null,
      "group": "5 to 50 players",
@@ -12864,7 +13820,7 @@
     },
     {
      "id": "speed-networking",
-     "number": 350,
+     "number": 331,
      "title": "Speed Networking",
      "originalTitle": null,
      "group": "8 to 60 players (an even number)",
@@ -12904,7 +13860,7 @@
     },
     {
      "id": "virtual-talent-show",
-     "number": 351,
+     "number": 332,
      "title": "Virtual Talent Show",
      "originalTitle": null,
      "group": "5 to 40 participants",
@@ -12946,7 +13902,7 @@
     },
     {
      "id": "late-for-work",
-     "number": 352,
+     "number": 333,
      "title": "Late for Work",
      "originalTitle": null,
      "group": "6 to 30 players",
@@ -12984,7 +13940,7 @@
     },
     {
      "id": "my-superhero-story",
-     "number": 353,
+     "number": 334,
      "title": "My Superhero Story",
      "originalTitle": null,
      "group": "4 to 20 players",
@@ -13023,7 +13979,7 @@
     },
     {
      "id": "business-pitch",
-     "number": 354,
+     "number": 335,
      "title": "Business Pitch",
      "originalTitle": null,
      "group": "Teams of 3 or 4, plus a jury of 1 to 3",
@@ -13064,7 +14020,7 @@
     },
     {
      "id": "lost-at-sea",
-     "number": 355,
+     "number": 336,
      "title": "Lost at Sea",
      "originalTitle": null,
      "group": "Teams of 4 to 6",
@@ -13105,7 +14061,7 @@
     },
     {
      "id": "spiders-web",
-     "number": 356,
+     "number": 337,
      "title": "Spider's Web",
      "originalTitle": null,
      "group": "Teams of 6 to 12",
@@ -13144,7 +14100,7 @@
     },
     {
      "id": "toxic-waste",
-     "number": 357,
+     "number": 338,
      "title": "Toxic Waste",
      "originalTitle": null,
      "group": "Teams of 6 to 10",
@@ -13188,7 +14144,7 @@
     },
     {
      "id": "pipeline",
-     "number": 358,
+     "number": 339,
      "title": "Pipeline",
      "originalTitle": null,
      "group": "Teams of 5 to 15",
@@ -13229,7 +14185,7 @@
     },
     {
      "id": "lava-river",
-     "number": 359,
+     "number": 340,
      "title": "Lava River",
      "originalTitle": null,
      "group": "Teams of 5 to 12",
@@ -13269,7 +14225,7 @@
     },
     {
      "id": "all-aboard",
-     "number": 360,
+     "number": 341,
      "title": "All Aboard",
      "originalTitle": null,
      "group": "Teams of 6 to 15",
@@ -13308,7 +14264,7 @@
     },
     {
      "id": "back-to-back-drawing",
-     "number": 361,
+     "number": 342,
      "title": "Back-to-Back Drawing",
      "originalTitle": null,
      "group": "Pairs",
@@ -13348,7 +14304,7 @@
     },
     {
      "id": "blind-square",
-     "number": 362,
+     "number": 343,
      "title": "Blind Square",
      "originalTitle": null,
      "group": "Teams of 6 to 15",
@@ -13387,7 +14343,7 @@
     },
     {
      "id": "group-juggle",
-     "number": 363,
+     "number": 344,
      "title": "Group Juggle",
      "originalTitle": null,
      "group": "8 to 20 players",
@@ -13426,7 +14382,7 @@
     },
     {
      "id": "paper-bridge",
-     "number": 364,
+     "number": 345,
      "title": "Paper Bridge",
      "originalTitle": null,
      "group": "Teams of 3 to 5",
@@ -13477,7 +14433,7 @@
    "games": [
     {
      "id": "tibitar",
-     "number": 365,
+     "number": 346,
      "title": "Tibitar",
      "originalTitle": "Eu tibito, tu tibitas, ele tibita...",
      "group": "3 or more",
